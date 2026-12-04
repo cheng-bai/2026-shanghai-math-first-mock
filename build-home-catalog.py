@@ -174,6 +174,11 @@ def ocr_paper_groups():
 def render_column(column_id, title, groups):
     yield f'    <section class="catalog-column" id="{column_id}" aria-labelledby="{column_id}-title">'
     yield f'      <h2 id="{column_id}-title">{title}</h2>'
+    if column_id == 'papers':
+        yield ('      <div class="catalog-group"><ul><li class="catalog-item" '
+               'data-search="27 年模考 2027届 2027一模 崇明区 崇明一模 教师版 全卷详解">'
+               '<a class="single-edition" href="2027-mock/index.html"><span class="item-name">27 年模考</span>'
+               '<span class="edition-label">查看试卷 ›</span></a></li></ul></div>')
     for group_name, entries in groups:
         yield f'      <details class="catalog-group"><summary>{escape(group_name)} <span class="group-count">{len(entries)} 项</span></summary><ul>'
         for entry in entries:
