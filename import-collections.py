@@ -11,7 +11,12 @@ from urllib.parse import quote, unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 GAOKAO = ROOT / 'collections/gaokao'
 DISTRICT = ROOT / 'collections/district-q21/index.html'
+PAPERS = ROOT / 'collections/gaokao-papers'
+FINALE = ROOT / 'collections/finale/index.html'
 HOME = '../../index.html#collections'
+HOME_LINK = f'<a class="site-home" href="{HOME}">← 返回总首页</a>'
+CSS_URL = re.compile(r'url\(\s*["\']?([^"\'\s)]+)')
+EXAMS = tuple(f'{year}-{season}' for year in range(2017, 2027) for season in ('spring', 'autumn'))
 ANCHOR = re.compile(r'(<a\b[^>]*\bhref=")([^"]*)("[^>]*>)(.*?)</a>', re.DOTALL)
 LOCAL_PATH = re.compile(r'file:(?://|/)|/(?:Users|Volumes)/|127\.0\.0\.1|localhost:', re.I)
 DISTRICT_SOURCE = re.compile(r'2026 届 · ([\u4e00-\u9fff]+)(一模|二模) · 原卷第 (\d+) 页 ↗')
@@ -21,6 +26,7 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.ids = set()
+        self.articles = []
         self.links = []
         self.home_links = []
         self.feed(text)
@@ -29,7 +35,9 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if 'id' in attrs:
             self.ids.add(attrs['id'])
-        for attribute in ('href', 'src'):
+            if tag == 'article':
+                self.articles.append(attrs['id'])
+        for attribute in ('href', 'src', 'data-home', 'data-topics'):
             if attrs.get(attribute):
                 self.links.append((tag, attrs[attribute]))
         if tag == 'a' and 'site-home' in attrs.get('class', '').split():
@@ -108,10 +116,101 @@ def import_readers(gaokao, district):
         if source.is_file() and source.suffix in ('.css', '.js', '.ttf', '.woff', '.woff2'):
             files[GAOKAO / source.relative_to(gaokao)] = source.read_bytes()
     files[DISTRICT] = convert(district.read_text(encoding='utf-8'), 'district').encode()
+    write_files(files)
+
+
+def write_files(files):
     for destination, content in files.items():
         destination.parent.mkdir(parents=True, exist_ok=True)
         if not destination.exists() or destination.read_bytes() != content:
             destination.write_bytes(content)
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError(f'无法唯一定位导入标记：{old}')
+    return text.replace(old, new, 1)
+
+
+def paper_html(text):
+    def remove_local_link(match):
+        return f'<span>{match[4]}</span>' if urlsplit(match[2]).scheme == 'file' else match[0]
+
+    text = ANCHOR.sub(remove_local_link, text)
+    topics = re.search(r'\bdata-topics="([^"]+)"', text)
+    if not topics:
+        raise ValueError('试卷页缺少分类汇编导航')
+    for attribute in ('data-topics', 'href'):
+        text = replace_once(text, f'{attribute}="{topics[1]}"', f'{attribute}="../gaokao/index.html"')
+    text = replace_once(text, '</nav>\n</div></header>', f'</nav>\n{HOME_LINK}\n</div></header>')
+    style = '<style>.masthead-inner{justify-content:flex-start;flex-wrap:wrap}.masthead-inner #library-navigation{margin-inline-start:auto}.site-home{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:.875rem}</style>'
+    return replace_once(text, '</head>', f'{style}</head>')
+
+
+def finale_html(text):
+    button = '<button class="search-trigger" id="search-open"'
+    text = replace_once(text, button, f'<div class="mast-actions">{HOME_LINK}{button}')
+    text = replace_once(text, '查找题目</button></div></header>', '查找题目</button></div></div></header>')
+    style = '.mast-actions{margin-inline-start:auto;display:flex;align-items:center;gap:12px}.mast-actions .search-trigger{margin:0;padding-inline-start:0;white-space:nowrap}.site-home{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:14px var(--ui);text-decoration:underline;text-underline-offset:.24em}@media(max-width:520px){.mast{flex-wrap:wrap}.mast-actions{gap:10px}}'
+    return replace_once(text, '</style></head>', f'\n{style}\n</style></head>')
+
+
+def import_exam_modules(papers, finale):
+    papers = papers.resolve()
+    files = {}
+
+    def add_asset(page, href):
+        url = urlsplit(href)
+        if url.scheme or not url.path or url.path.endswith('.html'):
+            return
+        source, _ = target(page, href, papers)
+        relative = source.relative_to(papers)
+        destination = PAPERS / relative
+        if destination in files:
+            return
+        if relative.parts[0] != 'assets' or source.suffix not in ('.css', '.js', '.png', '.woff', '.woff2', '.ttf'):
+            raise ValueError(f'未获准发布的依赖：{relative}')
+        files[destination] = source.read_bytes()
+        if source.suffix == '.css':
+            for dependency in CSS_URL.findall(files[destination].decode()):
+                add_asset(source, dependency)
+
+    for name in ('index', *EXAMS):
+        source = papers / f'{name}.html'
+        text = paper_html(source.read_text(encoding='utf-8'))
+        for _, href in Page(text).links:
+            add_asset(source, href)
+        files[PAPERS / source.name] = text.encode()
+    files[FINALE] = finale_html(finale.read_text(encoding='utf-8')).encode()
+    write_files(files)
+
+
+def verify_exam_modules():
+    papers = sorted(PAPERS.glob('*.html'))
+    if {page.stem for page in papers} != {'index', *EXAMS}:
+        raise ValueError('整卷目录未覆盖预期的 20 套春秋考')
+    expected = [f'q{number}' for number in range(1, 22)]
+    for paper in papers:
+        if paper.stem != 'index' and parse_file(paper).articles != expected:
+            raise ValueError(f'题号不完整：{paper.name}')
+        if ('nav', '../gaokao/index.html') not in parse_file(paper).links:
+            raise ValueError(f'分类汇编入口异常：{paper.name}')
+    expected_finale = [f'{exam}-q{number}' for exam in EXAMS for number in ('12', '16', '21-3')]
+    if parse_file(FINALE).articles != expected_finale:
+        raise ValueError('压轴题题号或顺序异常')
+    for page in (*papers, FINALE):
+        text = page.read_text(encoding='utf-8')
+        if LOCAL_PATH.search(unquote(text)) or parse_file(page).home_links != [HOME]:
+            raise ValueError(f'本机路径或返回首页链接异常：{page.relative_to(ROOT)}')
+        for _, href in parse_file(page).links:
+            check_link(page, href)
+    for css in PAPERS.rglob('*.css'):
+        for href in CSS_URL.findall(css.read_text(encoding='utf-8')):
+            check_link(css, href)
+    for page in (PAPERS / 'index.html', FINALE):
+        if ('a', page.relative_to(ROOT).as_posix()) not in parse_file(ROOT / 'index.html').links:
+            raise ValueError(f'首页缺少入口：{page.relative_to(ROOT)}')
+    print('已核对 22 页回链、20 套整卷 420 题、60 道压轴题及站内依赖。')
 
 
 def verify():
@@ -129,7 +228,7 @@ def verify():
             if page == DISTRICT and path and path.suffix == '.html' and not path.is_relative_to(DISTRICT.parent) and href != HOME:
                 originals.add(href)
     for css in (GAOKAO / 'assets').glob('*.css'):
-        for href in re.findall(r'url\(\s*["\']?([^"\'\s)]+)', css.read_text(encoding='utf-8')):
+        for href in CSS_URL.findall(css.read_text(encoding='utf-8')):
             check_link(css, href)
     index = (GAOKAO / 'assets/search-index.js').read_text(encoding='utf-8').strip()
     entries = json.loads(index.removeprefix('window.questionIndex = ').removesuffix(';'))
@@ -151,10 +250,17 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='导入或验证站内阅读汇编')
     parser.add_argument('gaokao', type=Path, nargs='?')
     parser.add_argument('district', type=Path, nargs='?')
+    parser.add_argument('--papers', type=Path)
+    parser.add_argument('--finale', type=Path)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    if not args.check and args.gaokao and args.district:
+    if args.check and not any((args.gaokao, args.district, args.papers, args.finale)):
+        pass
+    elif not args.check and args.gaokao and args.district and not (args.papers or args.finale):
         import_readers(args.gaokao, args.district)
-    elif not args.check or args.gaokao or args.district:
-        parser.error('请提供两个阅读源，或仅使用 --check')
+    elif not args.check and args.papers and args.finale and not (args.gaokao or args.district):
+        import_exam_modules(args.papers, args.finale)
+    else:
+        parser.error('请提供两个阅读源、--papers 与 --finale，或仅使用 --check')
     verify()
+    verify_exam_modules()

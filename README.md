@@ -16,6 +16,10 @@
 
 `python3 import-collections.py "$gaokao_reader" "$district_reader_html"` 从两个阅读成品更新站内快照。提交前用 `python3 import-collections.py --check` 检查子页回链、题图、字体及站内锚点。
 
+[上海高考数学真题试卷库](collections/gaokao-papers/index.html)收录 2017—2026 年春考、秋考各 10 套，共 420 题，保留按年份、考次筛选及做题／讲评切换。[上海高考数学·压轴十年](collections/finale/index.html)收录同期 60 道压轴题，使用[独立 Vercel 公开版](https://sh-gaokao-math-finale.vercel.app/)快照，和本地 KaTeX 全量图解审阅版分开。两项均可返回总首页的「专题汇编」。
+
+运行 `python3 import-collections.py --papers "$paper_library_site" --finale "$public_finale_html"` 更新新增模块。整卷库只导入 21 张阅读页及其引用的资源，本地来源保留为文字，不发布源稿和含本机路径的清单。此次压轴公开源的 SHA-256 为 `a87b7ba4f67fa2c9816dbeb334d8b96cbb4f7e9f292919c27638303e1cb573f4`。
+
 ## 2024 届一模、二模
 
 一模、二模各 16 区，均提供学生版和教师版，页面标注「OCR 待校」。学生版仅保留题目；教师版保留原稿的随题解析或卷末答案。嘉定二模第 12 题已据原卷补录，浦东二模的独立解析归入同卷。此批未经完整数学审校，不作为正式下发稿。
