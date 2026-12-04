@@ -1,0 +1,661 @@
+[
+  {
+    "paper": "2024届黄浦区一模",
+    "round": "一模",
+    "district": "黄浦",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "A-HUANGPU-Q12-PROMPT",
+      "G-HUANGPU1-Q2-PROMPT",
+      "H10-HP1-Q12-A",
+      "H10-HP1-Q13-P",
+      "H10-HP1-Q13-A",
+      "H10-HP1-Q15-A1",
+      "H10-HP1-Q15-A2",
+      "H11-HP1-Q17-P423",
+      "H11-HP1-Q17-A427",
+      "H11-HP1-Q18-A481",
+      "H11-HP1-Q19-P517",
+      "H11-HP1-Q19-A541",
+      "H11-HP1-Q19-A565",
+      "H11-HP1-Q19-A587",
+      "H11-HP1-Q19-A601",
+      "H12-HP1-Q20-P607",
+      "H12-HP1-Q20-P611",
+      "H12-HP1-Q20-A619",
+      "H12-HP1-Q20-A637",
+      "H12-HP1-Q21-P667",
+      "H12-HP1-Q21-A677",
+      "H12-HP1-Q21-A709",
+      "H2-HP18-A-P13",
+      "H2-HP20-A635",
+      "H2-HP21-A707",
+      "H4-HP1-Q16-P",
+      "H4-HP1-Q16-A395",
+      "H4-HP1-Q16-A407",
+      "H7-HP1-Q2-A",
+      "H7-HP1-Q3-P",
+      "H7-HP1-Q3-A",
+      "H7-HP1-Q4-P",
+      "H7-HP1-Q4-A",
+      "H8-HP1-Q5-P",
+      "H8-HP1-Q5-A",
+      "H8-HP1-Q7-A",
+      "H8-HP1-Q8-P",
+      "H8-HP1-Q9-P",
+      "H8-HP1-Q9-A",
+      "H8-HP1-Q10-P",
+      "H8-HP1-Q10-A",
+      "H8-HP1-Q11-P",
+      "H8-HP1-Q11-A",
+      "I04-HP1-Q1-P9",
+      "I04-HP1-Q16-A381",
+      "I04-HP1-Q16-A409"
+    ]
+  },
+  {
+    "paper": "2024届徐汇区一模",
+    "round": "一模",
+    "district": "徐汇",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "A-XUHUI-Q1-PROMPT",
+      "A-XUHUI-Q12-ANSWER",
+      "E-XUHUI-Q20-PROMPT",
+      "H2-XH10-A179",
+      "H4-XH1-Q7-P",
+      "I01-XH1-Q16-SOLUTION",
+      "I01-XH1-Q11-ANSWER",
+      "I01-XH1-Q11-A",
+      "I01-XH1-Q11-LAST",
+      "I01-XH1-Q12-HEAD",
+      "I01-XH1-Q12-DERIVATION",
+      "I01-XH1-Q13-PROMPT",
+      "I01-XH1-Q13-ANSWER",
+      "I01-XH1-Q14-ANSWER",
+      "I01-XH1-Q15-ALGEBRA",
+      "I01-XH1-Q15-CASEA",
+      "I01-XH1-Q15-CASED",
+      "I01-XH1-Q16-PROMPT",
+      "I01-XH1-Q16-DEFINITION"
+    ]
+  },
+  {
+    "paper": "2024届长宁区一模",
+    "round": "一模",
+    "district": "长宁",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H7-CN1-Q6-P",
+      "H7-CN1-Q6-A",
+      "H7-CN1-Q7-P",
+      "H9-CN1-Q1-P11",
+      "H9-CN1-Q2-P23",
+      "H9-CN1-Q2-A27",
+      "H9-CN1-Q3-P37",
+      "H9-CN1-Q3-A41",
+      "H9-CN1-Q4-P53",
+      "H9-CN1-Q4-A59",
+      "H9-CN1-Q5-P65",
+      "H9-CN1-Q5-A71",
+      "H9-CN1-Q8-P113",
+      "H9-CN1-Q8-A119",
+      "H9-CN1-Q9-P127",
+      "H9-CN1-Q9-A133",
+      "H9-CN1-Q10-P141",
+      "H9-CN1-Q10-A145",
+      "H9-CN1-Q11-A167",
+      "H9-CN1-Q12-P203",
+      "H9-CN1-Q12-A207",
+      "H9-CN1-Q13-A273",
+      "H9-CN1-Q14-P283",
+      "H9-CN1-Q14-A287",
+      "H9-CN1-Q15-P301",
+      "H9-CN1-Q15-A305",
+      "H9-CN1-Q16-A323",
+      "H9-CN1-Q16-A335"
+    ]
+  },
+  {
+    "paper": "2024届静安区一模",
+    "round": "一模",
+    "district": "静安",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "E-JINGAN-Q21-PROMPT",
+      "H2-JA07-A103",
+      "H2-JA20-A450",
+      "I02-JA1-Q11-EXPLANATION",
+      "I02-JA1-Q11-TOTAL",
+      "I02-JA1-Q12-FUNCTION",
+      "I02-JA1-Q12-ENDPOINT",
+      "I02-JA1-Q13-UNION",
+      "I02-JA1-Q14-BOUND",
+      "I02-JA1-Q14-ODD",
+      "I02-JA1-Q15-PROMPT",
+      "I02-JA1-Q15-ANSWER",
+      "I02-JA1-Q16-TYPO",
+      "I02-JA1-Q16-CIRCLE-EDGE"
+    ]
+  },
+  {
+    "paper": "2024届普陀区一模",
+    "round": "一模",
+    "district": "普陀",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "A-PUTUO-Q12-PROMPT",
+      "A-PUTUO-Q12-ANSWER",
+      "H2-PT09-A153"
+    ]
+  },
+  {
+    "paper": "2024届虹口区一模",
+    "round": "一模",
+    "district": "虹口",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "E-HONGKOU-Q21-PROMPT",
+      "H2-HK09-A171",
+      "H2-HK12-A235",
+      "H2-HK20-A597"
+    ]
+  },
+  {
+    "paper": "2024届杨浦区一模",
+    "round": "一模",
+    "district": "杨浦",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "E-YANGPU-Q4-PROMPT",
+      "E-YANGPU-Q7-PROMPT",
+      "H2-YP04-A57",
+      "I03-YP1-Q11-A",
+      "I03-YP1-Q11-CHORD",
+      "I03-YP1-Q11-AND",
+      "I03-YP1-Q11-EQ",
+      "I03-YP1-Q14-VAR",
+      "I03-YP1-Q14-MEAN",
+      "I03-YP1-Q15-WHEN",
+      "I03-YP1-Q15-Q",
+      "I03-YP1-Q16-PAREN",
+      "I03-YP1-Q16-ESTABLISHED",
+      "I03-YP1-Q16-A",
+      "I03-YP1-Q16-X",
+      "I03-YP1-Q16-RANGE"
+    ]
+  },
+  {
+    "paper": "2024届闵行区一模",
+    "round": "一模",
+    "district": "闵行",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H3-2024-1-闵行-q20-1",
+      "H3-2024-1-闵行-q20-2",
+      "H3-2024-1-闵行-q20-3",
+      "H3-2024-1-闵行-a20-1",
+      "H3-2024-1-闵行-a20-2",
+      "H7-MH1-20-A2",
+      "H7-MH1-20-A3-HEAD",
+      "H7-MH1-20-A3-MAXIMA",
+      "H7-MH1-20-A3-RANGE",
+      "H7-MH1-21-P1",
+      "H7-MH1-21-P3",
+      "H9-MH-01-answer",
+      "H9-MH-02-prompt",
+      "H9-MH-02-answer",
+      "H9-MH-03-prompt",
+      "H9-MH-03-answer",
+      "H9-MH-04-answer",
+      "H9-MH-05-answer",
+      "H9-MH-06-prompt",
+      "H9-MH-06-answer",
+      "H9-MH-07-prompt",
+      "H9-MH-07-answer",
+      "H9-MH-08-prompt",
+      "H9-MH-10-prompt",
+      "H9-MH-10-answer",
+      "H9-MH-11-prompt",
+      "H9-MH-11-answer",
+      "H9-MH-12-prompt",
+      "H9-MH-13-answer",
+      "H9-MH-15-prompt",
+      "H9-MH-16-prompt",
+      "H9-MH-16-answer",
+      "H9-MH-12-answer",
+      "H9-MH-15-answer",
+      "H9-MH-17-prompt",
+      "H9-MH-17-answer",
+      "H9-MH-18-prompt",
+      "H9-MH-18-answer",
+      "H9-MH-19-prompt",
+      "H9-MH-19-answer",
+      "H9-MH-21-answer"
+    ]
+  },
+  {
+    "paper": "2024届宝山区一模",
+    "round": "一模",
+    "district": "宝山",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "E-BAOSHAN-Q21-PROMPT",
+      "H3-2024-1-宝山-a19-1",
+      "H3-2024-1-宝山-a19-2",
+      "H3-2024-1-宝山-a19-3",
+      "H3-2024-1-宝山-a19-4",
+      "H3-2024-1-宝山-a21-1"
+    ]
+  },
+  {
+    "paper": "2024届嘉定区一模",
+    "round": "一模",
+    "district": "嘉定",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "F-JIADING-Q2-PROMPT",
+      "F-JIADING-Q12-PROMPT"
+    ]
+  },
+  {
+    "paper": "2024届浦东新区一模",
+    "round": "一模",
+    "district": "浦东",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H3-2024-1-浦东-q6-1",
+      "H3-2024-1-浦东-a6-1",
+      "H3-2024-1-浦东-a19-1",
+      "H3-2024-1-浦东-a19-2",
+      "H3-2024-1-浦东-a19-3",
+      "H7-PD1-Q20-P",
+      "H7-PD1-Q20-A"
+    ]
+  },
+  {
+    "paper": "2024届金山区一模",
+    "round": "一模",
+    "district": "金山",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "E-JINSHAN-Q21-PROMPT",
+      "E-JINSHAN-Q21-ANSWER",
+      "H10-JS1-Q15-ANSWER-AB",
+      "H10-JS1-Q15-ANSWER-CD",
+      "H3-2024-1-金山-q15-1",
+      "H3-2024-1-金山-q15-2",
+      "H3-2024-1-金山-q15-3",
+      "H6-JS1-Q20-P",
+      "H6-JS1-Q20-A"
+    ]
+  },
+  {
+    "paper": "2024届松江区一模",
+    "round": "一模",
+    "district": "松江",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H3-2024-1-松江-q12-1",
+      "H3-2024-1-松江-a12-1",
+      "H3-2024-1-松江-a12-2",
+      "H3-2024-1-松江-a12-3",
+      "H3-2024-1-松江-a12-4",
+      "H3-2024-1-松江-a21-1",
+      "H3-2024-1-松江-a21-2"
+    ]
+  },
+  {
+    "paper": "2024届青浦区一模",
+    "round": "一模",
+    "district": "青浦",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H3-2024-1-青浦-a16-1",
+      "H3-2024-1-青浦-a16-2",
+      "H3-2024-1-青浦-q20-1",
+      "H3-2024-1-青浦-q20-2",
+      "H3-2024-1-青浦-a20-1",
+      "H3-2024-1-青浦-a20-2"
+    ]
+  },
+  {
+    "paper": "2024届奉贤区一模",
+    "round": "一模",
+    "district": "奉贤",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "E-FENGFENG-Q8-PROMPT",
+      "F-FENGXIAN-Q20-PROMPT",
+      "F-FENGXIAN-Q20-DUP"
+    ]
+  },
+  {
+    "paper": "2024届崇明区一模",
+    "round": "一模",
+    "district": "崇明",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "F-CHONGMING-Q11-PROMPT",
+      "F-CHONGMING-Q11-ANSWER",
+      "H4-CM1-Q18-P",
+      "H4-CM1-Q18-A449",
+      "H4-CM1-Q18-A455"
+    ]
+  },
+  {
+    "paper": "2024届黄浦区二模",
+    "round": "二模",
+    "district": "黄浦",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "C-HUANGPU-Q1-PROMPT",
+      "C-HUANGPU-Q7-PROMPT",
+      "C-HUANGPU-Q9-APPENDIX",
+      "H10-HP2-Q12-PROMPT"
+    ]
+  },
+  {
+    "paper": "2024届徐汇区二模",
+    "round": "二模",
+    "district": "徐汇",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "C-XUHUI-Q21-PROMPT",
+      "C-XUHUI-Q17-ANSWER",
+      "C-XUHUI-Q17-MATCHED-ANSWER",
+      "H15-XH2-Q21-P2",
+      "H15-XH2-Q21-A1",
+      "H5-XH2-Q20-P",
+      "I01-XH2-Q11-NAMES",
+      "I01-XH2-Q12-NORMS",
+      "I01-XH2-Q13-MODULUS",
+      "I01-XH2-Q14-OPTIONS",
+      "I01-XH2-Q15-INTERVAL",
+      "I01-XH2-Q16-PROMPT"
+    ]
+  },
+  {
+    "paper": "2024届长宁区二模",
+    "round": "二模",
+    "district": "长宁",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H13-CN2-Q13-PROMPT"
+    ]
+  },
+  {
+    "paper": "2024届静安区二模",
+    "round": "二模",
+    "district": "静安",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "C-JINGAN-Q21-PROMPT",
+      "H1-JA2-Q18-P",
+      "H1-JA2-Q19-P1",
+      "H1-JA2-Q18-M",
+      "H1-JA2-Q19-M",
+      "H1-JA2-Q20-M",
+      "H1-JA2-Q21-M1",
+      "I02-JA2-Q13-OPTIONS",
+      "I02-JA2-Q14-PLANES",
+      "I02-JA2-Q15-OPTION-LABEL",
+      "I02-JA2-Q16-LAYOUT"
+    ]
+  },
+  {
+    "paper": "2024届普陀区二模",
+    "round": "二模",
+    "district": "普陀",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "C-PUTUO-Q9-PROMPT",
+      "C-PUTUO-Q18-ANSWER",
+      "C-PUTUO-Q18-ANSWER-OMEGA",
+      "C-PUTUO-Q18-MATCHED-ANSWER-OMEGA",
+      "E-PUTUO-Q4-PROMPT",
+      "F-PUTUO2-Q21-PROMPT",
+      "H13-PT2-Q21-APX",
+      "H13-PT2-Q21-AA"
+    ]
+  },
+  {
+    "paper": "2024届虹口区二模",
+    "round": "二模",
+    "district": "虹口",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H5-HK2-Q7-AA",
+      "H5-HK2-Q13-P"
+    ]
+  },
+  {
+    "paper": "2024届杨浦区二模",
+    "round": "二模",
+    "district": "杨浦",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "C-YANGPU-Q20-PROMPT",
+      "F-YANGPU2-Q16-PROMPT",
+      "F-YANGPU2-Q16-APPENDIX",
+      "H5-YP2-Q13-AA"
+    ]
+  },
+  {
+    "paper": "2024届闵行区二模",
+    "round": "二模",
+    "district": "闵行",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "C-MINHANG-Q2-PROMPT",
+      "C-MINHANG-Q9-PROMPT",
+      "C-MINHANG-Q8-MATCHED-ANSWER",
+      "C-MINHANG-Q9-MATCHED-ANSWER",
+      "H11-MH2-01-prompt",
+      "H11-MH2-01-answer",
+      "H11-MH2-02-prompt",
+      "H11-MH2-05-prompt",
+      "H11-MH2-06-prompt",
+      "H11-MH2-09-prompt",
+      "H11-MH2-10-conic",
+      "H11-MH2-10-points",
+      "H11-MH2-14-options",
+      "H11-MH2-15-reference",
+      "H11-MH2-17-sides",
+      "H11-MH2-17-expression",
+      "H11-MH2-17-answer",
+      "H11-MH2-18-prompt",
+      "H11-MH2-18-answer",
+      "H11-MH2-19-definition",
+      "H11-MH2-19-total",
+      "H11-MH2-19-values",
+      "H11-MH2-20-punctuation",
+      "H11-MH2-20-areas",
+      "H11-MH2-20-system",
+      "H11-MH2-20-range",
+      "H13-MH2-Q13-PROMPT",
+      "H13-MH2-Q21-PROMPT",
+      "H13-MH2-Q21-APX",
+      "H13-MH2-Q21-AA"
+    ]
+  },
+  {
+    "paper": "2024届宝山区二模",
+    "round": "二模",
+    "district": "宝山",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "D-BAOSHAN-Q19-MATCHED-ANSWER"
+    ]
+  },
+  {
+    "paper": "2024届嘉定区二模",
+    "round": "二模",
+    "district": "嘉定",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H1-JD2-Q12-P",
+      "H1-JD2-Q12-A",
+      "H1-JD2-Q16-P"
+    ]
+  },
+  {
+    "paper": "2024届浦东新区二模",
+    "round": "二模",
+    "district": "浦东",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "H14-PD-Q11-M",
+      "H14-PD-Q12-VECTOR",
+      "H14-PD-Q12-ANSWER-NOTE",
+      "H4-2024-2-浦东-aa7-pdf",
+      "H4-2024-2-浦东-aa8-pdf",
+      "H5-PD2-Q5-P",
+      "H5-PD2-Q7-P",
+      "H5-PD2-Q8-P",
+      "H5-PD2-Q10-P"
+    ]
+  },
+  {
+    "paper": "2024届金山区二模",
+    "round": "二模",
+    "district": "金山",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": []
+  },
+  {
+    "paper": "2024届松江区二模",
+    "round": "二模",
+    "district": "松江",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "D-松江-q18",
+      "G4-SONGJIANG-Q2-PROMPT",
+      "G4-SONGJIANG-Q9-PROMPT",
+      "G4-SONGJIANG-Q12-PROMPT",
+      "G4-SONGJIANG-Q17-PROMPT",
+      "G4-SONGJIANG-Q19-PROMPT-A",
+      "G4-SONGJIANG-Q19-PROMPT-B",
+      "G4-SONGJIANG-Q20-PROMPT-A",
+      "G4-SONGJIANG-Q20-PROMPT-B",
+      "G4-SONGJIANG-Q20-PROMPT-C",
+      "G4-SONGJIANG-Q2-APPENDIX",
+      "H14-SJ-Q18-GEOMETRY",
+      "H14-SJ-Q18-VECTORS",
+      "H14-SJ-Q18-ABS-DOT",
+      "I1-SJ2-Q2-AA"
+    ]
+  },
+  {
+    "paper": "2024届青浦区二模",
+    "round": "二模",
+    "district": "青浦",
+    "student": true,
+    "question_issues": {
+      "20": [
+        "原稿图注为“21（2）图”，按图中的双曲线、焦点与内切圆对应到本题。"
+      ]
+    },
+    "formula_issues": {},
+    "patches": [
+      "D-青浦-q09",
+      "D-青浦-q13",
+      "D-青浦-q15",
+      "G4-QINGPU-Q2-PROMPT",
+      "G4-QINGPU-Q12-PROMPT",
+      "G4-QINGPU-Q15-PROMPT",
+      "G4-QINGPU-Q17-PROMPT-A",
+      "G4-QINGPU-Q17-PROMPT-B",
+      "G4-QINGPU-Q21-PROMPT-A",
+      "G4-QINGPU-Q21-PROMPT-B",
+      "G4-QINGPU-Q21-PROMPT-C",
+      "H10-QP2-Q20-AA3-SUFFICIENCY",
+      "H4-2024-2-青浦-aa3-pdf",
+      "H5-QP2-Q20-P1",
+      "H5-QP2-Q20-P2",
+      "H7-QP2-20-P3",
+      "H7-QP2-20-AA1",
+      "H7-QP2-20-AP1",
+      "H7-QP2-20-AA2",
+      "H7-QP2-20-AA2-K"
+    ]
+  },
+  {
+    "paper": "2024届奉贤区二模",
+    "round": "二模",
+    "district": "奉贤",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": [
+      "G4-FENGXIAN-Q9-PROMPT"
+    ]
+  },
+  {
+    "paper": "2024届崇明区二模",
+    "round": "二模",
+    "district": "崇明",
+    "student": true,
+    "question_issues": {},
+    "formula_issues": {},
+    "patches": []
+  }
+]

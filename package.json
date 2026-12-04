@@ -1,0 +1,16 @@
+{
+  "name": "shanghai-math-catalog",
+  "private": true,
+  "scripts": {
+    "build:home": "node build-home-tools.mjs",
+    "check:home": "node build-home-tools.mjs --check && python3 build-home-catalog.py --check"
+  },
+  "dependencies": {
+    "glisse": "1.0.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

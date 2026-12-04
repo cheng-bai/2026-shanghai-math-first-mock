@@ -2,6 +2,25 @@
 
 阅读站：<https://cheng-bai.github.io/2026-shanghai-math-first-mock/>
 
+首页列出各区试卷、FY27 来源卷和各届专题。各分组默认收起，在首页展开后即可点击所需版本直达正文；搜索自动展开命中分组，清空后恢复搜索前的展开状态。原有目录继续兼容旧链接。阅读目录更新后运行 `python3 build-home-catalog.py` 同步静态首页，提交前可用 `python3 build-home-catalog.py --check` 检查。关闭 JavaScript 后仍可展开目录、使用直链，只有搜索需要 JavaScript。
+
+首页搜索框和定位工具栏使用 Glisse。修改 `catalog-tools.jsx` 后运行 `npm ci`、`npm run build:home`，并提交生成的 `assets/catalog-tools.js`；`npm run check:home` 检查脚本与静态目录。GitHub Pages 直接提供成品，无须运行 Node.js，也不从 CDN 拉取首页依赖。
+
+## 2024 届一模、二模
+
+一模、二模各 16 区，均提供学生版和教师版，页面标注「OCR 待校」。学生版仅保留题目；教师版保留原稿的随题解析或卷末答案。嘉定二模第 12 题已据原卷补录，浦东二模的独立解析归入同卷。此批未经完整数学审校，不作为正式下发稿。
+
+使用 Python 3、Pandoc、Node.js 和站内 KaTeX 重新生成。`source_root` 是包含 `2024届一模`、`2024届二模` 的源稿根目录；`review_data` 是包含 `patches.json` 和 15 区答案锚点的校订目录。源稿与校订输入未随站点提交，浏览成品不需要这些文件。
+
+```sh
+python3 import-2024-papers.py "$source_root" --review-data "$review_data"
+python3 build-home-catalog.py
+python3 import-2024-papers.py "$source_root" --review-data "$review_data" --check
+python3 build-home-catalog.py --check
+```
+
+`2024届模卷/sources.json` 锁定源文件指纹与切分行号；`2024届模卷/review.json` 记录识别和渲染待核项。重建不写入源稿，也不生成新的 PDF 或专题分类。
+
 题目和解析的阅读页仍在本仓库。136 个 PDF（约 160 MB）改由 GitHub Release [`source-pdfs-v1`](https://github.com/cheng-bai/2026-shanghai-math-first-mock/releases/tag/source-pdfs-v1) 提供，页面上的下载入口集中在 [PDF 下载目录](source-pdfs/index.html)。
 
 GitHub 会去掉附件名里的中文，所以保存到电脑时的文件名是英文。原来的中文文件名、原路径和校验值记在 [source-pdfs/manifest.json](source-pdfs/manifest.json)，Release 里每个附件的 label 也是原路径。
