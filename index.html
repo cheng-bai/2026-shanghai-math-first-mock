@@ -33,6 +33,17 @@ h1{font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.25;margin:0}
 .jumps a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .search-status{margin:0;color:var(--muted);font-size:.95rem}
 .search-status:not(:empty){margin-top:14px}
+.collections{margin-top:20px;scroll-margin-top:12px}
+.collections h2{margin:0 0 10px;font-size:1.25rem}
+.collection-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
+.collection-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+.collection-link:hover,.collection-link:focus-visible{background:var(--highlight)}
+.collection-link small{display:block;margin-top:4px;color:var(--muted);font-size:.875rem;line-height:1.5}
+.answer-check{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;margin-top:20px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.answer-check h2{font-size:1.25rem;margin:0 0 4px}
+.answer-check p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.answer-check-links{display:flex;flex-wrap:wrap;gap:0 16px}
+.answer-check-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .catalog{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:32px;padding-block:23px 40px}
 .catalog-column{grid-column:1/-1;min-width:0;scroll-margin-top:12px}
 .catalog-column:target>h2{color:var(--link)}
@@ -54,7 +65,25 @@ h1{font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.25;margin:0}
 .single-edition{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;text-decoration:none}
 .single-edition .edition-label{padding-inline:6px;font-size:.93rem;text-decoration:underline;text-decoration-color:#708e82;text-underline-offset:.24em}
 .item-links a:hover,.single-edition:hover{background:var(--highlight)}
+.district-directory{grid-column:1/-1;scroll-margin-top:16px}
+.district-jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.district-jumps a{display:grid;place-items:center;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);text-decoration:none}
+.district-jumps a:hover,.district-jumps a:focus-visible{background:var(--highlight)}
+.district-panel{display:none;scroll-margin-top:16px;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.district-panel:target{display:block}
+.district-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.district-panel-heading h3{margin:0;font-size:1.25rem}
+.district-panel-heading a{display:inline-flex;min-height:44px;align-items:center;font-size:.9375rem}
+.district-years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.district-year{min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.district-year h4{margin:0;padding:8px 10px;background:var(--highlight)}
+.district-year h4 span{margin-inline-start:.5em;font-size:.875rem;font-weight:400;color:var(--muted)}
+.district-exam{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;padding:0 10px;min-height:44px}
+.district-exam + .district-exam{border-top:1px solid var(--line)}
+.district-editions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:0 12px;font-size:.9375rem}
+.district-editions a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:.875rem;color:var(--muted)}
+@media(max-width:800px){.district-years{grid-template-columns:1fr}}
 @media(max-width:920px) and (min-width:801px){.catalog{gap:20px}.catalog ul{padding-inline:8px}.catalog-item{gap:0 4px}.item-links{gap:0}.item-links a{padding-inline:4px}}
 @media(max-width:800px){
   .wrap{width:min(100% - 32px,720px)}
@@ -79,7 +108,9 @@ h1{font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.25;margin:0}
       </div>
       <nav class="jumps" aria-label="首页定位">
         <a href="#papers">试卷</a>
+        <a href="#districts">按区查卷</a>
         <a href="#topics">专题</a>
+        <a href="#collections">专题汇编</a>
         <a href="source-pdfs/index.html">PDF 下载</a>
       </nav>
       <div class="enhanced-tools" id="catalog-tools" hidden></div>
@@ -87,6 +118,27 @@ h1{font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.25;margin:0}
   </div>
 </header>
 <main class="wrap">
+  <section class="collections" id="collections" aria-labelledby="collections-title">
+    <h2 id="collections-title">专题汇编</h2>
+    <div class="collection-links">
+      <a class="collection-link" href="collections/gaokao/index.html">
+        <span><strong>上海高考真题分类汇编</strong><small>按题型和解法查题，含答案解析与迁移变式</small></span><span aria-hidden="true">→</span>
+      </a>
+      <a class="collection-link" href="collections/district-q21/index.html">
+        <span><strong>上海区模第 21 题专题汇编</strong><small>按主题练习区模第 21 题，查看逐问讲评</small></span><span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <section class="answer-check" aria-labelledby="answer-check-title">
+    <div>
+      <h2 id="answer-check-title">一模答题自查表</h2>
+      <p>2025、2026 届各一页，按题号标记做对、做错或未做。</p>
+    </div>
+    <div class="answer-check-links">
+      <a href="answer-check/index.html">网页预览</a>
+      <a href="answer-check/上海高三一模数学-答题自查表.pdf" download>下载 A4 横向打印版</a>
+    </div>
+  </section>
   <p class="search-status" id="search-status" role="status"></p>
   <div class="catalog">
     <!-- BEGIN GENERATED CATALOG -->
@@ -297,6 +349,299 @@ h1{font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.25;margin:0}
         <li class="catalog-item" data-search="概率与统计 2025二模 · 专题汇编 2025二模概率与统计 学生版 教师版"><span class="item-name">概率与统计</span><span class="item-links"><a href="多年度分类汇编扩展/2025二模/本地阅读预览/概率与统计专题/学生版.html" aria-label="学生版：2025二模 · 专题汇编 概率与统计">学生版</a><a href="多年度分类汇编扩展/2025二模/本地阅读预览/概率与统计专题/教师版.html" aria-label="教师版：2025二模 · 专题汇编 概率与统计">教师版</a></span></li>
         <li class="catalog-item" data-search="新定义与综合 2025二模 · 专题汇编 2025二模新定义与综合 学生版 教师版"><span class="item-name">新定义与综合</span><span class="item-links"><a href="多年度分类汇编扩展/2025二模/本地阅读预览/新定义与综合专题/学生版.html" aria-label="学生版：2025二模 · 专题汇编 新定义与综合">学生版</a><a href="多年度分类汇编扩展/2025二模/本地阅读预览/新定义与综合专题/教师版.html" aria-label="教师版：2025二模 · 专题汇编 新定义与综合">教师版</a></span></li>
       </ul></details>
+    </section>
+    <section class="district-directory" id="districts" aria-labelledby="districts-title">
+      <h2 id="districts-title">按区查卷</h2>
+      <nav class="district-jumps" aria-label="选择区">
+        <a href="#district-黄浦区">黄浦区</a>
+        <a href="#district-徐汇区">徐汇区</a>
+        <a href="#district-长宁区">长宁区</a>
+        <a href="#district-静安区">静安区</a>
+        <a href="#district-普陀区">普陀区</a>
+        <a href="#district-虹口区">虹口区</a>
+        <a href="#district-杨浦区">杨浦区</a>
+        <a href="#district-闵行区">闵行区</a>
+        <a href="#district-宝山区">宝山区</a>
+        <a href="#district-嘉定区">嘉定区</a>
+        <a href="#district-浦东新区">浦东新区</a>
+        <a href="#district-金山区">金山区</a>
+        <a href="#district-松江区">松江区</a>
+        <a href="#district-青浦区">青浦区</a>
+        <a href="#district-奉贤区">奉贤区</a>
+        <a href="#district-崇明区">崇明区</a>
+      </nav>
+      <section class="district-panel" id="district-黄浦区" aria-labelledby="district-黄浦区-title">
+        <div class="district-panel-heading"><h3 id="district-黄浦区-title">黄浦区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/黄浦/学生版.html" aria-label="黄浦区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/黄浦/教师版.html" aria-label="黄浦区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/黄浦/学生版.html" aria-label="黄浦区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/黄浦/教师版.html" aria-label="黄浦区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/黄浦卷/学生版.html" aria-label="黄浦区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/黄浦卷/教师版.html" aria-label="黄浦区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/黄浦卷/学生版.html" aria-label="黄浦区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/黄浦卷/教师版.html" aria-label="黄浦区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/黄浦.html" aria-label="黄浦区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/黄浦卷/学生版.html" aria-label="黄浦区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/黄浦卷/教师版.html" aria-label="黄浦区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-徐汇区" aria-labelledby="district-徐汇区-title">
+        <div class="district-panel-heading"><h3 id="district-徐汇区-title">徐汇区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/徐汇/学生版.html" aria-label="徐汇区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/徐汇/教师版.html" aria-label="徐汇区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/徐汇/学生版.html" aria-label="徐汇区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/徐汇/教师版.html" aria-label="徐汇区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/徐汇卷/学生版.html" aria-label="徐汇区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/徐汇卷/教师版.html" aria-label="徐汇区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/徐汇卷/学生版.html" aria-label="徐汇区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/徐汇卷/教师版.html" aria-label="徐汇区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/徐汇.html" aria-label="徐汇区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/徐汇卷/学生版.html" aria-label="徐汇区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/徐汇卷/教师版.html" aria-label="徐汇区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-长宁区" aria-labelledby="district-长宁区-title">
+        <div class="district-panel-heading"><h3 id="district-长宁区-title">长宁区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/长宁/学生版.html" aria-label="长宁区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/长宁/教师版.html" aria-label="长宁区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/长宁/学生版.html" aria-label="长宁区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/长宁/教师版.html" aria-label="长宁区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/长宁卷/学生版.html" aria-label="长宁区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/长宁卷/教师版.html" aria-label="长宁区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/长宁卷/学生版.html" aria-label="长宁区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/长宁卷/教师版.html" aria-label="长宁区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/长宁.html" aria-label="长宁区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/长宁卷/学生版.html" aria-label="长宁区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/长宁卷/教师版.html" aria-label="长宁区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-静安区" aria-labelledby="district-静安区-title">
+        <div class="district-panel-heading"><h3 id="district-静安区-title">静安区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/静安/学生版.html" aria-label="静安区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/静安/教师版.html" aria-label="静安区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/静安/学生版.html" aria-label="静安区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/静安/教师版.html" aria-label="静安区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/静安卷/学生版.html" aria-label="静安区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/静安卷/教师版.html" aria-label="静安区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/静安卷/学生版.html" aria-label="静安区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/静安卷/教师版.html" aria-label="静安区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/静安.html" aria-label="静安区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/静安卷/学生版.html" aria-label="静安区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/静安卷/教师版.html" aria-label="静安区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-普陀区" aria-labelledby="district-普陀区-title">
+        <div class="district-panel-heading"><h3 id="district-普陀区-title">普陀区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/普陀/学生版.html" aria-label="普陀区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/普陀/教师版.html" aria-label="普陀区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/普陀/学生版.html" aria-label="普陀区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/普陀/教师版.html" aria-label="普陀区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/普陀卷/学生版.html" aria-label="普陀区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/普陀卷/教师版.html" aria-label="普陀区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/普陀卷/学生版.html" aria-label="普陀区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/普陀卷/教师版.html" aria-label="普陀区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/普陀.html" aria-label="普陀区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/普陀卷/学生版.html" aria-label="普陀区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/普陀卷/教师版.html" aria-label="普陀区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-虹口区" aria-labelledby="district-虹口区-title">
+        <div class="district-panel-heading"><h3 id="district-虹口区-title">虹口区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/虹口/学生版.html" aria-label="虹口区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/虹口/教师版.html" aria-label="虹口区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/虹口/学生版.html" aria-label="虹口区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/虹口/教师版.html" aria-label="虹口区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/虹口卷/学生版.html" aria-label="虹口区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/虹口卷/教师版.html" aria-label="虹口区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/虹口卷/学生版.html" aria-label="虹口区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/虹口卷/教师版.html" aria-label="虹口区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/虹口.html" aria-label="虹口区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/虹口卷/学生版.html" aria-label="虹口区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/虹口卷/教师版.html" aria-label="虹口区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-杨浦区" aria-labelledby="district-杨浦区-title">
+        <div class="district-panel-heading"><h3 id="district-杨浦区-title">杨浦区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/杨浦/学生版.html" aria-label="杨浦区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/杨浦/教师版.html" aria-label="杨浦区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/杨浦/学生版.html" aria-label="杨浦区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/杨浦/教师版.html" aria-label="杨浦区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/杨浦卷/学生版.html" aria-label="杨浦区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/杨浦卷/教师版.html" aria-label="杨浦区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/杨浦卷/学生版.html" aria-label="杨浦区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/杨浦卷/教师版.html" aria-label="杨浦区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/杨浦.html" aria-label="杨浦区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/杨浦卷/学生版.html" aria-label="杨浦区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/杨浦卷/教师版.html" aria-label="杨浦区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-闵行区" aria-labelledby="district-闵行区-title">
+        <div class="district-panel-heading"><h3 id="district-闵行区-title">闵行区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/闵行/学生版.html" aria-label="闵行区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/闵行/教师版.html" aria-label="闵行区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/闵行/学生版.html" aria-label="闵行区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/闵行/教师版.html" aria-label="闵行区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/闵行卷/学生版.html" aria-label="闵行区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/闵行卷/教师版.html" aria-label="闵行区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/闵行卷/学生版.html" aria-label="闵行区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/闵行卷/教师版.html" aria-label="闵行区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/闵行.html" aria-label="闵行区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/闵行卷/学生版.html" aria-label="闵行区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/闵行卷/教师版.html" aria-label="闵行区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-宝山区" aria-labelledby="district-宝山区-title">
+        <div class="district-panel-heading"><h3 id="district-宝山区-title">宝山区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/宝山/学生版.html" aria-label="宝山区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/宝山/教师版.html" aria-label="宝山区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/宝山/学生版.html" aria-label="宝山区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/宝山/教师版.html" aria-label="宝山区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/宝山卷/学生版.html" aria-label="宝山区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/宝山卷/教师版.html" aria-label="宝山区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/宝山卷/学生版.html" aria-label="宝山区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/宝山卷/教师版.html" aria-label="宝山区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/宝山.html" aria-label="宝山区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/宝山卷/学生版.html" aria-label="宝山区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/宝山卷/教师版.html" aria-label="宝山区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-嘉定区" aria-labelledby="district-嘉定区-title">
+        <div class="district-panel-heading"><h3 id="district-嘉定区-title">嘉定区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/嘉定/学生版.html" aria-label="嘉定区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/嘉定/教师版.html" aria-label="嘉定区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/嘉定/学生版.html" aria-label="嘉定区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/嘉定/教师版.html" aria-label="嘉定区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/嘉定卷/学生版.html" aria-label="嘉定区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/嘉定卷/教师版.html" aria-label="嘉定区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/嘉定卷/学生版.html" aria-label="嘉定区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/嘉定卷/教师版.html" aria-label="嘉定区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/嘉定.html" aria-label="嘉定区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/嘉定卷/学生版.html" aria-label="嘉定区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/嘉定卷/教师版.html" aria-label="嘉定区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-浦东新区" aria-labelledby="district-浦东新区-title">
+        <div class="district-panel-heading"><h3 id="district-浦东新区-title">浦东新区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/浦东/学生版.html" aria-label="浦东新区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/浦东/教师版.html" aria-label="浦东新区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/浦东/学生版.html" aria-label="浦东新区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/浦东/教师版.html" aria-label="浦东新区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/浦东卷/学生版.html" aria-label="浦东新区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/浦东卷/教师版.html" aria-label="浦东新区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/浦东卷/学生版.html" aria-label="浦东新区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/浦东卷/教师版.html" aria-label="浦东新区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/浦东.html" aria-label="浦东新区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/浦东卷/学生版.html" aria-label="浦东新区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/浦东卷/教师版.html" aria-label="浦东新区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-金山区" aria-labelledby="district-金山区-title">
+        <div class="district-panel-heading"><h3 id="district-金山区-title">金山区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/金山/学生版.html" aria-label="金山区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/金山/教师版.html" aria-label="金山区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/金山/学生版.html" aria-label="金山区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/金山/教师版.html" aria-label="金山区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/金山卷/学生版.html" aria-label="金山区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/金山卷/教师版.html" aria-label="金山区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/金山卷/学生版.html" aria-label="金山区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/金山卷/教师版.html" aria-label="金山区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/金山.html" aria-label="金山区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/金山卷/学生版.html" aria-label="金山区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/金山卷/教师版.html" aria-label="金山区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-松江区" aria-labelledby="district-松江区-title">
+        <div class="district-panel-heading"><h3 id="district-松江区-title">松江区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/松江/学生版.html" aria-label="松江区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/松江/教师版.html" aria-label="松江区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/松江/学生版.html" aria-label="松江区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/松江/教师版.html" aria-label="松江区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/松江卷/学生版.html" aria-label="松江区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/松江卷/教师版.html" aria-label="松江区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/松江卷/学生版.html" aria-label="松江区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/松江卷/教师版.html" aria-label="松江区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/松江.html" aria-label="松江区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/松江卷/学生版.html" aria-label="松江区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/松江卷/教师版.html" aria-label="松江区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-青浦区" aria-labelledby="district-青浦区-title">
+        <div class="district-panel-heading"><h3 id="district-青浦区-title">青浦区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/青浦/学生版.html" aria-label="青浦区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/青浦/教师版.html" aria-label="青浦区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/青浦/学生版.html" aria-label="青浦区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/青浦/教师版.html" aria-label="青浦区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/青浦卷/学生版.html" aria-label="青浦区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/青浦卷/教师版.html" aria-label="青浦区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/青浦卷/学生版.html" aria-label="青浦区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/青浦卷/教师版.html" aria-label="青浦区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/青浦.html" aria-label="青浦区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/青浦卷/学生版.html" aria-label="青浦区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/青浦卷/教师版.html" aria-label="青浦区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-奉贤区" aria-labelledby="district-奉贤区-title">
+        <div class="district-panel-heading"><h3 id="district-奉贤区-title">奉贤区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/奉贤/学生版.html" aria-label="奉贤区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/奉贤/教师版.html" aria-label="奉贤区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/奉贤/学生版.html" aria-label="奉贤区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/奉贤/教师版.html" aria-label="奉贤区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/奉贤卷/学生版.html" aria-label="奉贤区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/奉贤卷/教师版.html" aria-label="奉贤区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/奉贤卷/学生版.html" aria-label="奉贤区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/奉贤卷/教师版.html" aria-label="奉贤区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/奉贤.html" aria-label="奉贤区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/奉贤卷/学生版.html" aria-label="奉贤区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/奉贤卷/教师版.html" aria-label="奉贤区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="district-panel" id="district-崇明区" aria-labelledby="district-崇明区-title">
+        <div class="district-panel-heading"><h3 id="district-崇明区-title">崇明区</h3><a href="#districts">切换区</a></div>
+        <div class="district-years">
+          <div class="district-year"><h4>2024届 <span>OCR 待校</span></h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2024届模卷/一模/崇明/学生版.html" aria-label="崇明区 2024一模 学生版">学生版</a><a href="2024届模卷/一模/崇明/教师版.html" aria-label="崇明区 2024一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="2024届模卷/二模/崇明/学生版.html" aria-label="崇明区 2024二模 学生版">学生版</a><a href="2024届模卷/二模/崇明/教师版.html" aria-label="崇明区 2024二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2025届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025一模/原卷阅读/崇明卷/学生版.html" aria-label="崇明区 2025一模 学生版">学生版</a><a href="多年度分类汇编扩展/2025一模/原卷阅读/崇明卷/教师版.html" aria-label="崇明区 2025一模 教师版">教师版</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2025二模/原卷阅读/崇明卷/学生版.html" aria-label="崇明区 2025二模 学生版">学生版</a><a href="多年度分类汇编扩展/2025二模/原卷阅读/崇明卷/教师版.html" aria-label="崇明区 2025二模 教师版">教师版</a></span></div>
+          </div>
+          <div class="district-year"><h4>2026届</h4>
+            <div class="district-exam"><strong>一模</strong><span class="district-editions"><a href="2026一模-原卷网页制作/web/崇明.html" aria-label="崇明区 2026一模 原卷（含答案）">原卷（含答案）</a></span></div>
+            <div class="district-exam"><strong>二模</strong><span class="district-editions"><a href="多年度分类汇编扩展/2026二模/原卷阅读/崇明卷/学生版.html" aria-label="崇明区 2026二模 学生版">学生版</a><a href="多年度分类汇编扩展/2026二模/原卷阅读/崇明卷/教师版.html" aria-label="崇明区 2026二模 教师版">教师版</a></span></div>
+          </div>
+        </div>
+      </section>
     </section>
     <!-- END GENERATED CATALOG -->
   </div>

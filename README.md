@@ -4,7 +4,17 @@
 
 首页列出各区试卷、FY27 来源卷和各届专题。各分组默认收起，在首页展开后即可点击所需版本直达正文；搜索自动展开命中分组，清空后恢复搜索前的展开状态。原有目录继续兼容旧链接。阅读目录更新后运行 `python3 build-home-catalog.py` 同步静态首页，提交前可用 `python3 build-home-catalog.py --check` 检查。关闭 JavaScript 后仍可展开目录、使用直链，只有搜索需要 JavaScript。
 
+「按区查卷」把同一区的各届一模、二模放在一起，用同一套试卷目录生成；可分享具体区的首页链接（如 `#district-普陀区`），无需 JavaScript。
+
+「一模答题自查表」提供 [网页预览](answer-check/index.html) 和 [A4 横向打印 PDF](answer-check/上海高三一模数学-答题自查表.pdf)。2025、2026 届各一页，一卷一行，按上海高考题型排列第 1–21 题，供学生在纸上标记对错。站内保留静态成品，不依赖构建脚本或原始试卷。
+
 首页搜索框和定位工具栏使用 Glisse。修改 `catalog-tools.jsx` 后运行 `npm ci`、`npm run build:home`，并提交生成的 `assets/catalog-tools.js`；`npm run check:home` 检查脚本与静态目录。GitHub Pages 直接提供成品，无须运行 Node.js，也不从 CDN 拉取首页依赖。
+
+## 专题汇编
+
+[高考真题分类汇编](collections/gaokao/index.html)保留章节、搜题、题图和迁移变式；[区模第 21 题专题汇编](collections/district-q21/index.html)的来源链接可跳至站内整卷的第 21 题。两者的阅读子页均可返回总首页的「专题汇编」。高考汇编的 Markdown 原件不随站点发布，来源以文字保留。
+
+`python3 import-collections.py "$gaokao_reader" "$district_reader_html"` 从两个阅读成品更新站内快照。提交前用 `python3 import-collections.py --check` 检查子页回链、题图、字体及站内锚点。
 
 ## 2024 届一模、二模
 

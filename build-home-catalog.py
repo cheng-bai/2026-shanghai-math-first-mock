@@ -168,7 +168,7 @@ def ocr_paper_groups():
     for round_name, entries in groups.items():
         if len(entries) != 16:
             raise ValueError(f'2024 届{round_name}不是 16 区：{len(entries)}')
-        yield f'2024{round_name} · 各区试卷（OCR 待校）', entries
+        yield f'2024{round_name}', entries
 
 
 def render_column(column_id, title, groups):
@@ -196,6 +196,41 @@ def render_column(column_id, title, groups):
     yield '    </section>'
 
 
+def render_districts(papers):
+    by_district = defaultdict(dict)
+    for cycle, entries in papers.items():
+        for entry in entries:
+            if cycle in by_district[entry.name]:
+                raise ValueError(f'重复的区卷：{cycle} {entry.name}')
+            by_district[entry.name][cycle] = entry.links
+    yield '    <section class="district-directory" id="districts" aria-labelledby="districts-title">'
+    yield '      <h2 id="districts-title">按区查卷</h2>'
+    yield '      <nav class="district-jumps" aria-label="选择区">'
+    for district in by_district:
+        yield f'        <a href="#district-{escape(district)}">{escape(district)}</a>'
+    yield '      </nav>'
+    for district, exams in by_district.items():
+        panel_id = f'district-{escape(district)}'
+        yield f'      <section class="district-panel" id="{panel_id}" aria-labelledby="{panel_id}-title">'
+        yield f'        <div class="district-panel-heading"><h3 id="{panel_id}-title">{escape(district)}</h3><a href="#districts">切换区</a></div>'
+        yield '        <div class="district-years">'
+        for year in sorted({cycle[:4] for cycle in exams}):
+            note = ' <span>OCR 待校</span>' if year == '2024' else ''
+            yield f'          <div class="district-year"><h4>{year}届{note}</h4>'
+            for exam in ('一模', '二模'):
+                cycle = year + exam
+                editions = exams.get(cycle)
+                links = '暂未收录' if not editions else ''.join(
+                    f'<a href="{escape(href)}" aria-label="{escape(f"{district} {cycle} {label}")}">{escape(label)}</a>'
+                    for label, href in editions
+                )
+                yield f'            <div class="district-exam"><strong>{exam}</strong><span class="district-editions">{links}</span></div>'
+            yield '          </div>'
+        yield '        </div>'
+        yield '      </section>'
+    yield '    </section>'
+
+
 def build():
     archive = Document(ARCHIVE).root
     papers = archive_entries(archive, 'district')
@@ -205,10 +240,12 @@ def build():
     new_topics.extend(entry for entry in topics[YEARS[0]] if tuple(entry.links) not in by_links)
     paper_groups = [(f'{YEARS[0]} · 各区原卷', papers[YEARS[0]]), ('FY27 专题选编 · 来源整卷（重排版）', list(fy_papers()))]
     paper_groups.extend((f'{cycle} · 各区试卷', papers[cycle]) for cycle in YEARS[1:])
-    paper_groups.extend(ocr_paper_groups())
+    ocr_groups = dict(ocr_paper_groups())
+    paper_groups.extend((f'{cycle} · 各区试卷（OCR 待校）', entries) for cycle, entries in ocr_groups.items())
     topic_groups = [('FY27 分类汇编', list(fy_topics())), (f'{YEARS[0]} · 专题汇编', new_topics)]
     topic_groups.extend((f'{cycle} · 专题汇编', topics[cycle]) for cycle in YEARS[1:])
-    lines = [*render_column('papers', '试卷', paper_groups), *render_column('topics', '专题', topic_groups)]
+    district_papers = {**papers, **ocr_groups}
+    lines = [*render_column('papers', '试卷', paper_groups), *render_column('topics', '专题', topic_groups), *render_districts(district_papers)]
     return '\n'.join(lines) + '\n'
 
 
