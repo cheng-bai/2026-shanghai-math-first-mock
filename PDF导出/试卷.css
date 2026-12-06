@@ -13,6 +13,8 @@
   cursor: pointer;
 }
 .site-pdf-download[hidden], .site-pdf-status:empty { display: none; }
+.site-pdf-chooser { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+.site-pdf-download-student { border-style: dashed; }
 
 @media screen {
   main img[src]:not(.katex *, .spring-q15-option *) {

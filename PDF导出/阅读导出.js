@@ -186,35 +186,77 @@
     : route.startsWith('上海高考真题分类汇编/') && !synthesis ? `高考数学${subject}` : `高三数学${subject}`;
   const defaultName = `上海-${prefix}${edition}20261119.pdf`.replace(/[\\/:*?"<>|]/g, '');
   const encodedRoute = route.replace(/\.html$/, '.pdf').split('/').map(encodeURIComponent).join('/');
-  const download = make('a', 'site-pdf-download', '下载 PDF');
-  download.download = defaultName;
-  download.href = new URL(`文件/${encodedRoute}`, directory);
+  const swapEditionLabel = (value, toStudent) => {
+    let next = value;
+    if (toStudent) {
+      next = next.replaceAll('教师版', '学生版').replaceAll('教师练习版', '学生练习版');
+      next = next.replace(/(^|[\/-])teacher(?=[\/.]|$)/gi, (_, left) => `${left}student`);
+      next = next.replace(/-teacher(?=[\/.]|$)/gi, '-student');
+    } else {
+      next = next.replaceAll('学生版', '教师版').replaceAll('学生练习版', '教师练习版');
+      next = next.replace(/(^|[\/-])student(?=[\/.]|$)/gi, (_, left) => `${left}teacher`);
+      next = next.replace(/-student(?=[\/.]|$)/gi, '-teacher');
+    }
+    return next;
+  };
+  const makeDownload = (label, className) => {
+    const link = make('a', className, label);
+    link.download = defaultName;
+    link.href = new URL(`文件/${encodedRoute}`, directory);
+    return link;
+  };
+  const teacherDownload = makeDownload('下载教师版 PDF', 'site-pdf-download site-pdf-download-teacher');
+  const studentDownload = makeDownload('下载学生版 PDF', 'site-pdf-download site-pdf-download-student');
+  const editionPdfRoute = toStudent => swapEditionLabel(route.replace(/\.html$/, '.pdf'), toStudent)
+    .split('/').map(encodeURIComponent).join('/');
+  teacherDownload.download = swapEditionLabel(defaultName, false);
+  teacherDownload.href = new URL(`文件/${editionPdfRoute(false)}`, directory);
+  studentDownload.download = swapEditionLabel(defaultName, true);
+  studentDownload.href = new URL(`文件/${editionPdfRoute(true)}`, directory);
+  // window.sitePdf.download stays the edition matching the current page (print/build use it).
+  const download = student ? studentDownload : teacherDownload;
   const print = document.getElementById('print-topic') || make('button');
-  print.textContent = '打印';
+  print.textContent = '打印当前页';
   print.type = 'button';
+  print.title = '打印／保存当前网页版（教师页含解析；学生页含作答区）';
   const status = make('span', 'site-pdf-status');
   status.setAttribute('role', 'status');
+  const chooser = make('div', 'site-pdf-chooser');
+  chooser.setAttribute('role', 'group');
+  chooser.setAttribute('aria-label', '下载 PDF 版本');
+  chooser.append(teacherDownload, studentDownload);
 
   if (print.isConnected) {
-    print.before(download);
+    print.before(chooser);
     print.after(status);
   } else {
     const toolbar = make('div', 'site-pdf-tools');
-    toolbar.append(download, print, status);
+    toolbar.append(chooser, print, status);
     title.after(toolbar);
   }
 
   const namingReady = new Promise((resolve, reject) => {
     if (!paperMatch && !historicalPaper) return resolve();
-    download.hidden = true;
+    teacherDownload.hidden = true;
+    studentDownload.hidden = true;
     const naming = make('script');
     naming.src = new URL('FY27分类汇编/整卷/PDF命名.js', siteRoot);
     naming.onload = () => {
       try {
-        download.download = paperMatch ? fy27PaperPdfName(paperMatch[1])
-          : fy27PaperPdfName(`${historicalPaper}-教师版`).replace(/教师版(?=\d{8}\.pdf$)/, '解析稿');
-        if (paperMatch) download.href = `./PDF/${encodeURIComponent(download.download)}`;
-        download.hidden = false;
+        if (paperMatch) {
+          const number = paperMatch[1].slice(0, 2);
+          teacherDownload.download = fy27PaperPdfName(`${number}-教师版`);
+          studentDownload.download = fy27PaperPdfName(`${number}-学生版`);
+          teacherDownload.href = `./PDF/${encodeURIComponent(teacherDownload.download)}`;
+          studentDownload.href = `./PDF/${encodeURIComponent(studentDownload.download)}`;
+          teacherDownload.hidden = false;
+          studentDownload.hidden = false;
+        } else {
+          teacherDownload.download = fy27PaperPdfName(`${historicalPaper}-教师版`).replace(/教师版(?=\d{8}\.pdf$)/, '解析稿');
+          teacherDownload.href = new URL(`文件/${encodedRoute}`, directory);
+          studentDownload.remove();
+          teacherDownload.hidden = false;
+        }
         resolve();
       } catch (error) {
         reject(error);
@@ -301,6 +343,8 @@
     if (student) {
       const space = make('div', 'writing-space');
       const stemHasSubquestions = stem.querySelector('ol') || /[（(][23][）)]/.test(stem.textContent);
+      // 难题／作答区规则（站内无独立难度标签时的保守推断，供学生版 PDF）：
+      // 解答题分组、原卷题号 ≥ 17、或题干含（2）（3）等小问 → 4 行；其余题 1 行。全部题目都留作答线。
       const lines = /解答题/.test(groupName) || originalNumber >= 17 || stemHasSubquestions ? 4 : 1;
       for (let line = 0; line < lines; line++) space.append(make('div', 'writing-line'));
       question.append(space);

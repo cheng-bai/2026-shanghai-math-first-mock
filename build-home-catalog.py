@@ -96,6 +96,14 @@ def edition_links(source, anchors):
     return [(labels[anchor.text.removesuffix(' →')], site_path(source, anchor.attrs['href'])) for anchor in anchors]
 
 
+def reading_links(links):
+    """Homepage catalogs link to teacher/analysis pages only; student HTML is PDF-only."""
+    kept = [(label, href) for label, href in links if label != '学生版']
+    if not kept and links:
+        raise ValueError(f'过滤学生版后没有可读链接：{links}')
+    return kept
+
+
 def district_aliases(district, cycle):
     year, exam = cycle[:4], cycle[4:]
     return f'{year}{district}{exam} {year}{district}区{exam} {cycle}{district}'
@@ -108,7 +116,7 @@ def archive_entries(document, section_id):
         name = next(detail.find_all('span', class_name='entry-title')).text
         for row in detail.find_all('li'):
             cycle = next(row.find_all('span', class_name='cycle')).text
-            links = edition_links(ARCHIVE, row.find_all('a'))
+            links = reading_links(edition_links(ARCHIVE, row.find_all('a')))
             aliases = district_aliases(detail.attrs['data-name'], cycle) if section_id == 'district' else f'{cycle}{name}'
             groups[cycle].append(Entry(name, links, aliases))
     if set(groups) != set(YEARS) or any(not entries for entries in groups.values()):
@@ -122,8 +130,10 @@ def fy_papers():
         if not detail.attrs.get('id', '').startswith('source-'):
             continue
         name = next(detail.find_all('h2')).text
-        links = edition_links(source, detail.find_all('a', class_name='edition-link'))
-        links += edition_links(source, detail.find_all('a', class_name='primary-link'))
+        links = reading_links(
+            edition_links(source, detail.find_all('a', class_name='edition-link'))
+            + edition_links(source, detail.find_all('a', class_name='primary-link'))
+        )
         exam = re.fullmatch(r'(\d{4})(.+)([一二]模)', name)
         aliases = ''
         if exam:
@@ -137,13 +147,13 @@ def fy_topics():
     for anchor in Document(source).root.find_all('a', class_name='outline-enter'):
         name = anchor.text.removeprefix('进入').removesuffix('专题')
         href = anchor.attrs['href']
-        yield Entry(name, [('学生版', site_path(source, href.replace('教师版-', '学生版-'))), ('教师版', site_path(source, href))])
+        yield Entry(name, [('教师版', site_path(source, href))])
 
 
 def first_mock_topics():
     for section in Document(FIRST_MOCK).root.find_all('section'):
         name = next(section.find_all('h2')).text
-        yield Entry(name, edition_links(FIRST_MOCK, section.find_all('a')), f'2026一模{name}')
+        yield Entry(name, reading_links(edition_links(FIRST_MOCK, section.find_all('a'))), f'2026一模{name}')
 
 
 def ocr_paper_groups():
@@ -159,8 +169,8 @@ def ocr_paper_groups():
             raise ValueError(f'重复的 2024 届试卷：{round_name} {district}')
         seen.add((round_name, district))
         name = district + ('新区' if district == '浦东' else '区')
-        editions = ('学生版', '教师版') if actual_editions[(round_name, district)] else ('教师版',)
-        links = [(edition, site_path(OCR_ARCHIVE, f'{round_name}/{district}/{edition}.html')) for edition in editions]
+        # 即使源里有学生 HTML，首页也只链教师版；学生版改为教师页上的 PDF 选项。
+        links = [('教师版', site_path(OCR_ARCHIVE, f'{round_name}/{district}/教师版.html'))]
         aliases = f'{district_aliases(district, f"2024{round_name}")} 2024届{round_name} 2024届{district}{round_name} 2024届{name}{round_name} 2024{round_name}{name}'
         groups[round_name].append(Entry(name, links, aliases))
     if seen != set(actual_editions):

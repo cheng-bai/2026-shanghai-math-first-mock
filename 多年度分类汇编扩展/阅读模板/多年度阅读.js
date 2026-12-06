@@ -255,9 +255,8 @@
     event.currentTarget.hash = current;
   };
   const versionLink = document.getElementById('version-link');
-  versionLink?.addEventListener('click', updateVersionTarget);
-  versionLink?.addEventListener('auxclick', updateVersionTarget);
-  versionLink?.addEventListener('contextmenu', updateVersionTarget);
+  // 站内不再提供 HTML 学生版切换；学生版改走 PDF 下载选项。
+  if (versionLink) versionLink.remove();
   const exportScript = document.createElement('script');
   exportScript.src = new URL('../../PDF导出/阅读导出.js', document.currentScript.src).href;
   document.head.append(exportScript);

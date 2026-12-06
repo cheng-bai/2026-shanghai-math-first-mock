@@ -2,6 +2,8 @@
 document.getElementById('open-all')?.addEventListener('click',()=>document.querySelectorAll('.answer').forEach(item=>item.open=true));
 document.getElementById('close-all')?.addEventListener('click',()=>document.querySelectorAll('.answer').forEach(item=>item.open=false));
 const cards=[...document.querySelectorAll('.card')],search=document.getElementById('question-search'),jump=document.getElementById('question-jump'),status=document.getElementById('finder-status'),empty=document.getElementById('empty-result'),version=document.getElementById('version-link');
+// 站内只保留教师版阅读；学生版改为 PDF 下载选项，不再提供 HTML 学生版切换。
+if(version){version.remove();}
 const springQuestion=cards.find(card=>card.querySelector('.source-link')?.textContent.includes('来源：26春考回忆·15'));
 if(springQuestion){
   const vectorImages={'da2e3b76158d3a54.jpg':'fy27-26spring-q15-a.svg','029e7e5e326f01bc.jpg':'fy27-26spring-q15-b.svg','0b2a5c8a0a6a26d8.jpg':'fy27-26spring-q15-c.svg','634506053df97865.jpg':'fy27-26spring-q15-d.svg','d738ea81f89408a0.jpg':'fy27-26spring-q15-solution.svg'};
@@ -26,7 +28,7 @@ if(springQuestion){
     }
   }
 }
-const versionBase=version.getAttribute('href');
+const versionBase=version?.getAttribute('href')||'';
 const searchText=new Map(cards.map(card=>[card,(card.querySelector('h2').textContent+' '+card.querySelector('.meta').textContent).toLocaleLowerCase()]));
 document.getElementById('finder').hidden=false;
 function filterQuestions(){const query=search.value.trim().toLocaleLowerCase();let shown=0;for(const card of cards){const text=searchText.get(card);card.hidden=!!query&&!text.includes(query);if(!card.hidden)shown++}status.textContent=query?`找到 ${shown} / ${cards.length} 题（搜索来源、题号和考点）`:'';empty.hidden=shown!==0;updateVersionLink()}
@@ -36,12 +38,12 @@ function revealOutline(){const link=[...document.querySelectorAll('.sidebar .out
 revealOutline();
 document.querySelector('.sidebar nav').addEventListener('click',event=>{const link=event.target.closest('a');if(!link)return;const target=new URL(link.href);if(target.pathname!==location.pathname||!target.hash)return;const card=cards.find(item=>item.id===target.hash.slice(1));if(!card)return;if(card.hidden){search.value='';filterQuestions()}selectedCard=card;updateVersionLink()});
 jump.addEventListener('change',()=>{const card=cards.find(item=>item.id===jump.value);if(!card)return;if(card.hidden){search.value='';filterQuestions()}selectedCard=card;location.hash=card.id;card.scrollIntoView({behavior:'instant',block:'start'});updateVersionLink()});
-function updateVersionLink(){const visible=cards.filter(card=>!card.hidden);if(!visible.length){version.setAttribute('href',versionBase);return}let current=selectedCard&&!selectedCard.hidden?selectedCard:visible[0];if(!selectedCard||selectedCard.hidden)for(const card of visible){if(card.getBoundingClientRect().top<=150)current=card;else break}version.setAttribute('href',versionBase+'#'+current.id)}
+function updateVersionLink(){if(!version||!version.isConnected)return;const visible=cards.filter(card=>!card.hidden);if(!visible.length){version.setAttribute('href',versionBase);return}let current=selectedCard&&!selectedCard.hidden?selectedCard:visible[0];if(!selectedCard||selectedCard.hidden)for(const card of visible){if(card.getBoundingClientRect().top<=150)current=card;else break}version.setAttribute('href',versionBase+'#'+current.id)}
 function resumeScrollTracking(){selectedCard=null}
 window.addEventListener('wheel',resumeScrollTracking,{passive:true});window.addEventListener('touchmove',resumeScrollTracking,{passive:true});window.addEventListener('keydown',event=>{if(!event.target.closest('input,select,textarea,button')&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))resumeScrollTracking()});
 let scrollPending=false;window.addEventListener('scroll',()=>{if(scrollPending)return;scrollPending=true;requestAnimationFrame(()=>{updateVersionLink();scrollPending=false})},{passive:true});window.addEventListener('hashchange',()=>{selectedCard=cards.find(card=>card.id===location.hash.slice(1))||null;if(selectedCard&&selectedCard.hidden){search.value='';filterQuestions();selectedCard.scrollIntoView({behavior:'instant',block:'start'})}revealOutline();updateVersionLink()});updateVersionLink();
 const paperMatch=decodeURIComponent(location.pathname).match(/\/整卷\/(\d{2}-(教师|学生)版)\.html$/);
-if(paperMatch)addPaperSwitcher(paperMatch[1].slice(0,2),`${paperMatch[2]}版`);
+if(paperMatch)addPaperSwitcher(paperMatch[1].slice(0,2),'教师版');
 
 function addPaperSwitcher(currentNumber,edition){
   const outline=document.querySelector('.sidebar nav[aria-label="本卷题目"]');
