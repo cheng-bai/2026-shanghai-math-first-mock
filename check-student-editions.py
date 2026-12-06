@@ -36,7 +36,7 @@ FORBIDDEN = [
 ]
 
 STUDENT_HREF = re.compile(r'(学生版\.html|/学生版\.html|-student\.html)$', re.I)
-SWITCH_STUDENT = re.compile(r'切换学生版')
+SWITCH_STUDENT = re.compile(r'切换至?学生版')
 
 
 class HrefParser(HTMLParser):
@@ -121,7 +121,7 @@ def check_site_nav_no_student_reading() -> list[str]:
         text = path.read_text(encoding='utf-8')
         rel = path.relative_to(ROOT)
         if SWITCH_STUDENT.search(text):
-            failures.append(f'{rel}: 去掉「切换学生版」（网页阅读只保留教师版）')
+            failures.append(f'{rel}: 去掉「切换学生版／切换至学生版」（网页阅读只保留教师版）')
         parser = HrefParser()
         parser.feed(text)
         for href in parser.hrefs:
