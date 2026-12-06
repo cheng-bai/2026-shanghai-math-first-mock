@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "build:home": "node build-home-tools.mjs",
-    "check:home": "node build-home-tools.mjs --check && python3 build-home-catalog.py --check"
+    "check:home": "node build-home-tools.mjs --check && python3 build-home-catalog.py --check",
+    "check:student": "python3 check-student-editions.py",
+    "check": "npm run check:home && npm run check:student && python3 import-collections.py --check"
   },
   "dependencies": {
     "glisse": "1.0.2",
