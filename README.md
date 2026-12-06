@@ -2,7 +2,7 @@
 
 阅读站：<https://cheng-bai.github.io/2026-shanghai-math-first-mock/>
 
-首页列出各区试卷、FY27 来源卷和各届专题。各分组默认收起，在首页展开后即可点击所需版本直达正文；搜索自动展开命中分组，清空后恢复搜索前的展开状态。原有目录继续兼容旧链接。阅读目录更新后运行 `python3 build-home-catalog.py` 同步静态首页，提交前可用 `python3 build-home-catalog.py --check` 检查。关闭 JavaScript 后仍可展开目录、使用直链，只有搜索需要 JavaScript。
+首页列出各区试卷、FY27 来源卷和各届专题。各分组默认收起，在首页展开后即可点击所需版本直达正文；搜索自动展开命中分组，清空后恢复搜索前的展开状态。原有目录继续兼容旧链接。阅读目录更新后运行 `python3 build-home-catalog.py` 同步静态首页，提交前运行 `npm run check`（含首页同步、学生版答案隔离、汇编回链）。关闭 JavaScript 后仍可展开目录、使用直链，只有搜索需要 JavaScript。
 
 「按区查卷」把同一区的各届一模、二模放在一起，用同一套试卷目录生成；可分享具体区的首页链接（如 `#district-普陀区`），无需 JavaScript。
 
