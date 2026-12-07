@@ -1,0 +1,113 @@
+"""Check committed outputs without private inputs or network access."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path, PurePosixPath
+import re
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+RELEASE_BASE = 'https://github.com/cheng-bai/2026-shanghai-math-first-mock/releases/download/'
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+class StudentPage(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.questions = []
+        self.private = []
+        self.links = set()
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        anchor = a.get('id', '')
+        if re.fullmatch(r'q\d+', anchor):
+            self.questions.append(anchor)
+        classes = set(a.get('class', '').split())
+        if classes & {'answer', 'answer-body', 'answer-disclosure', 'solution', 'teacher-only'} or 'data-lazy-answer' in a:
+            self.private.append(tag)
+        if tag == 'a' and a.get('href'):
+            self.links.add(a['href'])
+
+
+def check_student(html, label):
+    page = StudentPage(html)
+    require(page.questions == [f'q{i}' for i in range(1, 22)], f'{label}: missing, duplicate or reordered question anchors')
+    require(not page.private, f'{label}: teacher/answer markup in student page')
+    require('OCR 待校' in html, f'{label}: missing OCR notice')
+
+
+def check_pdfs(manifest, links):
+    base = RELEASE_BASE + quote(manifest['release'], safe='') + '/'
+    require(manifest['download_base'].rstrip('/') + '/' == base, 'Unexpected PDF release location')
+    rows = manifest['files']
+    require(manifest['count'] == len(rows), 'PDF manifest count mismatch')
+    require(manifest['bytes'] == sum(row['bytes'] for row in rows), 'PDF manifest byte count mismatch')
+    for key in ('asset', 'path'):
+        require(len({row[key] for row in rows}) == len(rows), f'Duplicate PDF {key}')
+    for row in rows:
+        path = PurePosixPath(row['path'])
+        require(not path.is_absolute() and '..' not in path.parts and path.name == row['filename'], f'Invalid source path: {path}')
+        require(re.fullmatch(r'[a-zA-Z0-9_.-]+\.pdf', row['asset']) and row['bytes'] > 0, f"Invalid PDF asset: {row['asset']}")
+        require(re.fullmatch('[0-9a-f]{64}', row['sha256']), f'Invalid SHA-256: {path}')
+        require(row['url'] == base + quote(row['asset'], safe='') and row['url'] in links, f'Missing or mismatched download link: {path}')
+
+
+class CatalogPage(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.papers = []
+        self.hidden = []
+        self.scripts = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'a' and 'catalog-paper' in a.get('class', '').split():
+            self.papers.append((a.get('data-season'), a.get('href')))
+            if 'hidden' in a:
+                self.hidden.append(a.get('href'))
+        if tag == 'script' and a.get('src'):
+            self.scripts.append((a['src'], 'defer' in a))
+
+
+def check_papers_catalog(html, site_js):
+    page = CatalogPage(html)
+    expected = [(s, f'{y}-{s}.html') for y in range(2026, 2016, -1) for s in ('autumn', 'spring')]
+    require(page.papers == expected, 'papers catalog: missing, duplicate or reordered 20 exam links')
+    require(not page.hidden, 'papers catalog: papers must remain visible without JavaScript')
+    require(page.scripts.count(('assets/catalog-season.js', True)) == 1,
+            'papers catalog: catalog-season.js must be loaded once with defer')
+    require('URLSearchParams' not in site_js,
+            'papers catalog: do not patch minified site.js inline; keep deep-link logic in assets/catalog-season.js')
+
+
+def check_no_temp_artifacts(root):
+    junk = [p.relative_to(root).as_posix() for p in root.glob('.tmp-*')]
+    require(not junk, f'Unexpected temporary directories in repo root: {junk}')
+
+
+def main():
+    editions = ROOT / '2024届模卷'
+    for name in ('一模', '二模'):
+        students = sorted((editions / name).glob('*/学生版.html'))
+        teachers = sorted((editions / name).glob('*/教师版.html'))
+        require(len(students) == 16 and {p.parent for p in students} == {p.parent for p in teachers}, f'{name}: teacher/student coverage mismatch')
+        for path in students:
+            check_student(path.read_text(encoding='utf-8'), path.relative_to(ROOT))
+    pdf_dir = ROOT / 'source-pdfs'
+    check_pdfs(json.loads((pdf_dir / 'manifest.json').read_text(encoding='utf-8')),
+               StudentPage((pdf_dir / 'index.html').read_text(encoding='utf-8')).links)
+    papers_dir = ROOT / 'collections/gaokao-papers'
+    check_papers_catalog((papers_dir / 'index.html').read_text(encoding='utf-8'),
+                         (papers_dir / 'assets/site.js').read_text(encoding='utf-8'))
+    check_no_temp_artifacts(ROOT)
+    print('Checked 32 OCR student pages, PDF release manifest, 20-paper no-JS catalog contract, and clean root.')
+
+
+if __name__ == '__main__':
+    main()

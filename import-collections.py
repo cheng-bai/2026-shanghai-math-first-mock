@@ -16,6 +16,8 @@ FINALE = ROOT / 'collections/finale/index.html'
 HOME = '../../index.html#collections'
 HOME_LINK = f'<a class="site-home" href="{HOME}">← 返回总首页</a>'
 CSS_URL = re.compile(r'url\(\s*["\']?([^"\'\s)]+)')
+SEASON_SCRIPT = PAPERS / 'assets/catalog-season.js'
+SEASON_TAG = '<script src="assets/catalog-season.js" defer></script>'
 EXAMS = tuple(f'{year}-{season}' for year in range(2017, 2027) for season in ('spring', 'autumn'))
 ANCHOR = re.compile(r'(<a\b[^>]*\bhref=")([^"]*)("[^>]*>)(.*?)</a>', re.DOTALL)
 LOCAL_PATH = re.compile(r'file:(?://|/)|/(?:Users|Volumes)/|127\.0\.0\.1|localhost:', re.I)
@@ -147,6 +149,13 @@ def paper_html(text):
     return replace_once(text, '</head>', f'{style}</head>')
 
 
+def season_wiring(text):
+    # 目录页的考次深链接脚本由本仓库维护，导入时不依赖来源目录
+    if SEASON_TAG in text:
+        return text
+    return replace_once(text, '</body>', f'{SEASON_TAG}</body>')
+
+
 def finale_html(text):
     button = '<button class="search-trigger" id="search-open"'
     text = replace_once(text, button, f'<div class="mast-actions">{HOME_LINK}{button}')
@@ -166,7 +175,7 @@ def import_exam_modules(papers, finale):
         source, _ = target(page, href, papers)
         relative = source.relative_to(papers)
         destination = PAPERS / relative
-        if destination in files:
+        if destination == SEASON_SCRIPT or destination in files:
             return
         if relative.parts[0] != 'assets' or source.suffix not in ('.css', '.js', '.png', '.woff', '.woff2', '.ttf'):
             raise ValueError(f'未获准发布的依赖：{relative}')
@@ -178,6 +187,8 @@ def import_exam_modules(papers, finale):
     for name in ('index', *EXAMS):
         source = papers / f'{name}.html'
         text = paper_html(source.read_text(encoding='utf-8'))
+        if name == 'index':
+            text = season_wiring(text)
         for _, href in Page(text).links:
             add_asset(source, href)
         files[PAPERS / source.name] = text.encode()
@@ -207,6 +218,11 @@ def verify_exam_modules():
     for css in PAPERS.rglob('*.css'):
         for href in CSS_URL.findall(css.read_text(encoding='utf-8')):
             check_link(css, href)
+    index = (PAPERS / 'index.html').read_text(encoding='utf-8')
+    if index.count(SEASON_TAG) != 1 or not SEASON_SCRIPT.is_file():
+        raise ValueError('试卷库缺少考次深链接脚本或引用异常')
+    if any(SEASON_TAG in page.read_text(encoding='utf-8') for page in papers if page.stem != 'index'):
+        raise ValueError('考次深链接脚本不应泄漏到具体试卷页')
     for page in (PAPERS / 'index.html', FINALE):
         if ('a', page.relative_to(ROOT).as_posix()) not in parse_file(ROOT / 'index.html').links:
             raise ValueError(f'首页缺少入口：{page.relative_to(ROOT)}')
