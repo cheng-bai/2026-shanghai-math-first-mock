@@ -186,6 +186,31 @@
     : route.startsWith('上海高考真题分类汇编/') && !synthesis ? `高考数学${subject}` : `高三数学${subject}`;
   const defaultName = `上海-${prefix}${edition}20261119.pdf`.replace(/[\\/:*?"<>|]/g, '');
   const encodedRoute = route.replace(/\.html$/, '.pdf').split('/').map(encodeURIComponent).join('/');
+  const twinStem = (stem, toStudent) => {
+    const latinStudent = /^(.*)-student$/i.exec(stem);
+    const zhDashStudent = /^(.*)-学生版$/.exec(stem);
+    const prefixedTeacher = /^教师版(-.*)$/.exec(stem);
+    const prefixedStudent = /^学生版(-.*)$/.exec(stem);
+    if (toStudent) {
+      if (latinStudent || zhDashStudent || prefixedStudent || stem === '学生版' || (/学生版$/.test(stem) && !/教师版/.test(stem))) return stem;
+      if (prefixedTeacher) return `学生版${prefixedTeacher[1]}`;
+      if (/教师版$/.test(stem)) return stem.replace(/教师版$/, '学生版');
+      if (/^[A-Za-z0-9._-]+$/.test(stem)) return `${stem}-student`;
+      return `${stem}-学生版`;
+    }
+    if (/教师版$/.test(stem) || prefixedTeacher) return stem;
+    if (latinStudent) return latinStudent[1];
+    if (zhDashStudent) return zhDashStudent[1];
+    if (prefixedStudent) return `教师版${prefixedStudent[1]}`;
+    if (stem === '学生版') return '教师版';
+    if (/学生版$/.test(stem)) return stem.replace(/学生版$/, '教师版');
+    return stem;
+  };
+  const editionTwinPath = (filePath, toStudent) => {
+    const match = /^(.*\/)?([^/]+?)(\.(?:html|pdf))$/.exec(filePath);
+    if (!match) return filePath;
+    return `${match[1] || ''}${twinStem(match[2], toStudent)}${match[3]}`;
+  };
   const swapEditionLabel = (value, toStudent) => {
     let next = value;
     if (toStudent) {
@@ -207,11 +232,16 @@
   };
   const teacherDownload = makeDownload('下载教师版 PDF', 'site-pdf-download site-pdf-download-teacher');
   const studentDownload = makeDownload('下载学生版 PDF', 'site-pdf-download site-pdf-download-student');
-  const editionPdfRoute = toStudent => swapEditionLabel(route.replace(/\.html$/, '.pdf'), toStudent)
+  const editionPdfRoute = toStudent => editionTwinPath(route.replace(/\.html$/, '.pdf'), toStudent)
     .split('/').map(encodeURIComponent).join('/');
-  teacherDownload.download = swapEditionLabel(defaultName, false);
+  teacherDownload.download = /教师版|学生版/.test(defaultName)
+    ? swapEditionLabel(defaultName, false)
+    : defaultName.replace(/\.pdf$/i, '教师版.pdf');
   teacherDownload.href = new URL(`文件/${editionPdfRoute(false)}`, directory);
-  studentDownload.download = swapEditionLabel(defaultName, true);
+  studentDownload.download = swapEditionLabel(teacherDownload.download, true);
+  if (studentDownload.download === teacherDownload.download) {
+    studentDownload.download = teacherDownload.download.replace(/教师版(?=\.pdf$)/, '学生版');
+  }
   studentDownload.href = new URL(`文件/${editionPdfRoute(true)}`, directory);
   // window.sitePdf.download stays the edition matching the current page (print/build use it).
   const download = student ? studentDownload : teacherDownload;
