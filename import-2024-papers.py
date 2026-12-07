@@ -5,6 +5,7 @@ from html import escape, unescape
 import json
 import os
 from pathlib import Path
+from sync_answer_toolbar import wire
 import re
 import subprocess
 from urllib.parse import unquote
@@ -923,6 +924,8 @@ def describe(paper, root):
 
 def sync(path, content, check):
     if isinstance(content, str):
+        if path.suffix == '.html':
+            content = wire(path.relative_to(ROOT), content)
         content = content.encode('utf-8')
     if path.is_file() and path.read_bytes() == content:
         return

@@ -26,11 +26,37 @@ tbody tr{height:32px}
 tbody th,th[rowspan]{border-right:1.5px solid var(--strong)}
 .district{width:64px}
 .boundary{border-left:1.5px solid var(--strong)}
+tbody td{cursor:pointer;user-select:none;font:700 16px/1 Arial,sans-serif;transition:background .12s}
+tbody td:hover{background:#f3f7f4}
+tbody td[data-state="ok"]{background:#eaf6ee;color:#176b43}
+tbody td[data-state="wrong"]{background:#fdeeed;color:#b83227}
+.review-panel{background:#fff;border:1px solid #d5ddd6;border-radius:10px;padding:20px 24px;font-family:Geist,"PingFang SC",system-ui,sans-serif}
+.review-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.review-head h2{margin:0 0 4px;font-size:18px;color:#173f35}
+.review-note{margin:0;font-size:13px;color:#556b62}
+.review-actions{display:flex;gap:8px}
+.review-actions button{padding:6px 12px;border:1px solid #c4d1c3;border-radius:6px;background:#edf3ec;color:#173f35;font:500 13px/1.2 inherit;cursor:pointer}
+.review-actions button:disabled{opacity:.45;cursor:not-allowed}
+.review-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.review-stats>div{padding:10px 12px;border:1px solid #e1e8e2;border-radius:8px;background:#fafcf9}
+.review-stats span{display:block;font-size:12px;color:#5a6f66}
+.review-stats strong{font-size:22px;color:#173f35}
+.review-stats strong.ok{color:#176b43}
+.review-stats strong.wrong{color:#b83227}
+.review-hot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;font-size:13px}
+.review-hot a{padding:4px 10px;border:1px solid #e7c5bf;border-radius:999px;background:#fff6f5;color:#9c2c22;text-decoration:none}
+.review-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.wrong-chip{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid #dce4dd;border-radius:7px;background:#f8fbf8;color:#1b382e;text-decoration:none;font-size:13px}
+.wrong-chip:hover{background:#eaf3ec;border-color:#98b6a2}
+.wrong-chip b{color:#175a45;font-weight:600}
+.review-empty{margin:0;color:#5f726a;font-size:14px}
 @page{size:A4 landscape;margin:12mm}
 @media print{
   :root{background:#fff;font-size:11pt;color:#111}
   main,.sheet{max-width:none;margin:0;padding:0}
-  nav{display:none}
+  nav,.review-panel,.review-actions{display:none}
+  body.print-review-only .sheet{display:none}
+  body.print-review-only .review-panel{display:block;border:0;padding:0}
   h1{font-size:16pt;margin-bottom:2mm}
   p{margin-bottom:2mm}
   .legend{margin-bottom:4mm}
@@ -118,4 +144,5 @@ tbody th,th[rowspan]{border-right:1.5px solid var(--strong)}
   </div>
 </section>
 </main>
+<script src="review.js" defer></script>
 </html>

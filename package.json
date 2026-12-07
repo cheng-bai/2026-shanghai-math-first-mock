@@ -4,7 +4,7 @@
   "scripts": {
     "build:home": "node build-home-tools.mjs",
     "check:home": "node build-home-tools.mjs --check && python3 build-home-catalog.py --check",
-    "check:site": "npm run check:home && python3 import-collections.py --check && python3 tests/check_static_contracts.py"
+    "check:site": "npm run check:home && python3 import-collections.py --check && python3 tests/check_static_contracts.py && python3 sync_answer_toolbar.py --check"
   },
   "dependencies": {
     "glisse": "1.0.2",

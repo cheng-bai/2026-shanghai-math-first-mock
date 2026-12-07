@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="chengbai">
+<title>挑题篮组卷工作台 · 上海高三数学</title>
+<link rel="stylesheet" href="../collections/gaokao-papers/assets/katex/katex.min.css">
+<style>
+:root{
+  --ink:#1b2c25; --muted:#566c63; --line:#d2ddd4; --bg:#f4f2eb; --paper:#fffef9;
+  --accent:#173f35; --accent-soft:#e8f1ea; --danger:#a83b28;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Songti SC",SimSun,serif}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;padding:.75rem 1.4rem;border-bottom:1px solid var(--line);background:rgba(255,254,249,.94);backdrop-filter:blur(10px);font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
+.topbar-group{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600;margin-right:.4rem}
+.topbar button,.seg button{min-height:2.1rem;padding:.3rem .75rem;border:1px solid var(--line);border-radius:.45rem;background:#eef4ee;color:var(--accent);font:500 .86rem/1.2 system-ui,sans-serif;cursor:pointer}
+.topbar button:hover{background:#e0ece1}
+.topbar button.primary{background:var(--accent);border-color:var(--accent);color:#fffdf5}
+.topbar button.primary:hover{background:#1f5648}
+.topbar button.danger{color:var(--danger);background:#fcf3f1;border-color:#e5c3bc}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:.5rem;overflow:hidden;background:#eef4ee}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fffdf5}
+
+.workspace{max-width:1060px;margin:1.4rem auto 3.5rem;padding:0 1rem}
+.meta-bar{display:grid;grid-template-columns:1.6fr 1fr;gap:.75rem;margin-bottom:1.1rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper);font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
+.meta-bar label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--muted)}
+.meta-bar input{padding:.45rem .65rem;border:1px solid var(--line);border-radius:.4rem;font:500 .95rem/1.3 system-ui,sans-serif;color:var(--ink);background:#fff}
+
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:.8rem;padding:2rem 2.4rem;box-shadow:0 8px 28px rgba(23,63,53,.07)}
+.sheet-head{text-align:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--ink)}
+.sheet-head h1{margin:0 0 .35rem;font-size:1.55rem;line-height:1.35}
+.sheet-sub{margin:0 0 .5rem;color:var(--muted);font-size:.94rem}
+.sheet-student-line{margin:.45rem 0 0;font-size:.92rem}
+.sheet-student-line span{display:inline-block;width:96px;border-bottom:1px solid var(--ink);margin:0 16px 0 4px}
+
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted);font-family:system-ui,sans-serif}
+.empty-state p{margin:.5rem 0 1.2rem}
+.empty-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem}
+.empty-links a{padding:.45rem .9rem;border:1px solid var(--line);border-radius:.45rem;background:#eef4ee;color:var(--accent);text-decoration:none;font-size:.9rem}
+
+.q-item{position:relative;padding:1rem 0 1.15rem;border-bottom:1px dashed #d8e1d9;break-inside:avoid}
+.q-item:last-child{border-bottom:0}
+.q-ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.45rem;font-family:system-ui,sans-serif;font-size:.82rem}
+.q-num-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:var(--accent)}
+.q-src{color:var(--muted);font-weight:400}
+.q-src a{color:var(--muted);text-underline-offset:3px}
+.q-ctrl-btns{display:flex;gap:.3rem}
+.q-ctrl-btns button{padding:.18rem .5rem;border:1px solid var(--line);border-radius:.35rem;background:#f5f8f5;color:var(--accent);font:inherit;cursor:pointer}
+.q-ctrl-btns button:hover{background:#e5efe6}
+.q-stem img,.q-ans img{max-width:100%;height:auto;display:block;margin:.6rem auto}
+.q-stem .katex-display,.q-ans .katex-display{overflow-x:auto;overflow-y:hidden}
+.q-ans{margin-top:.75rem;padding:.75rem 1rem;border-left:3px solid #2b7a5e;background:#f4f9f5;border-radius:0 .45rem .45rem 0}
+.q-ans-label{font:700 .84rem/1.2 system-ui,sans-serif;color:#175a45;margin-bottom:.35rem}
+.q-workspace{margin-top:.75rem;border:1px dashed #c8d2ca;border-radius:.4rem;min-height:92px}
+.q-workspace[data-size="large"]{min-height:190px}
+
+@page{size:A4 portrait;margin:14mm 15mm}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.6;color:#000}
+  .topbar,.meta-bar,.q-ctrl-btns,.no-print{display:none !important}
+  .workspace{max-width:none;margin:0;padding:0}
+  .sheet{border:0;border-radius:0;padding:0;box-shadow:none}
+  .q-src{font-size:8.5pt}
+  .q-ans{background:#f7f7f7;border-left-color:#333}
+}
+@media(max-width:720px){
+  .meta-bar{grid-template-columns:1fr}
+  .sheet{padding:1.1rem}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-group">
+    <a href="../index.html#papers">← 返回总目录</a>
+    <strong>挑题篮组卷工作台</strong>
+    <span id="count-pill" style="font-size:.84rem;color:var(--muted)">0 题</span>
+  </div>
+  <div class="topbar-group">
+    <div class="seg" role="group" aria-label="试卷版本">
+      <button type="button" id="mode-student" aria-pressed="true">学生版（隔离答案）</button>
+      <button type="button" id="mode-teacher" aria-pressed="false">教师版（含解析）</button>
+    </div>
+    <button type="button" class="primary" id="btn-print">A4 打印 / 另存 PDF</button>
+    <button type="button" id="btn-export">导出独立 HTML</button>
+    <button type="button" class="danger" id="btn-clear">清空挑题篮</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="meta-bar" aria-label="试卷抬头设置">
+    <label>试卷主标题
+      <input id="input-title" type="text" value="上海高三数学 · 专题精选练习卷">
+    </label>
+    <label>副标题 / 备注
+      <input id="input-sub" type="text" value="限时 45 分钟 · 题号已自动重排">
+    </label>
+  </section>
+
+  <article class="sheet" id="paper-sheet">
+    <header class="sheet-head">
+      <h1 id="view-title">上海高三数学 · 专题精选练习卷</h1>
+      <p class="sheet-sub" id="view-sub">限时 45 分钟 · 题号已自动重排</p>
+      <p class="sheet-student-line" id="student-line">姓名<span></span>班级<span></span>得分<span></span></p>
+    </header>
+    <div id="paper-items"></div>
+  </article>
+</main>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'shmath_paper_basket_v1';
+  let edition = 'student';
+
+  const itemsBox = document.getElementById('paper-items');
+  const countPill = document.getElementById('count-pill');
+  const titleInput = document.getElementById('input-title');
+  const subInput = document.getElementById('input-sub');
+  const viewTitle = document.getElementById('view-title');
+  const viewSub = document.getElementById('view-sub');
+  const studentLine = document.getElementById('student-line');
+  const btnStudent = document.getElementById('mode-student');
+  const btnTeacher = document.getElementById('mode-teacher');
+
+  function readBasket() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
+  }
+  function saveBasket(items) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch {}
+    render();
+  }
+
+  function fixRelativeImgs(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html || '';
+    tmp.querySelectorAll('img[src]').forEach(img => {
+      const s = img.getAttribute('src');
+      if (s && !s.startsWith('data:') && !/^https?:/i.test(s) && !s.startsWith('../')) {
+        img.setAttribute('src', '../' + s.replace(/^\/+/, ''));
+      }
+    });
+    return tmp.innerHTML;
+  }
+
+  function render() {
+    const items = readBasket();
+    countPill.textContent = `${items.length} 题 · ${edition === 'student' ? '学生版' : '教师版'}`;
+    viewTitle.textContent = titleInput.value.trim() || '上海高三数学练习卷';
+    viewSub.textContent = (subInput.value.trim() ? subInput.value.trim() + ' · ' : '') + (edition === 'student' ? '学生版' : '教师版');
+    studentLine.style.display = edition === 'student' ? '' : 'none';
+    btnStudent.setAttribute('aria-pressed', String(edition === 'student'));
+    btnTeacher.setAttribute('aria-pressed', String(edition === 'teacher'));
+
+    if (!items.length) {
+      itemsBox.innerHTML = `
+        <div class="empty-state">
+          <p>挑题篮目前为空。去任意试卷页或高考专题页点击题目旁的 <strong>「+ 组卷」</strong>，即可跨卷拼装 A4 师生双版讲义。</p>
+          <div class="empty-links">
+            <a href="../collections/gaokao-papers/index.html">浏览上海高考真题库</a>
+            <a href="../collections/gaokao/index.html">浏览高考真题分类汇编</a>
+            <a href="../2026一模-原卷网页制作/web/黄浦.html">浏览 2026 一模原卷</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    itemsBox.innerHTML = '';
+    items.forEach((item, idx) => {
+      const sec = document.createElement('section');
+      sec.className = 'q-item';
+      const isEssay = (item.qNum && item.qNum >= 17) || (item.stemHtml || '').length > 600;
+      sec.innerHTML = `
+        <div class="q-ctrl">
+          <span class="q-num-badge">
+            <span>第 ${idx + 1} 题</span>
+            ${edition === 'teacher' ? `<span class="q-src">（来源：<a href="../${item.pageHref || ''}" target="_blank" rel="noopener">${item.source || ''} · ${item.label || ''}</a>）</span>` : ''}
+          </span>
+          <div class="q-ctrl-btns">
+            <button type="button" data-act="up" ${idx === 0 ? 'disabled' : ''}>上移</button>
+            <button type="button" data-act="down" ${idx === items.length - 1 ? 'disabled' : ''}>下移</button>
+            <button type="button" data-act="del">移除</button>
+          </div>
+        </div>
+        <div class="q-stem">${fixRelativeImgs(item.stemHtml)}</div>
+        ${edition === 'teacher'
+          ? `<div class="q-ans"><div class="q-ans-label">参考答案与解析</div>${fixRelativeImgs(item.answerHtml) || '<p>暂无解析</p>'}</div>`
+          : `<div class="q-workspace" data-size="${isEssay ? 'large' : 'compact'}" aria-label="作答区"></div>`
+        }
+      `;
+      sec.querySelector('[data-act="up"]').addEventListener('click', () => {
+        if (idx === 0) return;
+        const next = [...items];
+        [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+        saveBasket(next);
+      });
+      sec.querySelector('[data-act="down"]').addEventListener('click', () => {
+        if (idx === items.length - 1) return;
+        const next = [...items];
+        [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+        saveBasket(next);
+      });
+      sec.querySelector('[data-act="del"]').addEventListener('click', () => {
+        const next = items.filter((_, i) => i !== idx);
+        saveBasket(next);
+      });
+      itemsBox.append(sec);
+    });
+  }
+
+  btnStudent.addEventListener('click', () => { edition = 'student'; render(); });
+  btnTeacher.addEventListener('click', () => { edition = 'teacher'; render(); });
+  titleInput.addEventListener('input', render);
+  subInput.addEventListener('input', render);
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    if (readBasket().length && confirm('确定清空当前挑题篮中的所有题目吗？')) saveBasket([]);
+  });
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const clone = document.getElementById('paper-sheet').cloneNode(true);
+    clone.querySelectorAll('.q-ctrl-btns').forEach(n => n.remove());
+    const safeTitle = (titleInput.value.trim() || '上海高三数学练习卷') + (edition === 'student' ? '-学生版' : '-教师版');
+    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="author" content="chengbai"><title>${safeTitle}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>body{max-width:860px;margin:24px auto;padding:0 18px;font:16px/1.75 "Songti SC",SimSun,serif;color:#111}.sheet-head{text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px}.q-item{padding:12px 0;border-bottom:1px dashed #ccc;break-inside:avoid}.q-ans{margin-top:10px;padding:10px 14px;border-left:3px solid #1f6b52;background:#f5f9f6}.q-workspace{margin-top:10px;border:1px dashed #bbb;min-height:90px}.q-workspace[data-size="large"]{min-height:190px}@page{size:A4;margin:14mm}</style></head><body>${clone.outerHTML}</body></html>`;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${safeTitle}.html`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+
+  window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) render(); });
+  render();
+})();
+</script>
+</body>
+</html>

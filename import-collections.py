@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import quote, unquote, urlsplit
+from sync_answer_toolbar import wire
 
 
 ROOT = Path(__file__).resolve().parent
@@ -108,7 +109,8 @@ def import_readers(gaokao, district):
     files = {}
     for source in sorted(gaokao.glob('*.html')):
         text = convert(source.read_text(encoding='utf-8'), 'gaokao')
-        files[GAOKAO / source.name] = text.encode()
+        destination = GAOKAO / source.name
+        files[destination] = wire(destination.relative_to(ROOT), text).encode()
         for tag, href in Page(text).links:
             if tag == 'img':
                 image, _ = target(source, href, gaokao)
@@ -117,7 +119,7 @@ def import_readers(gaokao, district):
     for source in sorted((gaokao / 'assets').rglob('*')):
         if source.is_file() and source.suffix in ('.css', '.js', '.ttf', '.woff', '.woff2'):
             files[GAOKAO / source.relative_to(gaokao)] = source.read_bytes()
-    files[DISTRICT] = convert(district.read_text(encoding='utf-8'), 'district').encode()
+    files[DISTRICT] = wire(DISTRICT.relative_to(ROOT), convert(district.read_text(encoding='utf-8'), 'district')).encode()
     write_files(files)
 
 
@@ -191,8 +193,9 @@ def import_exam_modules(papers, finale):
             text = season_wiring(text)
         for _, href in Page(text).links:
             add_asset(source, href)
-        files[PAPERS / source.name] = text.encode()
-    files[FINALE] = finale_html(finale.read_text(encoding='utf-8')).encode()
+        destination = PAPERS / source.name
+        files[destination] = wire(destination.relative_to(ROOT), text).encode()
+    files[FINALE] = wire(FINALE.relative_to(ROOT), finale_html(finale.read_text(encoding='utf-8'))).encode()
     write_files(files)
 
 

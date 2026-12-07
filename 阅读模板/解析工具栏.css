@@ -1,0 +1,73 @@
+.site-answer-bar,.sh-q-tools,.sh-board,.sh-peer-pop{display:none}
+@media screen{
+  .site-answer-bar{--toolbar-ink:#173f35;--toolbar-border:#c4d1c3;--toolbar-accent:#1c644c;position:fixed;z-index:95;inset:auto max(.75rem,env(safe-area-inset-right)) max(.75rem,env(safe-area-inset-bottom)) auto;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;max-width:calc(100% - 1.5rem);padding:.35rem .5rem;border:1px solid var(--toolbar-border);border-radius:.7rem;background:rgba(255,253,245,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--toolbar-ink);box-shadow:0 6px 24px rgba(23,63,53,.16);font:500 .86rem/1.25 system-ui,-apple-system,"PingFang SC",sans-serif;box-sizing:border-box}
+  .site-answer-bar [role=group]{display:flex;flex-wrap:wrap;gap:.3rem}
+  .site-answer-bar :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.15rem;box-sizing:border-box;margin:0;padding:.28rem .6rem;border:1px solid transparent;border-radius:.42rem;background:transparent;color:var(--toolbar-ink);font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .site-answer-bar button,.site-answer-bar a.sh-basket-link{border-color:var(--toolbar-border);background:#edf2e8}
+  .site-answer-bar :is(a,button):hover{background:#dfeadb}
+  .site-answer-bar button.sh-board-trigger{background:#173f35;border-color:#173f35;color:#fffdf5}
+  .site-answer-bar button.sh-board-trigger:hover{background:#1f5447}
+  .site-answer-bar .sh-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.25rem;height:1.25rem;padding:0 .32rem;border-radius:999px;background:#b94a2c;color:#fff;font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .site-answer-bar .sh-badge[data-empty="true"]{background:#7c8f85}
+  .site-answer-bar :is(a,button):focus-visible{outline:2px solid #915028;outline-offset:2px}
+  .site-answer-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  [data-answer-legacy-control],[data-answer-screen-hidden]{display:none !important}
+  body:has(>.site-answer-bar){padding-bottom:max(4.5rem,env(safe-area-inset-bottom))}
+
+  /* Per-question subtle action strip */
+  .sh-q-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .45rem;font:500 .78rem/1.2 system-ui,-apple-system,"PingFang SC",sans-serif}
+  .sh-q-btn{display:inline-flex;align-items:center;gap:.24rem;padding:.22rem .55rem;border:1px solid #cbd7cc;border-radius:999px;background:#f7faf5;color:#1d4b3f;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .sh-q-btn:hover{background:#e6f0e4;border-color:#9cb8a5}
+  .sh-q-btn[data-picked="true"]{background:#173f35;border-color:#173f35;color:#fffdf5}
+
+  /* Peer-slot popover (同题位历年真题穿透) */
+  .sh-peer-pop{display:none;position:fixed;z-index:130;width:min(360px,calc(100vw - 1.5rem));max-height:70vh;overflow:auto;padding:.85rem 1rem;border:1px solid #c4d1c3;border-radius:.75rem;background:#fffdf7;color:#1d342c;box-shadow:0 16px 40px rgba(15,40,32,.24);font:400 .86rem/1.45 system-ui,-apple-system,"PingFang SC",sans-serif}
+  .sh-peer-pop[data-open="true"]{display:block}
+  .sh-peer-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem;padding-bottom:.45rem;border-bottom:1px solid #e2e9e1}
+  .sh-peer-head strong{font-size:.94rem;color:#173f35}
+  .sh-peer-close{border:0;background:transparent;color:#4f665d;font-size:1.1rem;cursor:pointer;padding:.1rem .35rem;border-radius:.3rem}
+  .sh-peer-close:hover{background:#eaf1e9}
+  .sh-peer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin-top:.45rem}
+  .sh-peer-grid a,.sh-peer-extra a{display:flex;align-items:center;justify-content:space-between;padding:.35rem .55rem;border:1px solid #d9e3d8;border-radius:.42rem;background:#f7faf6;color:#174c3d;text-decoration:none;font-size:.82rem}
+  .sh-peer-grid a:hover,.sh-peer-extra a:hover{background:#e6f1e6;border-color:#98b6a2}
+  .sh-peer-extra{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem;padding-top:.55rem;border-top:1px dashed #d5dfd4}
+
+  /* Classroom 2-column Board Mode (课堂双栏讲评模式) */
+  .sh-board{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:#f6f3ea;color:#1c2d27;font-family:"Songti SC",SimSun,serif}
+  .sh-board[data-open="true"]{display:flex}
+  .sh-board[data-theme="dark"]{background:#121a18;color:#e6eee9}
+  .sh-board-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.55rem 1.1rem;border-bottom:1px solid rgba(23,63,53,.14);background:rgba(255,253,246,.92);font:500 .86rem/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;z-index:2}
+  .sh-board[data-theme="dark"] .sh-board-top{background:#182421;border-color:rgba(220,240,230,.12);color:#e6eee9}
+  .sh-board-group{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+  .sh-board-title{font-weight:700;font-size:.94rem;color:#173f35;margin-right:.35rem}
+  .sh-board[data-theme="dark"] .sh-board-title{color:#8ad2b7}
+  .sh-board-top button,.sh-board-top select{min-height:2rem;padding:.25rem .6rem;border:1px solid #c4d1c3;border-radius:.42rem;background:#eef4ec;color:#173f35;font:inherit;cursor:pointer}
+  .sh-board-top button:hover{background:#dfeadc}
+  .sh-board-top button[aria-pressed="true"]{background:#173f35;border-color:#173f35;color:#fffdf5}
+  .sh-board[data-theme="dark"] .sh-board-top button,.sh-board[data-theme="dark"] .sh-board-top select{background:#22332e;border-color:#354d45;color:#e6eee9}
+  .sh-board[data-theme="dark"] .sh-board-top button[aria-pressed="true"]{background:#2d7d63;border-color:#2d7d63;color:#fff}
+  .sh-board-body{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);gap:1rem;padding:1rem 1.25rem;overflow:hidden}
+  .sh-board-pane{display:flex;flex-direction:column;min-height:0;border:1px solid rgba(23,63,53,.14);border-radius:.85rem;background:#fffef9;box-shadow:0 4px 18px rgba(18,45,35,.06);overflow:hidden}
+  .sh-board[data-theme="dark"] .sh-board-pane{background:#192522;border-color:rgba(220,240,230,.12)}
+  .sh-pane-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .95rem;border-bottom:1px solid rgba(23,63,53,.1);background:#f1f6ef;font:600 .84rem/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;color:#173f35}
+  .sh-board[data-theme="dark"] .sh-pane-head{background:#20302b;border-color:rgba(220,240,230,.1);color:#a6dec9}
+  .sh-pane-scroll{flex:1;min-height:0;overflow:auto;padding:1.15rem 1.35rem 2.5rem;font-size:1.16rem;line-height:1.85}
+  .sh-pane-scroll img{max-width:100%;height:auto;display:block;margin:.85rem auto;border-radius:.35rem}
+  .sh-board[data-theme="dark"] .sh-pane-scroll img{background:#fff;padding:.35rem}
+  .sh-pane-scroll .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+  .sh-step-hidden{opacity:0;max-height:0;overflow:hidden;margin:0 !important;padding:0 !important;pointer-events:none;transition:opacity .22s ease}
+  .sh-step-current{background:rgba(232,188,82,.16);border-radius:.35rem;padding:.15rem .35rem;transition:background .3s ease}
+  .sh-step-hint{margin-top:.75rem;padding:.55rem .8rem;border:1px dashed #a8bfb0;border-radius:.5rem;background:#f4f8f3;color:#3b584d;font:500 .84rem/1.4 system-ui,sans-serif;text-align:center}
+  .sh-board[data-theme="dark"] .sh-step-hint{background:#21312c;border-color:#3a544b;color:#b4d6c8}
+  .sh-ink-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;touch-action:none}
+  .sh-ink-canvas[data-active="true"]{pointer-events:auto;cursor:crosshair}
+
+  @media(max-width:900px){
+    .sh-board-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);padding:.65rem}
+    .sh-pane-scroll{font-size:1.02rem;padding:.85rem}
+  }
+  @media(max-width:420px){
+    .site-answer-bar{gap:.22rem}
+    .site-answer-bar :is(a,button){padding-inline:.4rem;font-size:.8rem}
+  }
+}

@@ -105,8 +105,10 @@ def main():
     papers_dir = ROOT / 'collections/gaokao-papers'
     check_papers_catalog((papers_dir / 'index.html').read_text(encoding='utf-8'),
                          (papers_dir / 'assets/site.js').read_text(encoding='utf-8'))
+    for required in ('paper-builder/index.html', 'answer-check/review.js', '阅读模板/解析工具栏.js', '阅读模板/解析工具栏.css'):
+        require((ROOT / required).is_file(), f'Missing workbench asset: {required}')
     check_no_temp_artifacts(ROOT)
-    print('Checked 32 OCR student pages, PDF release manifest, 20-paper no-JS catalog contract, and clean root.')
+    print('Checked 32 OCR student pages, PDF release manifest, 20-paper no-JS catalog contract, workbench assets, and clean root.')
 
 
 if __name__ == '__main__':
