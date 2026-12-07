@@ -48,9 +48,10 @@
     const path = decodeURIComponent(location.pathname);
     return TOPICS.find(topic => topic.slug && path.includes(topic.slug));
   };
-  const topicHref = (topic, student) => {
-    if (topic.file) return root + (student ? topic.file.student : topic.file.teacher);
-    return `${root}2026一模-全卷分类汇编-进行中/${topic.slug}/${student ? '学生版.html' : '教师版.html'}`;
+  const topicHref = (topic, _student) => {
+    // 站内阅读只保留教师版；学生版仅作为 PDF 下载选项。
+    if (topic.file) return root + topic.file.teacher;
+    return `${root}2026一模-全卷分类汇编-进行中/${topic.slug}/教师版.html`;
   };
 
   const decodeHash = () => {
@@ -143,7 +144,7 @@
       if (node.nodeType === Node.TEXT_NODE && /全卷覆盖清单|仅本地对账/.test(node.textContent)) node.remove();
     });
     const current = topicByPath();
-    const student = studentEdition();
+    const student = false; // 专题互链只指向教师版
     const details = document.createElement('details');
     details.className = 'other-topics';
     const summary = document.createElement('summary');
@@ -228,6 +229,18 @@
       );
       nav.prepend(levels);
     }
+    const retireStudentReadingLinks = rootEl => {
+      rootEl?.querySelectorAll('a').forEach(link => {
+        const label = link.textContent.trim();
+        const href = link.getAttribute('href') || '';
+        if (label === '学生版' || /学生版\.html$|-student\.html$/i.test(href)) link.remove();
+      });
+      const tip = rootEl?.parentElement?.querySelector('.edition-tip');
+      if (tip) tip.textContent = '网页阅读为教师版（答案可展开折叠）。下载 PDF 时可另选学生版（含作答区、无解析）。';
+      const label = rootEl?.querySelector('.edition-label');
+      if (label) label.textContent = '阅读';
+    };
+    document.querySelectorAll('.edition-switch').forEach(retireStudentReadingLinks);
     const existing = document.querySelector('.edition-switch');
     if (existing && nav && !nav.contains(existing)) {
       const fresh = existing.cloneNode(true);
@@ -236,6 +249,7 @@
       const pdf = nav.querySelector('a.pdf-download, a[download]');
       if (pdf) nav.insertBefore(fresh, pdf);
       else nav.append(fresh);
+      retireStudentReadingLinks(fresh);
       bindEdition(fresh);
     }
     const aside = document.querySelector('aside.side');
