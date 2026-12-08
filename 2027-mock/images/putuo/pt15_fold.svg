@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="214" viewBox="0 0 292 214" font-family="'Times New Roman','Songti SC',serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<path d="M46.0,190.0 L182.0,190.0 L182.0,54.0 L46.0,54.0 L46.0,190.0" stroke="#334155" stroke-width="1.7" fill="none"/>
+<line x1="46.0" y1="54.0" x2="182.0" y2="122.0" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6,4"/>
+<line x1="46.0" y1="122.0" x2="182.0" y2="122.0" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3,3"/>
+<path d="M46.0,54.0 L182.0,54.0 L182.0,122.0 L46.0,54.0" stroke="#94A3B8" stroke-width="1.0" fill="none" stroke-dasharray="4,3"/>
+<path d="M46.0,54.0 L115.6,36.6 L182.0,122.0 L46.0,54.0" stroke="#1E3A8A" stroke-width="1.8" fill="none"/>
+<line x1="154.8" y1="108.4" x2="115.6" y2="36.6" stroke="#0F766E" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4,3"/>
+<circle cx="154.8" cy="108.4" r="2.2" fill="#0F766E"/>
+<path d="M182.0,54.0 Q164.8,31.3 115.6,36.6" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="3,3"/>
+<circle cx="46.0" cy="190.0" r="2.6" fill="#334155"/>
+<text x="35.0" y="205.0" font-size="14" fill="#334155" text-anchor="middle" font-style="normal" font-weight="normal">A</text>
+<circle cx="182.0" cy="190.0" r="2.6" fill="#334155"/>
+<text x="193.0" y="205.0" font-size="14" fill="#334155" text-anchor="middle" font-style="normal" font-weight="normal">B</text>
+<circle cx="182.0" cy="54.0" r="2.6" fill="#334155"/>
+<text x="194.0" y="52.0" font-size="14" fill="#334155" text-anchor="middle" font-style="normal" font-weight="normal">C</text>
+<circle cx="46.0" cy="54.0" r="2.6" fill="#334155"/>
+<text x="34.0" y="51.0" font-size="14" fill="#334155" text-anchor="middle" font-style="normal" font-weight="normal">D</text>
+<circle cx="46.0" cy="122.0" r="2.6" fill="#334155"/>
+<text x="34.0" y="123.0" font-size="14" fill="#334155" text-anchor="middle" font-style="normal" font-weight="normal">E</text>
+<circle cx="182.0" cy="122.0" r="2.6" fill="#334155"/>
+<text x="194.0" y="125.0" font-size="14" fill="#334155" text-anchor="middle" font-style="normal" font-weight="normal">F</text>
+<circle cx="115.6" cy="36.6" r="2.6" fill="#334155"/>
+<text x="113.6" y="25.6" font-size="14" fill="#1E3A8A" text-anchor="middle" font-style="normal" font-weight="normal">P</text>
+<circle cx="154.8" cy="108.4" r="2.6" fill="#334155"/>
+<text x="156.8" y="124.4" font-size="14" fill="#1E3A8A" text-anchor="middle" font-style="normal" font-weight="normal">H</text>
+</svg>
