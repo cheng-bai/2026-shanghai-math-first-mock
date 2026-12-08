@@ -104,7 +104,7 @@ function shell(paper) {
   </div>
 </main>
 <footer class="wrap footer">
-  <div class="source-links">来源：<a href="${SRC_URL}">试卷原文</a> · 试题转录自公开公众号文章，配图为依据题意重绘的示意图，不代表原卷图形比例；本页仅收录试题，不含答案解析。</div>
+  <div class="source-links">来源：<a href="${SRC_URL}">试卷原文</a> · 试题转录自公开公众号文章，配图裁自原卷；本页仅收录试题，不含答案解析。</div>
   <a href="#top">回到顶部</a>
 </footer>
 </body>
