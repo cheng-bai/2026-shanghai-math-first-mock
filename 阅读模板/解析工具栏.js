@@ -72,8 +72,28 @@
     return n >= 1 && n <= 21 ? n : null;
   }
 
-  function resolveQuestion(panel, idx) {
-    const container = panel.closest('article.question, article.card, article[id], section[id]');
+  /* A single question can expose several answer panels (答案 + 解析); merge them so each
+     question gets exactly one tool strip and the board pane keeps the whole solution. */
+  function groupPanels(panels) {
+    const groups = [];
+    panels.forEach(panel => {
+      const container = panel.closest('article.question, article.card, article[id], section[id]');
+      const flat = !container || (container.matches('article.read')
+        && container.querySelectorAll(script.dataset.answerPanels).length > 1);
+      if (flat) {
+        groups.push({ container, panels: [panel] });
+        return;
+      }
+      const existing = groups.find(group => group.container === container);
+      if (existing) existing.panels.push(panel);
+      else groups.push({ container, panels: [panel] });
+    });
+    return groups;
+  }
+
+  function resolveQuestion(group, idx) {
+    const panel = group.panels[0];
+    const container = group.container;
     const isFlatRead = !container || (container.matches('article.read') && container.querySelectorAll(script.dataset.answerPanels).length > 1);
     let headingEl = null;
     let anchorId = '';
@@ -126,11 +146,11 @@
       panel,
       mountTarget: headingEl || panel,
       getStemHtml,
-      getAnswerHtml: (toAbsoluteUrl = false) => extractAnswerHtml(panel, toAbsoluteUrl),
+      getAnswerHtml: (toAbsoluteUrl = false) => group.panels.map(p => extractAnswerHtml(p, toAbsoluteUrl)).join('\n'),
     };
   }
 
-  const questions = panels.map((panel, idx) => resolveQuestion(panel, idx));
+  const questions = groupPanels(panels).map((group, idx) => resolveQuestion(group, idx));
 
   /* ---------- Peer-slot popover (同题位历年真题穿透) ---------- */
   const peerPop = document.createElement('aside');
