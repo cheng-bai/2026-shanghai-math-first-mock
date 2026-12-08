@@ -1,0 +1,3701 @@
+{
+ "analysis_id": "HUANGPU-2027-MOCK1-HCT-01",
+ "paper_id": "huangpu-2027-mock1",
+ "scope": "paper",
+ "source": "2027届上海市黄浦区高三一模数学试卷；解析对照「轩轩数学系列」参考答案及评分标准（本地：黄浦2027高三一模数学-图文精解版.md）",
+ "algorithm": "HCT-rules-v1.1",
+ "parameter_version": "default-v1.1",
+ "dictionary_version": "hp-temp-2026-12-08",
+ "parameters": {
+  "weights": {
+   "K": 0.2,
+   "R": 0.25,
+   "A": 0.15,
+   "V": 0.15,
+   "P": 0.15,
+   "I": 0.1
+  },
+  "HCT_weights": [
+   0.45,
+   0.35,
+   0.2
+  ],
+  "C_scale": 3,
+  "repeat": [
+   1,
+   0.7,
+   0.4
+  ],
+  "depth_increment": 0.1,
+  "depth_cap": 1.3,
+  "band_thresholds": [
+   35,
+   65
+  ],
+  "rounding": "half_up"
+ },
+ "questions": [
+  {
+   "id": "1",
+   "score": 4,
+   "question": "不等式 2x/(x−1)<0 的解集",
+   "answer": "(0,1)",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "INQ-EQ",
+     "action": "分式不等式化整式：分母禁 x=1，2x(x-1)<0 取两根之间",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "题面直接给分式，等价变形是课本原句",
+      "R": "正负号判定一次，无须串联",
+      "A": "只解 x(x-1)<0",
+      "V": "全过程保持代数式",
+      "P": "需保留并排除 x=1",
+      "I": "仅不等式模块"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第1题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "分式不等式直接按符号法则",
+   "branches": 0,
+   "source_ref": "黄浦一模第1题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "不等式",
+   "module_name": "不等式"
+  },
+  {
+   "id": "2",
+   "score": 4,
+   "question": "集合 A={x,x²}，1∈A 时 x 的取值",
+   "answer": "−1 或 1",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "SET-MEM",
+     "action": "按 1 的来源分 x=1 与 x²=1 两类回代，重写为 {1} 不违背互异性",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "集合列举法与元素归属，属直接对应",
+      "R": "两类来源分别回代，两次常见转换",
+      "A": "仅数值代入",
+      "V": "集合写法到数值",
+      "P": "重复书写与互异性的边界易误判",
+      "I": "仅集合模块"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第2题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "两类来源都需回代"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "只有一条思路"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "{1,1} 与互异性易混"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "仅需回查一次"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "x=1 的取舍是唯一边界"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "须看穿「重复书写≠违背互异性」",
+   "branches": 0,
+   "source_ref": "黄浦一模第2题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "集合",
+   "module_name": "集合"
+  },
+  {
+   "id": "3",
+   "score": 4,
+   "question": "抛物线 x²=−8y 的焦点到准线距离",
+   "answer": "4",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "CONIC-STD",
+     "action": "化为 x²=-2py 读 2p=8，p 即焦点到准线距离",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 0,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "标准形式与 p 的含义直接对应",
+      "R": "一步对齐系数",
+      "A": "无运算",
+      "V": "无转换",
+      "P": "无参数负担",
+      "I": "仅解析几何"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第3题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "读标准形式的 p",
+   "branches": 0,
+   "source_ref": "黄浦一模第3题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "解析几何",
+   "module_name": "解析几何"
+  },
+  {
+   "id": "4",
+   "score": 4,
+   "question": "y=a 与 y=tan x 图像相邻交点距离",
+   "answer": "π",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "PERIOD-READ",
+     "action": "交点横坐标差一个周期，故距离为 tan 的周期 π",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 0,
+      "V": 1,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "需把 tan 的周期与图像交点联系起来",
+      "R": "通解 x=arctan a+kπ 的相邻间隔",
+      "A": "无实质运算",
+      "V": "图像语言译成周期数值",
+      "P": "k∈Z 的整数族是隐含参数",
+      "I": "仅三角"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第4题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "图像语言易停在画图"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "可误用正弦周期"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "画出即知"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "仅一个量"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "是否含端点不影响"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "须把「图像交点」接到周期",
+   "branches": 0,
+   "source_ref": "黄浦一模第4题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "三角",
+   "module_name": "三角"
+  },
+  {
+   "id": "5",
+   "score": 4,
+   "question": "y=(x−1)^α 对任意 α 过的定点",
+   "answer": "(2,1)",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "FIXED-PT",
+     "action": "令底数 x-1=1 使幂值与 α 无关，得 (2,1)",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "需识别 t^α 恒过 (1,1) 这一不显见事实",
+      "R": "由「与 α 无关」反推底数为 1",
+      "A": "无运算",
+      "V": "无转换",
+      "P": "全参数族取共同点",
+      "I": "仅幂函数"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第5题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "需想到底数为 1"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "试 α=0 会走偏"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "代回即验"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "一处"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "α 无定义时仍成立"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "须调用 t^α 恒过 (1,1)",
+   "branches": 0,
+   "source_ref": "黄浦一模第5题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "函数",
+   "module_name": "函数"
+  },
+  {
+   "id": "6",
+   "score": 4,
+   "question": "a,b,c 不共面，m,n,p 共面时 x 的值",
+   "answer": "2",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "VEC-COPLANAR",
+     "action": "设 m=sn+tp，比较 a、b、c 系数解三元一次方程组",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 2,
+      "A": 1,
+      "V": 0,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "共面判据需转为线性表示",
+      "R": "三式联立，两次代回",
+      "A": "中等联立运算",
+      "V": "无表征转换",
+      "P": "含参 x 与 s、t 相互制约",
+      "I": "空间向量与线性方程组配合"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第6题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "共面即线性表示，入口常规"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "也可用行列式，非主流"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "代回检验立现"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "三式之一"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "无端点，x 唯一"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "系数逐一比较是标准动作",
+   "branches": 0,
+   "source_ref": "黄浦一模第6题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "空间向量",
+   "module_name": "空间向量"
+  },
+  {
+   "id": "7",
+   "score": 5,
+   "question": "(x+1)^6 展开式中系数最大项",
+   "answer": "20",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "BINOM-MAX",
+     "action": "系数即二项式系数，最大值在中间项 k=3，C(6,3)=20",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 0,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "需知 (x+1)^6 的系数就是二项式系数且中间最大",
+      "R": "一步定位",
+      "A": "算一个组合数",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "仅计数"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第7题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "中间项系数最大属常识",
+   "branches": 0,
+   "source_ref": "黄浦一模第7题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "计数",
+   "module_name": "计数"
+  },
+  {
+   "id": "8",
+   "score": 5,
+   "question": "x+y=3 时 |x−1|+|y−3| 的最小值",
+   "answer": "1",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "ABS-GEO",
+     "action": "令 u=x-1、v=y-3，u+v=-1，用 |u|+|v|≥|u+v| 取等",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 2,
+      "A": 0,
+      "V": 1,
+      "P": 0,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "三角不等式取等条件需主动调用",
+      "R": "换元后用和的定值，属逆向构造",
+      "A": "仅加减",
+      "V": "代数式译为距离和",
+      "P": "取等的同号条件需核验",
+      "I": "不等式与几何意义配合"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第8题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "需想到配成 u+v 定值"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "几何距离和也可试"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "取等条件可验"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "一处"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "同号取等是边界"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "须构造 u+v=−1",
+   "branches": 0,
+   "source_ref": "黄浦一模第8题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "不等式",
+   "module_name": "不等式"
+  },
+  {
+   "id": "9",
+   "score": 5,
+   "question": "z+9/z=1 时 |z| 的值",
+   "answer": "3",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "CPLX-VIETA",
+     "action": "乘 z 得 z²-z+9=0，实系数两根共轭，|z|²=两根之积=9",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 2,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需识别「z 与 z̄ 同为本方程两根」这一非常规视角",
+      "R": "由韦达直接读出模方，跳过多余求根",
+      "A": "无实质运算",
+      "V": "复数与实系数方程互换",
+      "P": "方程必有共轭根，隐含前提",
+      "I": "复数与二次方程深度配合"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第9题解析第1步"
+    }
+   ],
+   "t": [
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "直接求根也能算，但更繁"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "求根与韦达两种入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "求根后取模即验"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "整段求根"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "判别式为负需接受复根"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "须看出 z 与 z̄ 同为两根",
+   "branches": 0,
+   "source_ref": "黄浦一模第9题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "复数",
+   "module_name": "复数"
+  },
+  {
+   "id": "10",
+   "score": 5,
+   "question": "两圆正交且 r1+3r2=4 时四边形面积最大值",
+   "answer": "4/3",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "NEWDEF-TRANS",
+     "action": "正交译成 C1A⊥C2A，四边形面积=r1r2，再用 r1+3r2=4 配方求最值",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 1,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "新定义「正交」翻成两半径垂直",
+      "R": "切线→半径垂直→勾股关系，三步依赖",
+      "A": "配方求二次最值",
+      "V": "文字到图形再到代数",
+      "P": "单参数 r2 与等号处取到",
+      "I": "圆与代数最值耦合"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第10题解析第1步"
+    }
+   ],
+   "t": [
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "正交的定义需先翻译"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "可直接设坐标硬算"
+    },
+    {
+     "item": 3,
+     "value": 1,
+     "evidence": "面积公式错会全盘错"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "翻译与最值两段"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "等号在 r2=2/3 取到"
+    }
+   ],
+   "B": 2,
+   "B_evidence": "新定义须翻成两半径垂直",
+   "branches": 0,
+   "source_ref": "黄浦一模第10题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "解析几何",
+   "module_name": "解析几何"
+  },
+  {
+   "id": "11",
+   "score": 5,
+   "question": "圆锥侧面最短路径端点条件求 PB 最大值",
+   "answer": "l·cos(2πr/l)",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "SPACE-FLAT",
+     "action": "沿母线展开成扇形，B 落于 B′，最短路径即 AB′；再把「离底面最远」翻成「到 P 最近」",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 0,
+      "V": 2,
+      "P": 2,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "展开法为标准操作",
+      "R": "两次表征搬移",
+      "A": "无运算",
+      "V": "空间曲面双向搬到平面",
+      "P": "l>4r 的 θ 范围是隐藏边界",
+      "I": "立体几何与展开图"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第11题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "TRI-SOLVE",
+     "action": "条件等价于 ∠PB′A≥90°，余弦定理得 x≤l cosθ",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 1,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需把角条件接到余弦定理，非显见组合",
+      "R": "角→边→二次不等式的长依赖",
+      "A": "含 l、x 的符号运算",
+      "V": "极值条件译成角条件",
+      "P": "等号取到需验证垂足确在 B′",
+      "I": "解三角形与最值耦合"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第11题解析第2步"
+    }
+   ],
+   "t": [
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "展开是唯一合理入口"
+    },
+    {
+     "item": 2,
+     "value": 2,
+     "evidence": "「离底面最远」易误读成最高点"
+    },
+    {
+     "item": 3,
+     "value": 1,
+     "evidence": "条件译错要到建三角形才暴露"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "展开与翻译两段"
+    },
+    {
+     "item": 5,
+     "value": 2,
+     "evidence": "l>4r 的锐角条件不可漏"
+    }
+   ],
+   "B": 2,
+   "B_evidence": "二次翻译，缺提示时门槛明显",
+   "branches": 0,
+   "source_ref": "黄浦一模第11题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "把曲面展开成扇形",
+     "goal": "把曲面展开成扇形",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "在展开图中把极值条件翻译成三角形条件",
+     "goal": "在展开图中把极值条件翻译成三角形条件",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    }
+   ],
+   "module": "立体几何",
+   "module_name": "立体几何"
+  },
+  {
+   "id": "12",
+   "score": 5,
+   "question": "S_n 中恰有连续三项落在 (13,17) 的 (a1,d)",
+   "answer": "(1,0)、(7,−2)",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "ENUM-BOUND",
+     "action": "S_n 为整数故只取 14、15、16，相邻差给出 |d|≤4",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 2,
+      "A": 1,
+      "V": 0,
+      "P": 2,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "整数性压缩取值是常用手段",
+      "R": "用相邻差分再压 d，两步隐含推理",
+      "A": "小范围加减",
+      "V": "无转换",
+      "P": "区间端点开闭决定取值集合",
+      "I": "数列与整数约束"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第12题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "ENUM-BOUND",
+     "action": "d≠0 时按有限组 (d,a_{n+1}) 穷尽检验三项与前后邻项",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 2,
+      "R": 1,
+      "A": 2,
+      "V": 0,
+      "P": 2,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需自行设计可穷尽的枚举框架",
+      "R": "每组检验 S 单调性，重复同型判断",
+      "A": "代 n 求 S_n 的长符号链",
+      "V": "无转换",
+      "P": "d 的符号与 n 的整数性相互制约",
+      "I": "数列与二次函数"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第12题解析第2步"
+    },
+    {
+     "id": "S3",
+     "type_id": "ENUM-BOUND",
+     "action": "d=0 时逐值试 a1，只有 a1=1 恰三项且邻项在外",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S2"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 1,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "退化为常数列，直接讨论",
+      "R": "三次代入检验",
+      "A": "简单乘法",
+      "V": "无转换",
+      "P": "a1 的三类取值需不重不漏",
+      "I": "仅数列"
+     },
+     "commentary": "",
+     "phase_id": "G3",
+     "source_ref": "第12题解析第3步"
+    }
+   ],
+   "t": [
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 2,
+     "evidence": "整数性入口不显眼"
+    },
+    {
+     "item": 2,
+     "value": 2,
+     "evidence": "可试 d=0 或逐项列"
+    },
+    {
+     "item": 3,
+     "value": 1,
+     "evidence": "枚举漏组要到核对总数才发现"
+    },
+    {
+     "item": 4,
+     "value": 2,
+     "evidence": "整段枚举"
+    },
+    {
+     "item": 5,
+     "value": 2,
+     "evidence": "开区间端点决定取值集合"
+    }
+   ],
+   "B": 3,
+   "B_evidence": "须自建可穷尽枚举框架，题面无提示",
+   "branches": 0,
+   "source_ref": "黄浦一模第12题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "把三项压进 14、15、16",
+     "goal": "把三项压进 14、15、16",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "按公差是否为零分类枚举",
+     "goal": "按公差是否为零分类枚举",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    },
+    {
+     "id": "G3",
+     "type_id": "SOLVE-UNIT",
+     "name": "按公差是否为零分类枚举",
+     "goal": "按公差是否为零分类枚举",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S3"
+     ]
+    }
+   ],
+   "module": "数列",
+   "module_name": "数列"
+  },
+  {
+   "id": "13",
+   "score": 4,
+   "question": "正四棱台中与 A1C1 一定垂直的直线",
+   "answer": "C",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "SOLID-PERP",
+     "action": "上底对角线垂直 B1D1 与 O1O，故垂直平面 BDD1B1，从面垂直 BD1",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 2,
+      "A": 0,
+      "V": 1,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需选出可用的垂直平面",
+      "R": "两条相交线定线面垂直再传递",
+      "A": "无运算",
+      "V": "三维图形读图",
+      "P": "「一定」与特定棱长比的区分",
+      "I": "立体几何判定与性质"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第13题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "找垂直平面是常规入口"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "逐项投影也可排除"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "读图错会全错"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "一个平面"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "「一定」与特例的区分"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "须选出 BDD1B1 平面",
+   "branches": 0,
+   "source_ref": "黄浦一模第13题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "立体几何",
+   "module_name": "立体几何"
+  },
+  {
+   "id": "14",
+   "score": 4,
+   "question": "能推出 log_a N>1 的条件",
+   "answer": "A",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "LOG-CLASS",
+     "action": "log_a N>1 按 a>1 与 0<a<1 分别比较 N 与 a，逐项验证",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 2,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "对数单调性直接对应",
+      "R": "一次分类比较",
+      "A": "无运算",
+      "V": "不等式到对数比较",
+      "P": "底数两支同时制约四个选项",
+      "I": "仅对数"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第14题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "按底数分类是标准动作",
+   "branches": 0,
+   "source_ref": "黄浦一模第14题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "函数",
+   "module_name": "函数"
+  },
+  {
+   "id": "15",
+   "score": 5,
+   "question": "与「点数和为 7」相互独立的事件",
+   "answer": "B",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "PROB-INDEP",
+     "action": "样本空间 36 个基本事件，逐项算 P(AB) 与 P(A)P(B)",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 2,
+      "A": 1,
+      "V": 0,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "独立性的乘法判据直接可用",
+      "R": "四选项逐一计数比对，重复同型",
+      "A": "分数乘除",
+      "V": "事件文字译成点对集合",
+      "P": "「至少一颗为 1」的容斥边界",
+      "I": "概率与计数"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第15题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "乘法判据明确"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "可逐项计数排除"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "算错交集即错"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "四选项各一段"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "「至少一颗为 1」容斥边界"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "判据直接可用",
+   "branches": 0,
+   "source_ref": "黄浦一模第15题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "概率",
+   "module_name": "概率"
+  },
+  {
+   "id": "16",
+   "score": 5,
+   "question": "|sin ωx| 的极值点与零点计数命题",
+   "answer": "A",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "TRIG-COUNT",
+     "action": "① 区间长 π/2 大于同类点间距 π/ω 才能必含零点与极大值点",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 2,
+      "P": 2,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需自建「零点—极值点等距交错」模型",
+      "R": "宽度与两类间距比较，双向论证充要",
+      "A": "符号比较",
+      "V": "解析式译为刻度图",
+      "P": "ω≤2 时需构造反例区间",
+      "I": "三角与计数模型"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第16题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "TRIG-COUNT",
+     "action": "② 令 t=ω/π，m=⌈t⌉-1、n=⌊t+1/2⌋，按 t 的小数部分分三段",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 1,
+      "P": 2,
+      "I": 2
+     },
+     "dimension_evidence": {
+      "K": "需自行设计取整计数公式",
+      "R": "三段分类加取整不等式",
+      "A": "取整运算易错",
+      "V": "区间计数转为刻度位置",
+      "P": "r=1/2 与 r=0 的边界",
+      "I": "三角、取整与分类计数深度耦合"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第16题解析第2步"
+    }
+   ],
+   "t": [
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 2,
+     "evidence": "需造刻度图，入口隐蔽"
+    },
+    {
+     "item": 2,
+     "value": 2,
+     "evidence": "可画图硬试"
+    },
+    {
+     "item": 3,
+     "value": 2,
+     "evidence": "漏 r=1/2 要到特值才暴露"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "两个命题整体"
+    },
+    {
+     "item": 5,
+     "value": 2,
+     "evidence": "端点与取整边界密集"
+    }
+   ],
+   "B": 2,
+   "B_evidence": "①需双向论证充要",
+   "branches": 0,
+   "source_ref": "黄浦一模第16题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "判定①的窗口宽度",
+     "goal": "判定①的窗口宽度",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "计数②中零点与极值点个数",
+     "goal": "计数②中零点与极值点个数",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    }
+   ],
+   "module": "三角",
+   "module_name": "三角"
+  },
+  {
+   "id": "17.1",
+   "score": 6,
+   "question": "正四棱锥中证平面 PAC⊥平面 PBD",
+   "answer": "证明见解析",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "SOLID-PERP",
+     "action": "正四棱锥顶点射影为中心 O，故 PO⊥底面且 AC⊥BD，得 AC⊥平面 PBD",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "线面垂直判定定理直接对应",
+      "R": "两条相交线定垂直，一步传递",
+      "A": "无运算",
+      "V": "三维到二维读图",
+      "P": "无参数",
+      "I": "立体几何内部"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第17题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "SOLID-PERP",
+     "action": "AC⊂平面 PAC，由判定得面面垂直",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 0,
+      "R": 0,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "面面垂直判定为课本原句",
+      "R": "直接套用",
+      "A": "无运算",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "仅立体几何"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第17题解析第2步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "证公共垂线是唯一入口",
+   "branches": 0,
+   "source_ref": "黄浦一模第17.1题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "证线面垂直",
+     "goal": "证线面垂直",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "由判定定理出面面垂直",
+     "goal": "由判定定理出面面垂直",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    }
+   ],
+   "module": "立体几何",
+   "module_name": "立体几何"
+  },
+  {
+   "id": "17.2",
+   "score": 8,
+   "question": "底面边长 2、体积 4√3/3 时 PA 与平面 PBD 的角",
+   "answer": "arctan(√6/3)",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "GEN-STEP",
+     "action": "由 V=(1/3)·4·PO 求 PO=√3，再算 PA=√5",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 1,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "体积公式直接对应",
+      "R": "一步反解高",
+      "A": "根式开方",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "立体与代数"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第17题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "PROJ-ANGLE",
+     "action": "以 O 为原点建系，取 OA 方向作法向量，sinθ=|PA·n|/(|PA||n|)=√10/5",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 1,
+      "V": 1,
+      "P": 0,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需借（1）的结论省去求平面方程",
+      "R": "由已证垂直直接得到法向量",
+      "A": "点积与模的计算",
+      "V": "几何条件换成坐标",
+      "P": "无参数",
+      "I": "立体几何与向量运算配合"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第17题解析第2步"
+    },
+    {
+     "id": "S3",
+     "type_id": "PROJ-ANGLE",
+     "action": "sinθ 化 tanθ=√6/3，写 arctan 形式",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S2"
+     ],
+     "dimensions": {
+      "K": 0,
+      "R": 0,
+      "A": 1,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "三角函数基本关系",
+      "R": "一步换算",
+      "A": "根式化简",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "仅三角"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第17题解析第3步"
+    }
+   ],
+   "t": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "建系与作垂足两条路"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "作错射影会得补角"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "计算量小可自查"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "一段"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "角为锐角，取正"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "可借（1）的垂线作法向量",
+   "branches": 0,
+   "source_ref": "黄浦一模第17.2题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "由体积求高与母线",
+     "goal": "由体积求高与母线",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "用向量求线面角",
+     "goal": "用向量求线面角",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S3"
+     ]
+    }
+   ],
+   "module": "立体几何",
+   "module_name": "立体几何"
+  },
+  {
+   "id": "18.1",
+   "score": 4,
+   "question": "容量 42 的分层抽样男女各抽多少",
+   "answer": "男 27，女 15",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "SAMPLE-STAT",
+     "action": "抽样比 42/980=3/70，男 27 女 15，用总数核对",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 0,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "分层抽样按比例分配",
+      "R": "一次乘法",
+      "A": "分数约分",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "仅统计"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第18题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "按比例分配",
+   "branches": 0,
+   "source_ref": "黄浦一模第18.1题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "统计",
+   "module_name": "统计"
+  },
+  {
+   "id": "18.2",
+   "score": 4,
+   "question": "140 人中任取 2 人恰 1 人体重指数≥30 的概率",
+   "answer": "133/1390",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "PROB-CLASSIC",
+     "action": "BMI≥30 共 7 人，P=C(7,1)C(133,1)/C(140,2)=133/1390",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 1,
+      "V": 0,
+      "P": 0,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需把「不低于 30」从频数表两列相加",
+      "R": "两类相乘与组合分母",
+      "A": "大数乘除与约分",
+      "V": "表格读数为计数",
+      "P": "无参数",
+      "I": "统计表与计数原理"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第18题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "组合数分母直觉明确"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "分步相乘会多算顺序"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "与答案比对即知"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "一处"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "「不低于」含端点"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "先要把两列频数相加得 7",
+   "branches": 0,
+   "source_ref": "黄浦一模第18.2题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "概率",
+   "module_name": "概率"
+  },
+  {
+   "id": "18.3",
+   "score": 6,
+   "question": "男（或女）员工 BMI 的样本均值与方差",
+   "answer": "男 22.36、17.03；女 20.80、17.28",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "SAMPLE-STAT",
+     "action": "取组中值 16…36，加权求均值 2012/90 与平方平均 516.80",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 2,
+      "V": 1,
+      "P": 0,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "组中值代替组内数据的约定",
+      "R": "两列加权求和，步骤较长",
+      "A": "六项加权与平方和",
+      "V": "分组表译为数值序列",
+      "P": "无参数",
+      "I": "统计与算术"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第18题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "SAMPLE-STAT",
+     "action": "s²=平方平均−均值²=17.03，注明分母取 n，选一方报告",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 0,
+      "R": 0,
+      "A": 1,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "方差公式直接对应",
+      "R": "一步相减",
+      "A": "小数平方",
+      "V": "无转换",
+      "P": "分母 n 与 n−1 的约定边界",
+      "I": "仅统计"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第18题解析第2步"
+    }
+   ],
+   "t": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "组中值约定需先确认"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "可直接用原始数据平均"
+    },
+    {
+     "item": 3,
+     "value": 1,
+     "evidence": "小数位与分母错要到末步才暴露"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "整段计算"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "分母取 n 还是 n−1"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "公式为标准套路，量大",
+   "branches": 0,
+   "source_ref": "黄浦一模第18.3题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求加权均值与平方平均",
+     "goal": "求加权均值与平方平均",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "由公式求方差",
+     "goal": "由公式求方差",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    }
+   ],
+   "module": "统计",
+   "module_name": "统计"
+  },
+  {
+   "id": "19.1",
+   "score": 6,
+   "question": "A=π/3、BC=√7、sinB=2sinC 时三角形面积",
+   "answer": "7√3/6",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "TRI-SOLVE",
+     "action": "正弦定理把 sinB=2sinC 译成 b=2c",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "正弦定理直接对应",
+      "R": "角条件到边关系一次转换",
+      "A": "无运算",
+      "V": "角到边",
+      "P": "无参数",
+      "I": "仅解三角形"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第19题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "TRI-SOLVE",
+     "action": "余弦定理 7=3c² 得 c²=7/3，S=(1/2)bc sinA=7√3/6",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 1,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "余弦定理与面积公式直接对应",
+      "R": "代入后一次化简",
+      "A": "根式与分数运算",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "解三角形内部"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第19题解析第2步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "正弦定理转边是直接入口",
+   "branches": 0,
+   "source_ref": "黄浦一模第19.1题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "角条件转为边关系",
+     "goal": "角条件转为边关系",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "余弦定理与面积公式收尾",
+     "goal": "余弦定理与面积公式收尾",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    }
+   ],
+   "module": "三角",
+   "module_name": "三角"
+  },
+  {
+   "id": "19.2",
+   "score": 8,
+   "question": "cos(π/6+B)=1/3 时 cosC 的值",
+   "answer": "(2√2−√3)/6",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "ANGLE-RANGE",
+     "action": "B∈(0,2π/3) 故 π/6+B∈(π/6,5π/6)，sin 取正，得 2√2/3",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 0,
+      "V": 1,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "需先由内角和限定中间角范围",
+      "R": "范围推导后定符号",
+      "A": "无运算",
+      "V": "范围约束译成符号判断",
+      "P": "开区间端点决定取舍",
+      "I": "三角与不等式"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第19题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "SPACE-FLAT",
+     "action": "cosB、sinB 由 (π/6+B)−π/6 的差角展开",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 2,
+      "A": 1,
+      "V": 0,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需识别把已知角拆出 π/6 的构造",
+      "R": "两次差角展开并合并",
+      "A": "根式乘法",
+      "V": "角度重组",
+      "P": "无参数",
+      "I": "三角恒等变换"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第19题解析第2步"
+    },
+    {
+     "id": "S3",
+     "type_id": "SPACE-FLAT",
+     "action": "C=2π/3−B 再展开 cosC，逐项合并得 (2√2−√3)/6",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S2"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 2,
+      "V": 0,
+      "P": 0,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "内角和消元为课本操作",
+      "R": "一次展开",
+      "A": "三项通分的符号运算",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "三角与代数化简"
+     },
+     "commentary": "",
+     "phase_id": "G3",
+     "source_ref": "第19题解析第3步"
+    }
+   ],
+   "t": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "拆角方向需自行判断"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "直接求 B 会陷反三角"
+    },
+    {
+     "item": 3,
+     "value": 1,
+     "evidence": "符号错要到末步暴露"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "拆角与展开两段"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "中间角范围决定 sin 取正"
+    }
+   ],
+   "B": 1,
+   "B_evidence": "须把已知角拆出 π/6",
+   "branches": 0,
+   "source_ref": "黄浦一模第19.2题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "确定中间角的范围与符号",
+     "goal": "确定中间角的范围与符号",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "拆角求 cosB、sinB",
+     "goal": "拆角求 cosB、sinB",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    },
+    {
+     "id": "G3",
+     "type_id": "SOLVE-UNIT",
+     "name": "展开求 cosC",
+     "goal": "展开求 cosC",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S3"
+     ]
+    }
+   ],
+   "module": "三角",
+   "module_name": "三角"
+  },
+  {
+   "id": "20.1",
+   "score": 4,
+   "question": "双曲线右焦点为 (3,0) 时的离心率",
+   "answer": "3√2/4",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "HYPER-PARAM",
+     "action": "c=3，c²=a²+1=9 得 a²=8，e=3√2/4",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 0,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "双曲线参数关系直接对应",
+      "R": "一步回代",
+      "A": "根式约分",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "仅解析几何"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第20题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 0,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "c²=a²+b² 直接对应",
+   "branches": 0,
+   "source_ref": "黄浦一模第20.1题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "解析几何",
+   "module_name": "解析几何"
+  },
+  {
+   "id": "20.2",
+   "score": 6,
+   "question": "M 关于右顶点 A 的对称点在渐近线上时 M 的纵坐标",
+   "answer": "3/4",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "HYPER-PARAM",
+     "action": "对称点 M′(2a−x,−y) 代入两条渐近线，分两支并用 x>a、y>0 卡解",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 1,
+      "P": 2,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需把对称与渐近线两支一起组织",
+      "R": "两支分别代入并检验符号",
+      "A": "含 a 的方程化简",
+      "V": "几何对称换为坐标",
+      "P": "两支与不等式共同制约",
+      "I": "解析几何与不等式"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第20题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "SYM-POINT",
+     "action": "解得 x=5a/4、y=3/4，另一支 x=3a/4 与 x>2a 矛盾舍去",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 1,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "联立方程直接求解",
+      "R": "一次代入验证",
+      "A": "移项与约分",
+      "V": "无转换",
+      "P": "舍解条件需说明",
+      "I": "仅解析几何"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第20题解析第2步"
+    }
+   ],
+   "t": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "对称点写法常规"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "只试一支必漏解"
+    },
+    {
+     "item": 3,
+     "value": 1,
+     "evidence": "舍解要到检验符号时发现"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "分两支"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "x>2a 与 y>0 的取舍"
+    }
+   ],
+   "B": 2,
+   "B_evidence": "两支都要试并卡解",
+   "branches": 0,
+   "source_ref": "黄浦一模第20.2题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "对称点代入渐近线并分两支",
+     "goal": "对称点代入渐近线并分两支",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "解方程并舍去伪解",
+     "goal": "解方程并舍去伪解",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    }
+   ],
+   "module": "解析几何",
+   "module_name": "解析几何"
+  },
+  {
+   "id": "20.3",
+   "score": 8,
+   "question": "a=√2 时使 |OP|²+|OQ|²=m 的直线恰有 3 条的 m",
+   "answer": "10",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "QUAD-VIETA-P",
+     "action": "用 y²=x²/2−1 把目标化为 (3/2)(x1²+x2²)−2",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 1,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需主动把模方和消元成一元",
+      "R": "曲线方程代换后合并",
+      "A": "代数整理",
+      "V": "向量长度换成坐标式",
+      "P": "无参数",
+      "I": "向量与解析几何"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第20题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "CPLX-VIETA",
+     "action": "竖直直线得 m=10；斜线联立得 (1−2k²)x²+8k²x−(8k²+2)=0 与韦达",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 2,
+      "A": 2,
+      "V": 1,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "联立与韦达为标准套路",
+      "R": "需先剔除退化的一次方程",
+      "A": "含 k 的长符号链",
+      "V": "几何条件转为方程",
+      "P": "1−2k²=0 的退化边界",
+      "I": "解析几何与二次方程"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第20题解析第2步"
+    },
+    {
+     "id": "S3",
+     "type_id": "COUNT-BIJ",
+     "action": "记 u=k²，f(u)=(40u²+20u+4)/(1−2u)²，定单调与极限后按 m 计数直线条数",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S2"
+     ],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 0,
+      "P": 2,
+      "I": 2
+     },
+     "dimension_evidence": {
+      "K": "需自建 u↔两条直线、竖直单线的映射",
+      "R": "单调性、极限与三种情形计数",
+      "A": "分式求导与化简",
+      "V": "参数值译为直线条数",
+      "P": "恰有 3 条的奇偶性来自特例",
+      "I": "函数、解析几何与计数深度耦合"
+     },
+     "commentary": "",
+     "phase_id": "G3",
+     "source_ref": "第20题解析第3步"
+    }
+   ],
+   "t": [
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 2,
+     "evidence": "模方和化一元不显眼"
+    },
+    {
+     "item": 2,
+     "value": 2,
+     "evidence": "可硬算坐标再数"
+    },
+    {
+     "item": 3,
+     "value": 2,
+     "evidence": "漏竖直直线要到计数时才发现"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "三段联动"
+    },
+    {
+     "item": 5,
+     "value": 2,
+     "evidence": "k=±√u 的双射与退化斜率"
+    }
+   ],
+   "B": 3,
+   "B_evidence": "须自建直线条数映射",
+   "branches": 0,
+   "source_ref": "黄浦一模第20.3题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "把模方和化为一元函数",
+     "goal": "把模方和化为一元函数",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "联立直线得韦达关系",
+     "goal": "联立直线得韦达关系",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    },
+    {
+     "id": "G3",
+     "type_id": "SOLVE-UNIT",
+     "name": "计数直线条数",
+     "goal": "计数直线条数",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S3"
+     ]
+    }
+   ],
+   "module": "解析几何",
+   "module_name": "解析几何"
+  },
+  {
+   "id": "21.1",
+   "score": 4,
+   "question": "f(x)=x³ 是否为 λ-伸缩函数",
+   "answer": "不是",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "NEWDEF-ALG",
+     "action": "代定义得 λ³=λ²，由 λ>1 矛盾，判「不是」",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "定义式直接代入",
+      "R": "比系数后一步推理",
+      "A": "幂运算",
+      "V": "无转换",
+      "P": "λ>1 的条件需保留",
+      "I": "仅函数"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第21题解析第1步"
+    }
+   ],
+   "t": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 0,
+     "evidence": "无隐蔽入口，题面直接指向方法"
+    },
+    {
+     "item": 2,
+     "value": 0,
+     "evidence": "不存在竞争性入口"
+    },
+    {
+     "item": 3,
+     "value": 0,
+     "evidence": "错误即时可见"
+    },
+    {
+     "item": 4,
+     "value": 0,
+     "evidence": "回退范围限于一步"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "端点与等号风险低"
+    }
+   ],
+   "B": 0,
+   "B_evidence": "代定义直接比系数",
+   "branches": 0,
+   "source_ref": "黄浦一模第21.1题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "求解本小问",
+     "goal": "求解本小问",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    }
+   ],
+   "module": "函数",
+   "module_name": "函数"
+  },
+  {
+   "id": "21.2",
+   "score": 6,
+   "question": "3-伸缩奇函数在 [−1,−1/3] 上使 f(x)≤1 的 x",
+   "answer": "[√2−2,−1/3]",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "REMAP-INTERVAL",
+     "action": "奇函数把 [−3,−1] 的式子翻到正半轴，再用 f(3x)=9f(x) 把 x∈[−1,−1/3] 搬回，得 f(x)=−x²−4x−1",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 1,
+      "V": 2,
+      "P": 2,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需组合奇偶性与伸缩性两条性质",
+      "R": "两次反向搬运，依赖较长",
+      "A": "代入后整理二次式",
+      "V": "区间与符号双向转换",
+      "P": "区间端点与伸缩系数相互制约",
+      "I": "函数性质与分段表达"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第21题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "INQ-EQ",
+     "action": "解 x²+4x+2≥0 并与 [−1,−1/3] 取交，得 [√2−2,−1/3]",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 0,
+      "R": 1,
+      "A": 1,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "二次不等式直接解",
+      "R": "一步取交",
+      "A": "根式比较大小",
+      "V": "无转换",
+      "P": "端点取舍需核验",
+      "I": "不等式"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第21题解析第2步"
+    }
+   ],
+   "t": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "需先造 [−3,−1] 的表达式"
+    },
+    {
+     "item": 2,
+     "value": 1,
+     "evidence": "直接代原式会错"
+    },
+    {
+     "item": 3,
+     "value": 1,
+     "evidence": "表达式错要到解不等式才暴露"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "两段搬运"
+    },
+    {
+     "item": 5,
+     "value": 1,
+     "evidence": "区间端点与伸缩系数"
+    }
+   ],
+   "B": 2,
+   "B_evidence": "两次搬运缺提示",
+   "branches": 0,
+   "source_ref": "黄浦一模第21.2题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "用奇偶性与伸缩性还原表达式",
+     "goal": "用奇偶性与伸缩性还原表达式",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "解不等式并取交",
+     "goal": "解不等式并取交",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    }
+   ],
+   "module": "函数",
+   "module_name": "函数"
+  },
+  {
+   "id": "21.3",
+   "score": 8,
+   "question": "λ-伸缩函数的 g 周期性；λ=2 时 m 的取值范围",
+   "answer": "①见解析；②m∈[3,+∞)",
+   "pending": false,
+   "steps": [
+    {
+     "id": "S1",
+     "type_id": "NEWDEF-ALG",
+     "action": "g(λx)=λ²f(x)/(λ²x²)=g(x)，直接代换即证",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [],
+     "dimensions": {
+      "K": 0,
+      "R": 0,
+      "A": 0,
+      "V": 0,
+      "P": 0,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "按定义代入",
+      "R": "一步约分",
+      "A": "无运算",
+      "V": "无转换",
+      "P": "无参数",
+      "I": "仅函数"
+     },
+     "commentary": "",
+     "phase_id": "G1",
+     "source_ref": "第21题解析第1步"
+    },
+    {
+     "id": "S2",
+     "type_id": "REMAP-INTERVAL",
+     "action": "令 x=2^{n−1}t，用 4^{n−1} 缩放把 n 消去，存在量词转为 m≥h(t)",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S1"
+     ],
+     "dimensions": {
+      "K": 2,
+      "R": 2,
+      "A": 2,
+      "V": 1,
+      "P": 2,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需自造区间缩放消去 n",
+      "R": "两次缩放后量词重写",
+      "A": "幂次与分式整理",
+      "V": "区间搬运",
+      "P": "n 与 t 双重参数约束",
+      "I": "函数性质与不等式"
+     },
+     "commentary": "",
+     "phase_id": "G2",
+     "source_ref": "第21题解析第2步"
+    },
+    {
+     "id": "S3",
+     "type_id": "MONO-EXTREMUM",
+     "action": "h(t)=7/t−4/t³ 求导定单调，比较端点得 h_min=3",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S2"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 1,
+      "V": 0,
+      "P": 1,
+      "I": 0
+     },
+     "dimension_evidence": {
+      "K": "求导定单调为标准方法",
+      "R": "一次求导与比较",
+      "A": "分式求导",
+      "V": "无转换",
+      "P": "极值点与端点比较",
+      "I": "导数与函数"
+     },
+     "commentary": "",
+     "phase_id": "G3",
+     "source_ref": "第21题解析第3步"
+    },
+    {
+     "id": "S4",
+     "type_id": "QUANTIFIER",
+     "action": "由 g(2t)=g(t) 知各区间最小值同为 3，故 m∈[3,+∞)",
+     "input": "题设条件与前步结论",
+     "output": "中间结论",
+     "dependencies": [
+      "S3"
+     ],
+     "dimensions": {
+      "K": 1,
+      "R": 1,
+      "A": 0,
+      "V": 0,
+      "P": 1,
+      "I": 1
+     },
+     "dimension_evidence": {
+      "K": "需回到①的结论统一各区间最值",
+      "R": "一步传递",
+      "A": "无运算",
+      "V": "无转换",
+      "P": "「对任意 n」的全体量词",
+      "I": "函数性质与量词"
+     },
+     "commentary": "",
+     "phase_id": "G4",
+     "source_ref": "第21题解析第4步"
+    }
+   ],
+   "t": [
+    1,
+    2,
+    2,
+    1,
+    2
+   ],
+   "T_evidence": [
+    {
+     "item": 1,
+     "value": 1,
+     "evidence": "缩放消 n 的入口隐蔽"
+    },
+    {
+     "item": 2,
+     "value": 2,
+     "evidence": "可逐 n 验证"
+    },
+    {
+     "item": 3,
+     "value": 2,
+     "evidence": "量词方向错要到取最值时暴露"
+    },
+    {
+     "item": 4,
+     "value": 1,
+     "evidence": "缩放与求最值"
+    },
+    {
+     "item": 5,
+     "value": 2,
+     "evidence": "h 的最小值在端点取到"
+    }
+   ],
+   "B": 3,
+   "B_evidence": "量词与缩放双重门槛",
+   "branches": 0,
+   "source_ref": "黄浦一模第21.3题",
+   "verification_status": "已核验",
+   "solution_basis": "以官方参考答案核对后的解析为主解法",
+   "goal_phases": [
+    {
+     "id": "G1",
+     "type_id": "SOLVE-UNIT",
+     "name": "证明 g 的周期性",
+     "goal": "证明 g 的周期性",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S1"
+     ]
+    },
+    {
+     "id": "G2",
+     "type_id": "SOLVE-UNIT",
+     "name": "区间缩放消去 n 并重写量词",
+     "goal": "区间缩放消去 n 并重写量词",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S2"
+     ]
+    },
+    {
+     "id": "G3",
+     "type_id": "SOLVE-UNIT",
+     "name": "求 h 的最值",
+     "goal": "求 h 的最值",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S3"
+     ]
+    },
+    {
+     "id": "G4",
+     "type_id": "SOLVE-UNIT",
+     "name": "统一各 n 的最值",
+     "goal": "统一各 n 的最值",
+     "direction": "按题设条件与定理逐步推进",
+     "output": "本小问的结论",
+     "step_ids": [
+      "S4"
+     ]
+    }
+   ],
+   "module": "函数",
+   "module_name": "函数"
+  }
+ ],
+ "step_types": [
+  {
+   "id": "INQ-EQ",
+   "name": "不等式等价变形",
+   "definition": "含分式/绝对值/二次不等式的同解变形，含禁值与取等核验",
+   "include": "解不等式",
+   "exclude": "仅在解方程",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "SET-MEM",
+   "name": "集合元素归属与互异性",
+   "definition": "由列举法或描述法判定元素归属，处理重复书写",
+   "include": "集合判定",
+   "exclude": "计数",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "CONIC-STD",
+   "name": "圆锥曲线标准形式识别",
+   "definition": "把方程化为标准形式并读出 p、a、b、c",
+   "include": "抛物线/双曲线参数",
+   "exclude": "焦点计算",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "PERIOD-READ",
+   "name": "周期性与图像读数",
+   "definition": "由图像或函数式读出周期、相邻点间距",
+   "include": "周期",
+   "exclude": "单调性",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "FIXED-PT",
+   "name": "参数族定点",
+   "definition": "令参数无关的因式满足条件求定点",
+   "include": "定点",
+   "exclude": "无",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "VEC-COPLANAR",
+   "name": "空间向量共面",
+   "definition": "用一个向量线性表示另两个，系数逐一比较",
+   "include": "共面",
+   "exclude": "平行",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "BINOM-MAX",
+   "name": "二项式系数最值",
+   "definition": "中间项系数最大，用组合数对称性",
+   "include": "系数最大",
+   "exclude": "系数和",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "ABS-GEO",
+   "name": "绝对值下界与几何意义",
+   "definition": "三角不等式或数轴距离和求最值，核验取等",
+   "include": "距离和",
+   "exclude": "绝对值方程",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "CPLX-VIETA",
+   "name": "复数共轭与韦达",
+   "definition": "实系数二次方程两根共轭，由两根之积读出模方",
+   "include": "模",
+   "exclude": "辐角",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "NEWDEF-TRANS",
+   "name": "新定义翻译",
+   "definition": "把文字定义（正交、伸缩）翻成可计算的代数或几何条件",
+   "include": "定义翻译",
+   "exclude": "概念背诵",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "SPACE-FLAT",
+   "name": "空间到平面表征转换",
+   "definition": "展开、投影、建系，把空间条件搬到平面或坐标",
+   "include": "侧面展开",
+   "exclude": "体积计算",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "ENUM-BOUND",
+   "name": "整数枚举与范围压缩",
+   "definition": "先用整数性压缩取值集合，再有限枚举并检验边界",
+   "include": "数列枚举",
+   "exclude": "连续参数讨论",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "SOLID-PERP",
+   "name": "立体几何垂直判定",
+   "definition": "线面、面面垂直的判定与性质定理选用",
+   "include": "垂直",
+   "exclude": "平行",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "LOG-CLASS",
+   "name": "对数单调性分类",
+   "definition": "按底数大于1或小于1比较真数与底数",
+   "include": "对数不等式",
+   "exclude": "指数",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "PROB-INDEP",
+   "name": "独立性判定",
+   "definition": "用 P(AB)=P(A)P(B) 或计数比核验独立性",
+   "include": "独立",
+   "exclude": "互斥",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "TRIG-COUNT",
+   "name": "三角零点与极值点计数",
+   "definition": "按等距交错刻度统计区间内两类点个数",
+   "include": "计数",
+   "exclude": "解三角方程",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "TRI-SOLVE",
+   "name": "解三角形",
+   "definition": "正弦定理把角条件转成边，余弦定理定第三边，面积公式收尾",
+   "include": "正弦定理",
+   "exclude": "向量法",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "PROJ-ANGLE",
+   "name": "线面角",
+   "definition": "作射影或取法向量，由正弦关系得角",
+   "include": "线面角",
+   "exclude": "二面角",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "SAMPLE-STAT",
+   "name": "抽样与样本数字特征",
+   "definition": "分层抽样按比例分配，组中值代数据算均值方差",
+   "include": "方差",
+   "exclude": "回归",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "PROB-CLASSIC",
+   "name": "古典概率计数",
+   "definition": "组合数作分母，分类型相乘作分子",
+   "include": "不放回",
+   "exclude": "独立重复",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "ANGLE-RANGE",
+   "name": "角的范围与符号",
+   "definition": "由三角形内角和限制中间角的范围，定三角函数符号",
+   "include": "范围",
+   "exclude": "单调性",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "ANGLE-SPLIT",
+   "name": "和差角拆分与化简",
+   "definition": "把目标角写成已知角与特殊角的和差，展开后合并同类项",
+   "include": "和差角",
+   "exclude": "辅助角",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "HYPER-PARAM",
+   "name": "双曲线参数与渐近线",
+   "definition": "用 c²=a²+b² 与 y=±x/a 处理点、离心率",
+   "include": "渐近线",
+   "exclude": "准线",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "SYM-POINT",
+   "name": "中心对称点与分支检验",
+   "definition": "对称点坐标代入后按支分类，用象限/范围卡掉伪解",
+   "include": "对称",
+   "exclude": "中点",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "QUAD-VIETA-P",
+   "name": "联立与韦达",
+   "definition": "设直线联立曲线，用 x1+x2、x1x2 表示目标量",
+   "include": "韦达",
+   "exclude": "判别式",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "COUNT-BIJ",
+   "name": "解的个数与几何计数",
+   "definition": "把参数解映射为直线条数，单独处理竖直与水平特例",
+   "include": "计数",
+   "exclude": "恒成立",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "NEWDEF-ALG",
+   "name": "新定义代数验证",
+   "definition": "代定义式比较系数，得出必要条件",
+   "include": "伸缩",
+   "exclude": "周期性",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "REMAP-INTERVAL",
+   "name": "区间搬运",
+   "definition": "用奇偶性与伸缩性把待求区间搬到已知区间",
+   "include": "搬运",
+   "exclude": "分段函数",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "MONO-EXTREMUM",
+   "name": "单调性与最值",
+   "definition": "求导定单调区间，比较端点与极值点得最值",
+   "include": "最值",
+   "exclude": "极值",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "GEN-STEP",
+   "name": "常规步骤",
+   "definition": "未能归入专类的基本代入、整理与套用",
+   "include": "代入；整理",
+   "exclude": "需专门设计的转化",
+   "aliases": [],
+   "status": "本次临时词典"
+  },
+  {
+   "id": "QUANTIFIER",
+   "name": "量词转化",
+   "definition": "把「存在x使…」「对任意n…」转成最值不等式",
+   "include": "存在量词",
+   "exclude": "恒成立",
+   "aliases": [],
+   "status": "本次临时词典"
+  }
+ ],
+ "expected_question_ids": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17.1",
+  "17.2",
+  "18.1",
+  "18.2",
+  "18.3",
+  "19.1",
+  "19.2",
+  "20.1",
+  "20.2",
+  "20.3",
+  "21.1",
+  "21.2",
+  "21.3"
+ ],
+ "inventory_source": "原卷三大题清点：填空 1–12、选择 13–16、解答 17–21，小问拆为 17(1)(2)、18(1)(2)(3)、19(1)(2)、20(1)(2)(3)、21(1)(2)(3)，共 27 个可独立给分单元"
+}

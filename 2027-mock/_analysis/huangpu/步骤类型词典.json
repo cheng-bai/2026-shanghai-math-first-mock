@@ -1,0 +1,284 @@
+{
+  "version": "hp-temp-2026-12-08",
+  "types": [
+    {
+      "id": "INQ-EQ",
+      "name": "不等式等价变形",
+      "definition": "含分式/绝对值/二次不等式的同解变形，含禁值与取等核验",
+      "include": "解不等式",
+      "exclude": "仅在解方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SET-MEM",
+      "name": "集合元素归属与互异性",
+      "definition": "由列举法或描述法判定元素归属，处理重复书写",
+      "include": "集合判定",
+      "exclude": "计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CONIC-STD",
+      "name": "圆锥曲线标准形式识别",
+      "definition": "把方程化为标准形式并读出 p、a、b、c",
+      "include": "抛物线/双曲线参数",
+      "exclude": "焦点计算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PERIOD-READ",
+      "name": "周期性与图像读数",
+      "definition": "由图像或函数式读出周期、相邻点间距",
+      "include": "周期",
+      "exclude": "单调性",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "FIXED-PT",
+      "name": "参数族定点",
+      "definition": "令参数无关的因式满足条件求定点",
+      "include": "定点",
+      "exclude": "无",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "VEC-COPLANAR",
+      "name": "空间向量共面",
+      "definition": "用一个向量线性表示另两个，系数逐一比较",
+      "include": "共面",
+      "exclude": "平行",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "BINOM-MAX",
+      "name": "二项式系数最值",
+      "definition": "中间项系数最大，用组合数对称性",
+      "include": "系数最大",
+      "exclude": "系数和",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ABS-GEO",
+      "name": "绝对值下界与几何意义",
+      "definition": "三角不等式或数轴距离和求最值，核验取等",
+      "include": "距离和",
+      "exclude": "绝对值方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CPLX-VIETA",
+      "name": "复数共轭与韦达",
+      "definition": "实系数二次方程两根共轭，由两根之积读出模方",
+      "include": "模",
+      "exclude": "辐角",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-TRANS",
+      "name": "新定义翻译",
+      "definition": "把文字定义（正交、伸缩）翻成可计算的代数或几何条件",
+      "include": "定义翻译",
+      "exclude": "概念背诵",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SPACE-FLAT",
+      "name": "空间到平面表征转换",
+      "definition": "展开、投影、建系，把空间条件搬到平面或坐标",
+      "include": "侧面展开",
+      "exclude": "体积计算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ENUM-BOUND",
+      "name": "整数枚举与范围压缩",
+      "definition": "先用整数性压缩取值集合，再有限枚举并检验边界",
+      "include": "数列枚举",
+      "exclude": "连续参数讨论",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SOLID-PERP",
+      "name": "立体几何垂直判定",
+      "definition": "线面、面面垂直的判定与性质定理选用",
+      "include": "垂直",
+      "exclude": "平行",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "LOG-CLASS",
+      "name": "对数单调性分类",
+      "definition": "按底数大于1或小于1比较真数与底数",
+      "include": "对数不等式",
+      "exclude": "指数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-INDEP",
+      "name": "独立性判定",
+      "definition": "用 P(AB)=P(A)P(B) 或计数比核验独立性",
+      "include": "独立",
+      "exclude": "互斥",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRIG-COUNT",
+      "name": "三角零点与极值点计数",
+      "definition": "按等距交错刻度统计区间内两类点个数",
+      "include": "计数",
+      "exclude": "解三角方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRI-SOLVE",
+      "name": "解三角形",
+      "definition": "正弦定理把角条件转成边，余弦定理定第三边，面积公式收尾",
+      "include": "正弦定理",
+      "exclude": "向量法",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROJ-ANGLE",
+      "name": "线面角",
+      "definition": "作射影或取法向量，由正弦关系得角",
+      "include": "线面角",
+      "exclude": "二面角",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SAMPLE-STAT",
+      "name": "抽样与样本数字特征",
+      "definition": "分层抽样按比例分配，组中值代数据算均值方差",
+      "include": "方差",
+      "exclude": "回归",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-CLASSIC",
+      "name": "古典概率计数",
+      "definition": "组合数作分母，分类型相乘作分子",
+      "include": "不放回",
+      "exclude": "独立重复",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ANGLE-RANGE",
+      "name": "角的范围与符号",
+      "definition": "由三角形内角和限制中间角的范围，定三角函数符号",
+      "include": "范围",
+      "exclude": "单调性",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ANGLE-SPLIT",
+      "name": "和差角拆分与化简",
+      "definition": "把目标角写成已知角与特殊角的和差，展开后合并同类项",
+      "include": "和差角",
+      "exclude": "辅助角",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "HYPER-PARAM",
+      "name": "双曲线参数与渐近线",
+      "definition": "用 c²=a²+b² 与 y=±x/a 处理点、离心率",
+      "include": "渐近线",
+      "exclude": "准线",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SYM-POINT",
+      "name": "中心对称点与分支检验",
+      "definition": "对称点坐标代入后按支分类，用象限/范围卡掉伪解",
+      "include": "对称",
+      "exclude": "中点",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "QUAD-VIETA-P",
+      "name": "联立与韦达",
+      "definition": "设直线联立曲线，用 x1+x2、x1x2 表示目标量",
+      "include": "韦达",
+      "exclude": "判别式",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "COUNT-BIJ",
+      "name": "解的个数与几何计数",
+      "definition": "把参数解映射为直线条数，单独处理竖直与水平特例",
+      "include": "计数",
+      "exclude": "恒成立",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-ALG",
+      "name": "新定义代数验证",
+      "definition": "代定义式比较系数，得出必要条件",
+      "include": "伸缩",
+      "exclude": "周期性",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "REMAP-INTERVAL",
+      "name": "区间搬运",
+      "definition": "用奇偶性与伸缩性把待求区间搬到已知区间",
+      "include": "搬运",
+      "exclude": "分段函数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "MONO-EXTREMUM",
+      "name": "单调性与最值",
+      "definition": "求导定单调区间，比较端点与极值点得最值",
+      "include": "最值",
+      "exclude": "极值",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "GEN-STEP",
+      "name": "常规步骤",
+      "definition": "未能归入专类的基本代入、整理与套用",
+      "include": "代入；整理",
+      "exclude": "需专门设计的转化",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "QUANTIFIER",
+      "name": "量词转化",
+      "definition": "把「存在x使…」「对任意n…」转成最值不等式",
+      "include": "存在量词",
+      "exclude": "恒成立",
+      "aliases": [],
+      "status": "本次临时词典"
+    }
+  ]
+}
