@@ -24,36 +24,41 @@
   function hasInBasket(id) { return readBasket().some(x => x.id === id); }
 
   /* ---------- Universal question & answer extraction across 235 pages ---------- */
-  function absolutizeAssetUrls(fragment) {
-    fragment.querySelectorAll('img[src]').forEach(img => {
+  function absolutizeAssetUrls(html, toAbsoluteUrl = false) {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html || '';
+    tpl.content.querySelectorAll('img[src]').forEach(img => {
       const raw = img.getAttribute('src');
       if (!raw || raw.startsWith('data:') || /^https?:/i.test(raw)) return;
       try {
         const abs = new URL(raw, location.href);
-        if (abs.href.startsWith(rootUrl.href)) {
+        if (toAbsoluteUrl) {
+          img.setAttribute('src', abs.href);
+        } else if (abs.href.startsWith(rootUrl.href)) {
           img.setAttribute('src', abs.href.slice(rootUrl.href.length));
         } else {
           img.setAttribute('src', abs.href);
         }
       } catch {}
     });
+    return tpl.innerHTML.trim();
   }
 
-  function extractAnswerHtml(panel) {
+  function extractAnswerHtml(panel, toAbsoluteUrl = false) {
     const noscript = panel.querySelector(':scope > noscript[data-lazy-answer], :scope > noscript[data-lazy-topic-answer]');
     const body = panel.querySelector(':scope > .answer-body');
-    const wrap = document.createElement('div');
+    let raw = '';
     if (body) {
-      wrap.innerHTML = body.innerHTML;
+      raw = body.innerHTML;
     } else if (noscript) {
-      wrap.innerHTML = noscript.textContent || '';
+      raw = noscript.textContent || '';
     } else {
-      const clone = panel.cloneNode(true);
-      clone.querySelectorAll(':scope > summary, :scope > noscript').forEach(n => n.remove());
-      wrap.innerHTML = clone.innerHTML;
+      const tpl = document.createElement('template');
+      tpl.innerHTML = panel.innerHTML;
+      tpl.content.querySelectorAll(':scope > summary, :scope > noscript').forEach(n => n.remove());
+      raw = tpl.innerHTML;
     }
-    absolutizeAssetUrls(wrap);
-    return wrap.innerHTML.trim();
+    return absolutizeAssetUrls(raw, toAbsoluteUrl);
   }
 
   function detectQuestionNumber(anchorId, labelText) {
@@ -70,22 +75,18 @@
   function resolveQuestion(panel, idx) {
     const container = panel.closest('article.question, article.card, article[id], section[id]');
     const isFlatRead = !container || (container.matches('article.read') && container.querySelectorAll(script.dataset.answerPanels).length > 1);
-    const stemWrap = document.createElement('div');
     let headingEl = null;
     let anchorId = '';
+    const flatNodes = [];
 
     if (!isFlatRead && container) {
       anchorId = container.id || '';
       headingEl = container.querySelector('h2, h3, h4, .question-head, .q-head, .q-title, header');
-      const clone = container.cloneNode(true);
-      clone.querySelectorAll('details, .answer, .answer-disclosure, .source-answer, .answer-solution, .solution, .answers, .sh-q-tools, .q-actions').forEach(n => n.remove());
-      stemWrap.innerHTML = clone.innerHTML;
     } else {
-      const nodes = [];
       let cur = panel.previousElementSibling;
       while (cur) {
         if (cur.matches('details, hr')) break;
-        nodes.unshift(cur);
+        if (!cur.classList.contains('sh-q-tools')) flatNodes.unshift(cur);
         if (cur.matches('h2, h3, h4')) {
           headingEl = cur;
           anchorId = cur.id || '';
@@ -93,12 +94,19 @@
         }
         cur = cur.previousElementSibling;
       }
-      nodes.forEach(n => {
-        if (!n.classList.contains('sh-q-tools')) stemWrap.append(n.cloneNode(true));
-      });
     }
 
-    absolutizeAssetUrls(stemWrap);
+    function getStemHtml(toAbsoluteUrl = false) {
+      const tpl = document.createElement('template');
+      if (!isFlatRead && container) {
+        tpl.innerHTML = container.innerHTML;
+        tpl.content.querySelectorAll('details, .answer, .answer-disclosure, .source-answer, .answer-solution, .solution, .answers, .sh-q-tools, .q-actions').forEach(n => n.remove());
+      } else {
+        tpl.innerHTML = flatNodes.map(n => n.outerHTML).join('');
+      }
+      return absolutizeAssetUrls(tpl.innerHTML, toAbsoluteUrl);
+    }
+
     const titleText = (headingEl?.textContent || '').replace(/\s+/g, ' ').trim() || `第 ${idx + 1} 题`;
     const pageTitle = (document.title || '上海数学试卷').replace(/\s+/g, ' ').trim();
     const relPage = location.href.startsWith(rootUrl.href)
@@ -117,8 +125,8 @@
       pageHref: relPage + (anchorId ? '#' + anchorId : ''),
       panel,
       mountTarget: headingEl || panel,
-      getStemHtml: () => stemWrap.innerHTML.trim(),
-      getAnswerHtml: () => extractAnswerHtml(panel),
+      getStemHtml,
+      getAnswerHtml: (toAbsoluteUrl = false) => extractAnswerHtml(panel, toAbsoluteUrl),
     };
   }
 
@@ -319,21 +327,8 @@
     stemMeta.textContent = `${q.label}（题干常驻）`;
     pageMeta.textContent = q.source;
 
-    // Resolve root-relative image paths back to current page for live rendering
-    const fixImgs = html => {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html;
-      tmp.querySelectorAll('img[src]').forEach(img => {
-        const s = img.getAttribute('src');
-        if (s && !s.startsWith('data:') && !/^https?:/i.test(s)) {
-          img.setAttribute('src', new URL(s, rootUrl).href);
-        }
-      });
-      return tmp.innerHTML;
-    };
-
-    stemBox.innerHTML = fixImgs(q.getStemHtml());
-    ansBox.innerHTML = fixImgs(q.getAnswerHtml()) || '<p>本题暂无解析内容。</p>';
+    stemBox.innerHTML = q.getStemHtml(true);
+    ansBox.innerHTML = q.getAnswerHtml(true) || '<p>本题暂无解析内容。</p>';
     stemBox.scrollTop = 0;
     ansBox.scrollTop = 0;
 
