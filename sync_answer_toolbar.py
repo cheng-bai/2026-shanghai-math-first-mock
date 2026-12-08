@@ -24,7 +24,7 @@ def selector(path, html):
     if path.parts[0] == '多年度分类汇编扩展' and path.name == '教师版.html' and re.search(
             r'<details>\s*<summary>展开答案与解析</summary>', html):
         targets.append('article.read details:not([class])')
-    if path == Path('2027-mock/chongming-first.html'):
+    if path.parts[0] == '2027-mock' and '<article class="question"' in html:
         targets.extend(['article.question > div.answer', 'article.question > div.solution'])
     return ', '.join(targets)
 
