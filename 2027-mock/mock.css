@@ -52,6 +52,7 @@ blockquote p{text-align:start}
 figure{margin:.6em auto;text-align:center}
 figure img{display:block;max-width:100%;height:auto;margin:auto;background:white}
 .fig-img{max-width:62mm}
+.fig{width:100%;max-width:62mm;height:auto;display:block;margin:auto}
 figcaption{font-size:.85rem;line-height:1.4;margin-top:4px;color:#4b5c6a}
 table{border-collapse:collapse;margin:.65em auto;max-width:100%;font-size:.94rem;background:var(--paper)}
 th,td{border:1px solid var(--stem-line);padding:3px 10px}
