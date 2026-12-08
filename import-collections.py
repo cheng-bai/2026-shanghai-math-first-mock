@@ -19,10 +19,17 @@ HOME_LINK = f'<a class="site-home" href="{HOME}">← 返回总首页</a>'
 CSS_URL = re.compile(r'url\(\s*["\']?([^"\'\s)]+)')
 SEASON_SCRIPT = PAPERS / 'assets/catalog-season.js'
 SEASON_TAG = '<script src="assets/catalog-season.js" defer></script>'
+PAPER_LAYOUT_STYLE = PAPERS / 'assets/paper-layout.css'
+PAPER_LAYOUT_TAG = '<link rel="stylesheet" href="assets/paper-layout.css">'
 EXAMS = tuple(f'{year}-{season}' for year in range(2017, 2027) for season in ('spring', 'autumn'))
 ANCHOR = re.compile(r'(<a\b[^>]*\bhref=")([^"]*)("[^>]*>)(.*?)</a>', re.DOTALL)
 LOCAL_PATH = re.compile(r'file:(?://|/)|/(?:Users|Volumes)/|127\.0\.0\.1|localhost:', re.I)
 DISTRICT_SOURCE = re.compile(r'2026 届 · ([\u4e00-\u9fff]+)(一模|二模) · 原卷第 (\d+) 页 ↗')
+KATEX_START = '<span class="katex">'
+TEX_BLANK = r'\underline{\qquad\qquad}'
+TEX_BLANK_ANNOTATION = re.compile(r'<annotation encoding="application/x-tex">([^<]*)' + re.escape(TEX_BLANK) + r'</annotation>')
+MATHML_BLANK = '<munder accentunder="true"><mrow><mspace width="2em"/><mspace width="2em"/></mrow><mo stretchy="true">‾</mo></munder>'
+KATEX_BLANK_BASE = re.compile(r'<span class="base"><span class="strut"[^>]*></span><span class="mord underline">.*?(?:</span>){8}', re.DOTALL)
 
 
 class Page(HTMLParser):
@@ -136,11 +143,31 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+def normalize_paper_blanks(text):
+    chunks = text.replace('＿＿＿＿＿＿', '_').split(KATEX_START)
+    output = [chunks[0]]
+    for chunk in chunks[1:]:
+        annotation = TEX_BLANK_ANNOTATION.search(chunk)
+        if annotation is None:
+            output.append(KATEX_START + chunk)
+            continue
+        blank_base = KATEX_BLANK_BASE.search(chunk, annotation.end())
+        if blank_base is None or chunk[:annotation.start()].count(MATHML_BLANK) != 1:
+            raise ValueError('无法识别填空线的 KaTeX 结构')
+        if annotation[1]:
+            formula = chunk[:blank_base.start()].replace(MATHML_BLANK, '', 1).replace(TEX_BLANK, '', 1)
+            output.append(KATEX_START + formula + '</span></span>_')
+        else:
+            output.append('_')
+        output.append(chunk[blank_base.end():])
+    return ''.join(output)
+
+
 def paper_html(text):
     def remove_local_link(match):
         return f'<span>{match[4]}</span>' if urlsplit(match[2]).scheme == 'file' else match[0]
 
-    text = ANCHOR.sub(remove_local_link, text)
+    text = normalize_paper_blanks(ANCHOR.sub(remove_local_link, text))
     topics = re.search(r'\bdata-topics="([^"]+)"', text)
     if not topics:
         raise ValueError('试卷页缺少分类汇编导航')
@@ -151,11 +178,12 @@ def paper_html(text):
     return replace_once(text, '</head>', f'{style}</head>')
 
 
-def season_wiring(text):
-    # 目录页的考次深链接脚本由本仓库维护，导入时不依赖来源目录
-    if SEASON_TAG in text:
-        return text
-    return replace_once(text, '</body>', f'{SEASON_TAG}</body>')
+def paper_wiring(text):
+    if PAPER_LAYOUT_TAG not in text:
+        text = replace_once(text, '</head>', f'{PAPER_LAYOUT_TAG}</head>')
+    if SEASON_TAG not in text:
+        text = replace_once(text, '</body>', f'{SEASON_TAG}</body>')
+    return text
 
 
 def finale_html(text):
@@ -177,7 +205,7 @@ def import_exam_modules(papers, finale):
         source, _ = target(page, href, papers)
         relative = source.relative_to(papers)
         destination = PAPERS / relative
-        if destination == SEASON_SCRIPT or destination in files:
+        if destination in (SEASON_SCRIPT, PAPER_LAYOUT_STYLE) or destination in files:
             return
         if relative.parts[0] != 'assets' or source.suffix not in ('.css', '.js', '.png', '.woff', '.woff2', '.ttf'):
             raise ValueError(f'未获准发布的依赖：{relative}')
@@ -188,9 +216,7 @@ def import_exam_modules(papers, finale):
 
     for name in ('index', *EXAMS):
         source = papers / f'{name}.html'
-        text = paper_html(source.read_text(encoding='utf-8'))
-        if name == 'index':
-            text = season_wiring(text)
+        text = paper_wiring(paper_html(source.read_text(encoding='utf-8')))
         for _, href in Page(text).links:
             add_asset(source, href)
         destination = PAPERS / source.name
@@ -221,11 +247,10 @@ def verify_exam_modules():
     for css in PAPERS.rglob('*.css'):
         for href in CSS_URL.findall(css.read_text(encoding='utf-8')):
             check_link(css, href)
-    index = (PAPERS / 'index.html').read_text(encoding='utf-8')
-    if index.count(SEASON_TAG) != 1 or not SEASON_SCRIPT.is_file():
-        raise ValueError('试卷库缺少考次深链接脚本或引用异常')
-    if any(SEASON_TAG in page.read_text(encoding='utf-8') for page in papers if page.stem != 'index'):
-        raise ValueError('考次深链接脚本不应泄漏到具体试卷页')
+    for page in papers:
+        text = page.read_text(encoding='utf-8')
+        if text.count(SEASON_TAG) != 1 or text.count(PAPER_LAYOUT_TAG) != 1:
+            raise ValueError(f'试卷库的考次回链或布局资源引用异常：{page.name}')
     for page in (PAPERS / 'index.html', FINALE):
         if ('a', page.relative_to(ROOT).as_posix()) not in parse_file(ROOT / 'index.html').links:
             raise ValueError(f'首页缺少入口：{page.relative_to(ROOT)}')

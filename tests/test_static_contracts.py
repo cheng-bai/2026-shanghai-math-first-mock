@@ -1,5 +1,5 @@
 import unittest
-from check_static_contracts import check_student, check_pdfs, check_papers_catalog, RELEASE_BASE
+from check_static_contracts import check_student, check_pdfs, check_papers_catalog, check_paper_resources, check_paper_blanks, RELEASE_BASE, ROOT
 
 
 class StaticContractTests(unittest.TestCase):
@@ -36,3 +36,16 @@ class StaticContractTests(unittest.TestCase):
             check_papers_catalog(ok_html.replace('class="catalog-paper"', 'class="catalog-paper" hidden', 1), '/* clean */')
         with self.assertRaises(ValueError):
             check_papers_catalog(ok_html, 'new URLSearchParams(location.search)')
+
+    def test_paper_resources(self):
+        papers_dir = ROOT / 'collections/gaokao-papers'
+        pages = ['index', *(f'{year}-{season}' for year in range(2017, 2027) for season in ('spring', 'autumn'))]
+        for name in pages:
+            with self.subTest(name=name):
+                check_paper_resources((papers_dir / f'{name}.html').read_text(encoding='utf-8'), name)
+
+    def test_paper_blanks(self):
+        papers_dir = ROOT / 'collections/gaokao-papers'
+        for paper in sorted(papers_dir.glob('[0-9]*.html')):
+            with self.subTest(paper=paper.name):
+                check_paper_blanks(paper.read_text(encoding='utf-8'), paper.name)

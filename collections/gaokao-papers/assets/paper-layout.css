@@ -1,0 +1,43 @@
+.question-grid > .question-body {
+  grid-column: 2;
+}
+
+.reading :is(.table-frame, .katex-display),
+.choices .option-content {
+  position: relative;
+}
+
+@media (max-width: 700px) {
+  .masthead {
+    position: static;
+  }
+
+  #library-navigation .lg-tab-bar {
+    overflow: clip;
+  }
+
+  .paper-tools {
+    top: 0;
+  }
+
+  .paper-tools-inner {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-block: 4px;
+  }
+
+  #paper-controls {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .reading .katex:not(.katex-display .katex) {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+}

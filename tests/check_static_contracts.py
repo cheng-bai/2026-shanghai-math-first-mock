@@ -63,6 +63,7 @@ class CatalogPage(HTMLParser):
         self.papers = []
         self.hidden = []
         self.scripts = []
+        self.styles = []
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
@@ -73,6 +74,8 @@ class CatalogPage(HTMLParser):
                 self.hidden.append(a.get('href'))
         if tag == 'script' and a.get('src'):
             self.scripts.append((a['src'], 'defer' in a))
+        if tag == 'link' and a.get('rel') == 'stylesheet':
+            self.styles.append(a.get('href'))
 
 
 def check_papers_catalog(html, site_js):
@@ -84,6 +87,25 @@ def check_papers_catalog(html, site_js):
             'papers catalog: catalog-season.js must be loaded once with defer')
     require('URLSearchParams' not in site_js,
             'papers catalog: do not patch minified site.js inline; keep deep-link logic in assets/catalog-season.js')
+
+
+def check_paper_resources(html, label):
+    page = CatalogPage(html)
+    require(page.scripts.count(('assets/catalog-season.js', True)) == 1,
+            f'{label}: missing or duplicate season round-trip script')
+    require(page.styles.count('assets/paper-layout.css') == 1,
+            f'{label}: missing or duplicate paper layout stylesheet')
+
+
+def check_paper_blanks(html, label):
+    fill_questions = re.findall(r'<article\b[^>]*\bid="q([1-9]|1[0-2])"[^>]*>(.*?)</article>', html, re.DOTALL)
+    require([number for number, _ in fill_questions] == [str(number) for number in range(1, 13)],
+            f'{label}: missing or reordered fill-in questions')
+    for number, question in fill_questions:
+        stem = question.partition('<div class="reading stem">')[2].partition('<details')[0]
+        visible = re.sub(r'<annotation\b[^>]*>[^<]*</annotation>|<[^>]*>', '', stem)
+        require(visible.count('_') == 1 and '＿' not in visible and r'\underline{\qquad\qquad}' not in stem,
+                f'{label} q{number}: expected one ASCII underscore for the answer blank')
 
 
 def check_no_temp_artifacts(root):
@@ -105,6 +127,11 @@ def main():
     papers_dir = ROOT / 'collections/gaokao-papers'
     check_papers_catalog((papers_dir / 'index.html').read_text(encoding='utf-8'),
                          (papers_dir / 'assets/site.js').read_text(encoding='utf-8'))
+    for paper in sorted(papers_dir.glob('*.html')):
+        html = paper.read_text(encoding='utf-8')
+        check_paper_resources(html, paper.name)
+        if paper.stem != 'index':
+            check_paper_blanks(html, paper.name)
     for required in ('paper-builder/index.html', 'answer-check/review.js', '阅读模板/解析工具栏.js', '阅读模板/解析工具栏.css'):
         require((ROOT / required).is_file(), f'Missing workbench asset: {required}')
     check_no_temp_artifacts(ROOT)

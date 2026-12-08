@@ -152,51 +152,7 @@
 
   const questions = groupPanels(panels).map((group, idx) => resolveQuestion(group, idx));
 
-  /* ---------- Peer-slot popover (同题位历年真题穿透) ---------- */
-  const peerPop = document.createElement('aside');
-  peerPop.className = 'sh-peer-pop';
-  peerPop.setAttribute('aria-label', '同题位上海高考真题');
-  document.body.append(peerPop);
-
-  function closePeerPop() { peerPop.dataset.open = 'false'; }
-  document.addEventListener('click', e => {
-    if (peerPop.dataset.open === 'true' && !peerPop.contains(e.target) && !e.target.closest?.('[data-peer-trigger]')) {
-      closePeerPop();
-    }
-  });
-
-  function openPeerPop(qNum, triggerEl) {
-    const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017];
-    const links = years.flatMap(y => [
-      { label: `${y} 秋考 · 第${qNum}题`, href: new URL(`collections/gaokao-papers/${y}-autumn.html#q${qNum}`, rootUrl).href },
-      { label: `${y} 春考 · 第${qNum}题`, href: new URL(`collections/gaokao-papers/${y}-spring.html#q${qNum}`, rootUrl).href },
-    ]);
-    const extras = [];
-    if (qNum === 12 || qNum === 16 || qNum === 21) {
-      extras.push({ label: '压轴十年专题（12/16/21 题）↗', href: new URL('collections/finale/index.html', rootUrl).href });
-    }
-    if (qNum === 21) {
-      extras.push({ label: '区模第 21 题专题汇编 ↗', href: new URL('collections/district-q21/index.html', rootUrl).href });
-    }
-    peerPop.innerHTML = `
-      <div class="sh-peer-head">
-        <strong>上海高考同题位穿透 · 第 ${qNum} 题</strong>
-        <button type="button" class="sh-peer-close" aria-label="关闭">×</button>
-      </div>
-      <div style="font-size:.8rem;color:#526a60">点击直达近十年上海春/秋考第 ${qNum} 题横向对标：</div>
-      <div class="sh-peer-grid">${links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}<span>↗</span></a>`).join('')}</div>
-      ${extras.length ? `<div class="sh-peer-extra">${extras.map(x => `<a href="${x.href}" target="_blank" rel="noopener">${x.label}</a>`).join('')}</div>` : ''}
-    `;
-    peerPop.querySelector('.sh-peer-close').addEventListener('click', closePeerPop);
-    const rect = triggerEl.getBoundingClientRect();
-    const left = Math.min(Math.max(12, rect.left), window.innerWidth - 372);
-    const top = rect.bottom + 8 + 320 < window.innerHeight ? rect.bottom + 8 : Math.max(12, rect.top - 320);
-    peerPop.style.left = `${left}px`;
-    peerPop.style.top = `${top}px`;
-    peerPop.dataset.open = 'true';
-  }
-
-  /* ---------- Per-question inline tools (+ 组卷 / 投屏 / 同题位) ---------- */
+  /* ---------- Per-question inline tools (+ 组卷 / 投屏) ---------- */
   const pickButtons = new Map();
 
   function togglePick(q) {
@@ -239,16 +195,6 @@
 
     strip.append(pickBtn, boardBtn);
 
-    if (q.qNum) {
-      const peerBtn = document.createElement('button');
-      peerBtn.type = 'button';
-      peerBtn.className = 'sh-q-btn';
-      peerBtn.dataset.peerTrigger = '1';
-      peerBtn.textContent = `同题位真题 (${q.qNum})`;
-      peerBtn.addEventListener('click', e => { e.stopPropagation(); openPeerPop(q.qNum, peerBtn); });
-      strip.append(peerBtn);
-    }
-
     if (q.mountTarget === q.panel) {
       q.panel.before(strip);
     } else {
@@ -271,7 +217,6 @@
       <div class="sh-board-group">
         <button type="button" data-act="step" title="空格 / ↓ 逐步揭示下一段">逐步揭示 (Space)</button>
         <button type="button" data-act="reveal-all">展开本题解析</button>
-        <button type="button" data-act="peer" data-peer-trigger="1">同题位真题</button>
         <button type="button" data-act="pick">+ 加入挑题篮</button>
         <button type="button" data-act="ink" aria-pressed="false" title="开启手写批注">画笔</button>
         <button type="button" data-act="clear-ink" title="清空批注 (C)">清屏</button>
@@ -300,7 +245,6 @@
   const pageMeta = board.querySelector('[data-role="page-meta"]');
   const stepProgress = board.querySelector('[data-role="step-progress"]');
   const boardPickBtn = board.querySelector('[data-act="pick"]');
-  const boardPeerBtn = board.querySelector('[data-act="peer"]');
   const inkBtn = board.querySelector('[data-act="ink"]');
   const themeBtn = board.querySelector('[data-act="theme"]');
   const canvas = board.querySelector('.sh-ink-canvas');
@@ -364,8 +308,6 @@
     }
     updateRevealView();
 
-    boardPeerBtn.style.display = q.qNum ? '' : 'none';
-    boardPeerBtn.textContent = q.qNum ? `同题位真题 (${q.qNum})` : '同题位真题';
     const picked = hasInBasket(q.id);
     boardPickBtn.textContent = picked ? '✓ 已在挑题篮' : '+ 加入挑题篮';
     boardPickBtn.setAttribute('aria-pressed', String(picked));
@@ -384,7 +326,6 @@
     inkOn = false;
     canvas.dataset.active = 'false';
     inkBtn.setAttribute('aria-pressed', 'false');
-    closePeerPop();
   }
 
   board.querySelector('[data-act="prev"]').addEventListener('click', () => renderBoard(currentIdx - 1));
@@ -407,11 +348,6 @@
     const picked = hasInBasket(q.id);
     boardPickBtn.textContent = picked ? '✓ 已在挑题篮' : '+ 加入挑题篮';
     boardPickBtn.setAttribute('aria-pressed', String(picked));
-  });
-  boardPeerBtn.addEventListener('click', e => {
-    e.stopPropagation();
-    const q = questions[currentIdx];
-    if (q.qNum) openPeerPop(q.qNum, boardPeerBtn);
   });
   inkBtn.addEventListener('click', () => {
     inkOn = !inkOn;

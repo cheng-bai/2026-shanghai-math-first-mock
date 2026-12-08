@@ -1,4 +1,4 @@
-.site-answer-bar,.sh-q-tools,.sh-board,.sh-peer-pop{display:none}
+.site-answer-bar,.sh-q-tools,.sh-board{display:none}
 @media screen{
   .site-answer-bar{--toolbar-ink:#173f35;--toolbar-border:#c4d1c3;--toolbar-accent:#1c644c;position:fixed;z-index:95;inset:auto max(.75rem,env(safe-area-inset-right)) max(.75rem,env(safe-area-inset-bottom)) auto;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;max-width:calc(100% - 1.5rem);padding:.35rem .5rem;border:1px solid var(--toolbar-border);border-radius:.7rem;background:rgba(255,253,245,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--toolbar-ink);box-shadow:0 6px 24px rgba(23,63,53,.16);font:500 .86rem/1.25 system-ui,-apple-system,"PingFang SC",sans-serif;box-sizing:border-box}
   .site-answer-bar [role=group]{display:flex;flex-wrap:wrap;gap:.3rem}
@@ -19,18 +19,6 @@
   .sh-q-btn{display:inline-flex;align-items:center;gap:.24rem;padding:.22rem .55rem;border:1px solid #cbd7cc;border-radius:999px;background:#f7faf5;color:#1d4b3f;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
   .sh-q-btn:hover{background:#e6f0e4;border-color:#9cb8a5}
   .sh-q-btn[data-picked="true"]{background:#173f35;border-color:#173f35;color:#fffdf5}
-
-  /* Peer-slot popover (同题位历年真题穿透) */
-  .sh-peer-pop{display:none;position:fixed;z-index:130;width:min(360px,calc(100vw - 1.5rem));max-height:70vh;overflow:auto;padding:.85rem 1rem;border:1px solid #c4d1c3;border-radius:.75rem;background:#fffdf7;color:#1d342c;box-shadow:0 16px 40px rgba(15,40,32,.24);font:400 .86rem/1.45 system-ui,-apple-system,"PingFang SC",sans-serif}
-  .sh-peer-pop[data-open="true"]{display:block}
-  .sh-peer-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem;padding-bottom:.45rem;border-bottom:1px solid #e2e9e1}
-  .sh-peer-head strong{font-size:.94rem;color:#173f35}
-  .sh-peer-close{border:0;background:transparent;color:#4f665d;font-size:1.1rem;cursor:pointer;padding:.1rem .35rem;border-radius:.3rem}
-  .sh-peer-close:hover{background:#eaf1e9}
-  .sh-peer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin-top:.45rem}
-  .sh-peer-grid a,.sh-peer-extra a{display:flex;align-items:center;justify-content:space-between;padding:.35rem .55rem;border:1px solid #d9e3d8;border-radius:.42rem;background:#f7faf6;color:#174c3d;text-decoration:none;font-size:.82rem}
-  .sh-peer-grid a:hover,.sh-peer-extra a:hover{background:#e6f1e6;border-color:#98b6a2}
-  .sh-peer-extra{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem;padding-top:.55rem;border-top:1px dashed #d5dfd4}
 
   /* Classroom 2-column Board Mode (课堂双栏讲评模式) */
   .sh-board{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:#f6f3ea;color:#1c2d27;font-family:"Songti SC",SimSun,serif}

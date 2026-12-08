@@ -6,7 +6,18 @@
   const LABELS = new Map([['全部', 'all'], ['秋考', 'autumn'], ['春考', 'spring']]);
 
   const host = document.querySelector('#season-filter');
-  if (!host) return;
+  if (!host) {
+    const returnLink = document.querySelector('.paper-tools-inner > a');
+    const season = readUrlSeason();
+    if (returnLink && VALID.has(season)) {
+      const target = new URL(returnLink.href);
+      target.searchParams.set(KEY, season);
+      returnLink.href = target.href;
+    }
+    return;
+  }
+
+  const paperLinks = [...document.querySelectorAll('.catalog-paper[data-season]')];
 
   function readUrlSeason() {
     const values = new URLSearchParams(location.search).getAll(KEY);
@@ -57,21 +68,31 @@
 
   let ready = false;
   let desired = readUrlSeason();
+  let linkSeason;
+
+  function setPaperLinks(season) {
+    if (linkSeason === season) return;
+    linkSeason = season;
+    for (const link of paperLinks) {
+      const target = new URL(link.href);
+      if (season === link.dataset.season) target.searchParams.set(KEY, season);
+      else target.searchParams.delete(KEY);
+      link.href = target.href;
+    }
+  }
 
   /* 就绪前只还原考次，就绪后把用户操作同步回地址栏 */
   function settle() {
     if (!tabs().length) return;
     const season = selectedSeason();
     if (!season) return;
-    if (!ready) {
-      if (season !== desired) {
-        applySeason(desired);
-        return;
-      }
-      ready = true;
+    if (!ready && season !== desired) {
+      applySeason(desired);
       return;
     }
-    writeUrl(season);
+    setPaperLinks(season);
+    if (ready) writeUrl(season);
+    ready = true;
   }
 
   new MutationObserver(settle).observe(host, {
