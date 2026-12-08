@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 280" width="410" height="280">
+  <line x1="20" y1="130" x2="390" y2="130" stroke="#CBD5E1" stroke-width="1"/>
+  <ellipse cx="150" cy="130" rx="90" ry="67.5" fill="none" stroke="#1E3A8A" stroke-width="1.8"/>
+  <line x1="131.5" y1="206.2" x2="227.7" y2="90.7" stroke="#0F766E" stroke-width="1.8"/>
+  <g stroke="#B45309" stroke-width="1.4" stroke-dasharray="5 3">
+    <path d="M330,130 L227.7,90.7"/>
+    <path d="M330,130 L131.5,206.2"/>
+    <path d="M105,130 L227.7,90.7"/>
+    <path d="M105,130 L131.5,206.2"/>
+  </g>
+  <g fill="#334155">
+    <circle cx="105" cy="130" r="2.4"/>
+    <circle cx="195" cy="130" r="2.4"/>
+    <circle cx="330" cy="130" r="2.6"/>
+  </g>
+  <g font-family="Georgia, serif" font-style="italic" font-size="14" fill="#334155">
+    <text x="96" y="150">F₁</text>
+    <text x="188" y="150">F₂</text>
+    <text x="336" y="126">P</text>
+    <text x="232" y="86">A</text>
+    <text x="120" y="222">B</text>
+    <text x="150" y="122" text-anchor="middle" font-size="12">O</text>
+  </g>
+  <text x="20" y="26" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#64748B">过 F₂ 的弦 AB，P 在 x 轴上使 PA、PB 关于 x 轴对称</text>
+</svg>
