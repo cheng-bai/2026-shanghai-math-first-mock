@@ -412,7 +412,7 @@ def block():
  <section>
   <div class="sh"><span class="no">03</span><h3>六维画像</h3><span class="sub">各小问取步骤峰值后平均 · 0–2</span></div>
   <div class="matrix">{"".join(head)}{"".join(mrows)}</div>
-  <p class="cap">每列六卷在同一刻度上；底色越深表示该维越重，朱砂数字为该列最高值。各卷题量不同（{unit_list}），
+  <p class="cap">每列六卷在同一刻度上；底色越深表示该维越重，朱砂数字为该列最高值。各卷给分单元数不同（{unit_list}，按左列自上而下），
   维度峰值是「卷内画像」，用来比较形状，不换算成总分。</p>
  </section>
 
