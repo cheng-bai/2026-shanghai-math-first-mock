@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 280" width="410" height="280">
+  <line x1="20" y1="140" x2="390" y2="140" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="205" y1="30" x2="205" y2="250" stroke="#CBD5E1" stroke-width="1"/>
+  <ellipse cx="205" cy="140" rx="110" ry="76" fill="none" stroke="#1E3A8A" stroke-width="1.8"/>
+  <g stroke="#0F766E" stroke-width="1.6">
+    <line x1="140" y1="196" x2="270" y2="84"/>
+  </g>
+  <g stroke="#B45309" stroke-width="1.4" stroke-dasharray="5 3" fill="none">
+    <line x1="270" y1="84" x2="270" y2="140"/>
+    <line x1="140" y1="196" x2="270" y2="140"/>
+    <line x1="270" y1="140" x2="300" y2="118"/>
+  </g>
+  <g fill="#334155">
+    <circle cx="270" cy="84" r="2.6"/>
+    <circle cx="140" cy="196" r="2.6"/>
+    <circle cx="270" cy="140" r="2.4"/>
+    <circle cx="300" cy="118" r="2.6"/>
+  </g>
+  <g font-family="Georgia, serif" font-style="italic" font-size="14" fill="#334155">
+    <text x="276" y="80">M</text>
+    <text x="124" y="212">N</text>
+    <text x="274" y="156">E</text>
+    <text x="306" y="116">G</text>
+    <text x="196" y="132" font-size="12">O</text>
+  </g>
+</svg>

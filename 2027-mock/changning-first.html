@@ -149,6 +149,8 @@
 <span class="math display">3=a^{2}+1-2a\cdot\left(-\dfrac{1}{2}\right)=a^{2}+a+1 ,</span>
 <p>即 <span class="math inline">a^{2}+a-2=0</span>，解得 <span class="math inline">a=1</span>（<span class="math inline">a=-2</span> 舍去）．于是</p>
 <span class="math display">S=\dfrac{1}{2}ab\sin C=\dfrac{1}{2}\cdot 1\cdot 1\cdot\dfrac{\sqrt{3}}{2}=\dfrac{\sqrt{3}}{4} .</span>
+<p><strong>方法二（正弦定理，参考答案提供）：</strong>由正弦定理 <span class="math inline">\sin B=\dfrac{b\sin C}{c}=\dfrac{1\cdot\sin\dfrac{2\pi}{3}}{\sqrt{3}}=\dfrac{1}{2}</span>．又 <span class="math inline">0&lt;B&lt;\pi-C=\dfrac{\pi}{3}</span>，故 <span class="math inline">B=\dfrac{\pi}{6}</span>，于是 <span class="math inline">A=\pi-B-C=\dfrac{\pi}{6}</span>，因此</p>
+<span class="math display">S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}\cdot 1\cdot\sqrt{3}\cdot\dfrac{1}{2}=\dfrac{\sqrt{3}}{4} .</span>
   </div></article>
   <article class="question" id="q9" aria-labelledby="qt9"><div class="stem">
   <h3 id="qt9">第9题</h3>
@@ -169,12 +171,16 @@
 <p>设函数 <span class="math inline">f(x)=\begin{cases}-ax+3, &amp; x&gt;a,\\ -x^{2}, &amp; x\le a,\end{cases}</span> 若 <span class="math inline">y=f(x)</span> 存在最大值，则实数 <span class="math inline">a</span> 的取值范围是 <span class="math inline">\underline{\qquad}</span> ．</p>
   </div>
   <div class="answer">
-  <p><strong>答案</strong>　<span class="math inline">[\sqrt{3},+\infty)</span></p>
+  <p><strong>答案</strong>　<span class="math inline">\{0\}\cup[\sqrt{3},+\infty)</span></p>
   </div>
   <div class="solution"><h4>解析</h4>
-<p>突破口：先定符号．若 <span class="math inline">a\le 0</span>，则 <span class="math inline">x&gt;a</span> 时 <span class="math inline">-ax+3</span> 的斜率 <span class="math inline">-a\ge 0</span>，随 <span class="math inline">x\to+\infty</span> 趋于 <span class="math inline">+\infty</span>，无最大值． 故 <span class="math inline">a&gt;0</span>．此时右支 <span class="math inline">x&gt;a</span> 上 <span class="math inline">f(x)=-ax+3</span> 严格递减，其上确界为 <span class="math inline">3-a^{2}</span>（在 <span class="math inline">x\to a^{+}</span> 处取不到）；左支 <span class="math inline">x\le a</span> 上 <span class="math inline">f(x)=-x^{2}</span> 在 <span class="math inline">x=0</span>（<span class="math inline">0\le a</span>）取最大值 <span class="math inline">0</span>． 最大值存在，需右支的上确界不超过已取到的最大值 <span class="math inline">0</span>：</p>
+<p>突破口：按 <span class="math inline">a</span> 的符号分三类讨论，分别判断两支是否有上界、上界能否取到．</p>
+<p><strong>① <span class="math inline">a&lt;0</span>：</strong>此时 <span class="math inline">x&gt;a</span> 上 <span class="math inline">-ax+3</span> 的斜率 <span class="math inline">-a&gt;0</span>，随 <span class="math inline">x\to+\infty</span> 趋于 <span class="math inline">+\infty</span>，函数无最大值，舍去．</p>
+<p><strong>② <span class="math inline">a=0</span>：</strong>函数为 <span class="math inline">f(x)=\begin{cases}3,&amp;x&gt;0,\\ -x^{2},&amp;x\le 0.\end{cases}</span> 右支恒为 <span class="math inline">3</span>，左支 <span class="math inline">-x^{2}\le 0</span>，最大值 <span class="math inline">3</span> 在任意 <span class="math inline">x&gt;0</span> 处取得，故 <span class="math inline">a=0</span> 符合要求．</p>
+<p><strong>③ <span class="math inline">a&gt;0</span>：</strong>左支 <span class="math inline">x\le a</span> 含 <span class="math inline">x=0</span>，已取到最大值 <span class="math inline">0</span>；右支 <span class="math inline">x&gt;a</span> 上 <span class="math inline">-ax+3</span> 严格递减，其上确界为 <span class="math inline">3-a^{2}</span>（在 <span class="math inline">x\to a^{+}</span> 处取不到）．函数要有最大值，需右支上确界不超过已取到的最大值 <span class="math inline">0</span>：</p>
 <span class="math display">3-a^{2}\le 0\iff a\ge\sqrt{3} .</span>
-<p>当 <span class="math inline">a\ge\sqrt{3}</span> 时最大值 <span class="math inline">0</span> 在 <span class="math inline">x=0</span> 处取得；当 <span class="math inline">0&lt;a&lt;\sqrt{3}</span> 时右支上确界 <span class="math inline">3-a^{2}&gt;0</span> 取不到，函数无最大值．故 <span class="math inline">a\in[\sqrt{3},+\infty)</span>．</p>
+<p>当 <span class="math inline">a\ge\sqrt{3}</span> 时最大值 <span class="math inline">0</span> 在 <span class="math inline">x=0</span> 处取得；当 <span class="math inline">0&lt;a&lt;\sqrt{3}</span> 时右支上确界 <span class="math inline">3-a^{2}&gt;0</span> 取不到，函数无最大值．</p>
+<p><strong>校订与取舍说明：</strong>本站旧稿曾写 <span class="math inline">[\sqrt{3},+\infty)</span>，漏掉孤立值 <span class="math inline">a=0</span>；公众号参考答案为 <span class="math inline">\{0\}\cup[\sqrt{3},+\infty)</span>．经独立复算：<span class="math inline">a=0</span> 时右支退化为常数 <span class="math inline">3</span>，最大值存在，应当计入，故采公众号答案 <span class="math inline">a\in\{0\}\cup[\sqrt{3},+\infty)</span>．</p>
   </div></article>
   <article class="question" id="q11" aria-labelledby="qt11"><div class="stem">
   <h3 id="qt11">第11题</h3>
@@ -247,7 +253,7 @@
   <h3 id="qt14">第14题</h3>
 <p class="knowledge"><strong>考点</strong>：事件的关系与概率的基本性质 ｜ <strong>难度</strong>：★☆☆☆☆</p>
 <p>已知随机事件 <span class="math inline">A</span>、<span class="math inline">B</span>，那么 <span class="math inline">1-P(\overline{A}\cap\overline{B})</span> 是下列哪个事件的概率（　　）．</p>
-<p>C. 事件 <span class="math inline">A</span>、<span class="math inline">B</span> 至多有一个发生　　D. 事件 <span class="math inline">A</span>、<span class="math inline">B</span> 都不发生</p>  <div class="options" aria-label="选项">
+  <div class="options" aria-label="选项">
   <ul>
   <li>A. 事件 <span class="math inline">A</span>、<span class="math inline">B</span> 同时发生　　B. 事件 <span class="math inline">A</span>、<span class="math inline">B</span> 至少有一个发生</li>
   <li>C. 事件 <span class="math inline">A</span>、<span class="math inline">B</span> 至多有一个发生　　D. 事件 <span class="math inline">A</span>、<span class="math inline">B</span> 都不发生</li>
@@ -265,7 +271,7 @@
   <h3 id="qt15">第15题</h3>
 <p class="knowledge"><strong>考点</strong>：等差数列的通项与充分必要条件的判断 ｜ <strong>难度</strong>：★★☆☆☆</p>
 <p>已知数列 <span class="math inline">\{a_{n}\}</span>、<span class="math inline">\{b_{n}\}</span>，若对于任意的正整数 <span class="math inline">n</span>，都有 <span class="math inline">a_{n}=-b_{n}</span>，则称 <span class="math inline">\{a_{n}\}</span> 与 <span class="math inline">\{b_{n}\}</span> 互反．若数列 <span class="math inline">\{a_{n}\}</span>、<span class="math inline">\{b_{n}\}</span> 都是等差数列，公差分别是 <span class="math inline">d_{1}</span>、<span class="math inline">d_{2}</span>，则“<span class="math inline">\{a_{n}\}</span> 与 <span class="math inline">\{b_{n}\}</span> 互反”是“<span class="math inline">d_{1}=-d_{2}</span>”的（　　）．</p>
-<p>C. 充要条件　　D. 既非充分也非必要条件</p>  <div class="options" aria-label="选项">
+  <div class="options" aria-label="选项">
   <ul>
   <li>A. 充分非必要条件　　B. 必要非充分条件</li>
   <li>C. 充要条件　　D. 既非充分也非必要条件</li>
@@ -288,7 +294,7 @@
 <p>① 若对正方形内（不含边界）任意一点 <span class="math inline">P</span>，圆 <span class="math inline">O</span> 上任意一点 <span class="math inline">Q</span> 均有 <span class="math inline">|PQ|&gt;\dfrac{R}{2}</span>，则 <span class="math inline">0&lt;\dfrac{a}{R}\le\dfrac{\sqrt{2}}{2}</span>；</p>
 <p>② 若对圆 <span class="math inline">O</span> 上任意一点 <span class="math inline">P</span>，都存在正方形边上一点 <span class="math inline">Q</span> 使得 <span class="math inline">|PQ|\le\dfrac{R}{2}</span>，则 <span class="math inline">1\le\dfrac{a}{R}&lt;\sqrt{2}</span>；</p>
 <p>则（　　）．</p>
-<p>C. ①为假命题，②为真命题　　D. ①为真命题，②为真命题</p>  <div class="options" aria-label="选项">
+  <div class="options" aria-label="选项">
   <ul>
   <li>A. ①为假命题，②为假命题　　B. ①为真命题，②为假命题</li>
   <li>C. ①为假命题，②为真命题　　D. ①为真命题，②为真命题</li>
@@ -428,6 +434,7 @@
 <p>平面 <span class="math inline">PAB</span> 的法向量 <span class="math inline">\vec{n}=\overrightarrow{PA}\times\overrightarrow{PB}=(2,0,-h)\times(0,2,-h)=(2h,2h,4)</span>． 直线 <span class="math inline">OM</span> 的方向向量 <span class="math inline">\overrightarrow{OM}=(1,1,0)</span>，由线面角为 <span class="math inline">45^{\circ}</span>：</p>
 <span class="math display">\sin 45^{\circ}=\dfrac{|\overrightarrow{OM}\cdot\vec{n}|}{|\overrightarrow{OM}||\vec{n}|}=\dfrac{4h}{\sqrt{2}\cdot\sqrt{8h^{2}+16}} ,</span>
 <p>平方整理得 <span class="math inline">16h^{2}=8h^{2}+16</span>，<span class="math inline">h=\sqrt{2}</span>．</p>
+<p>注：参考答案另以 <span class="math inline">OM</span> 方向为单位长度建系（此时 <span class="math inline">OM=AM=BM=\sqrt{2}</span> 被缩放为 <span class="math inline">1</span>），由线面角方程解得的锥高 <span class="math inline">h=1</span> 是缩放后数值；还原到 <span class="math inline">OA=2</span> 的原坐标即 <span class="math inline">PO=\sqrt{2}</span>，两版坐标系一致，二面角 <span class="math inline">60^{\circ}</span> 结论相同．</p>
 <p>平面 <span class="math inline">OPB</span> 即 <span class="math inline">x=0</span> 平面，法向量 <span class="math inline">\vec{m}=(1,0,0)</span>． 平面 <span class="math inline">MPB</span> 的法向量</p>
 <span class="math display">\vec{n}_{2}=\overrightarrow{PM}\times\overrightarrow{PB}=(1,1,-\sqrt{2})\times(0,2,-\sqrt{2})=(\sqrt{2},\sqrt{2},2),\quad |\vec{n}_{2}|=2\sqrt{2} .</span>
 <p>于是</p>
@@ -460,6 +467,8 @@
 <span class="math display">16-2pq(1+\cos\theta)=4\Rightarrow pq(1+\cos\theta)=6 .</span>
 <p>两式相除得 <span class="math inline">\tan\dfrac{\theta}{2}=\dfrac{\sin\theta}{1+\cos\theta}=\dfrac{3\sqrt{5}/2}{6}=\dfrac{\sqrt{5}}{4}</span>，故</p>
 <span class="math display">\cos\theta=\dfrac{1-\tan^{2}\frac{\theta}{2}}{1+\tan^{2}\frac{\theta}{2}}=\dfrac{1-\frac{5}{16}}{1+\frac{5}{16}}=\dfrac{11}{21} .</span>
+<p><strong>方法二（焦半径平方差，参考答案提供）：</strong>设 <span class="math inline">u=|MF_{1}|</span>，<span class="math inline">v=|MF_{2}|</span>，则 <span class="math inline">u+v=4</span>．由 <span class="math inline">u^{2}-v^{2}=(x+1)^{2}-(x-1)^{2}=4x</span> 得 <span class="math inline">u-v=x</span>，又 <span class="math inline">x^{2}=\dfrac{1}{4}</span>，故 <span class="math inline">uv=\dfrac{(u+v)^{2}-(u-v)^{2}}{4}=\dfrac{16-x^{2}}{4}=\dfrac{63}{16}</span>．由余弦定理</p>
+<span class="math display">\cos\theta=\dfrac{u^{2}+v^{2}-4}{2uv}=\dfrac{12-2uv}{2uv}=\dfrac{11}{21} .</span>
 <p>（3）存在．设 <span class="math inline">P(t,0)</span>．因 <span class="math inline">P</span>、<span class="math inline">F_{1}</span> 都在 <span class="math inline">x</span> 轴上，<span class="math inline">\angle F_{1}PA=\angle F_{1}PB</span> 等价于直线 <span class="math inline">PA</span>、<span class="math inline">PB</span> 关于 <span class="math inline">x</span> 轴对称，即 <span class="math inline">k_{PA}+k_{PB}=0</span>． 设 <span class="math inline">l:x=my+1</span>（斜率不存在时由对称性自动满足），代入椭圆得</p>
 <span class="math display">3(my+1)^{2}+4y^{2}=12\Rightarrow(3m^{2}+4)y^{2}+6my-9=0 ,</span>
 <p>故 <span class="math inline">y_{1}+y_{2}=-\dfrac{6m}{3m^{2}+4}</span>，<span class="math inline">y_{1}y_{2}=-\dfrac{9}{3m^{2}+4}</span>． 由 <span class="math inline">k_{PA}+k_{PB}=0</span> 得</p>
@@ -516,6 +525,7 @@
     </tbody>
   </table>
   <p>全卷 150 分：★–★★ 11 题 57 分（38%），★★★ 6 题 47 分（31%），★★★★–★★★★★ 4 题 46 分（31%）。五星为第 21 题，四星为第 12、16、20 题。</p>
+  <p style="margin-top:14px;color:#6E675C;font-size:13px">参考答案及评分标准来自微信公众号「轩轩不聊数学聊人生」（2027 届长宁区高三数学一模样卷），部分题目仅供参考；题干与选项已对照试卷图逐题校核，解析为本站择优整理。</p>
 <!--dx:begin-->
 <p>以下逐小问给出六维规则分、难度曲线与讲评优先级；题号和柱子都可点，点了回到本页对应一题。</p>
 <style>.dx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;--acc:#9E3B2E}
@@ -903,7 +913,7 @@
 <tr class="row" data-i="8"><td class="qid"><a class="qlink" href="#q9">9</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">30</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">30</td><td class="num">25</td><td class="num">40</td><td class="mod">解析几何</td><td class="hint">准线距离转焦半径，再核验等号可取</td></tr>
 <tr class="detail" data-i="8"><td colspan="11"><div class="dwrap"><div class="dhead">抛物线上动点到两直线距离之和的最小值　答案：3√2</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">识别 l₂:x=−1 为准线，点到准线距离转为焦半径 |PF|，F(1,0)</td><td class="num">0.30</td><td class="dim">K1 R1 V1</td></tr><tr><td class="s1">S2</td><td class="s2">|PF|+d₁≥d(F,l₁)，点到直线距离得 6/√2=3√2</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S3</td><td class="s2">核验过 F 垂直 l₁ 的直线与抛物线交点落在 F 与 l₁ 之间，等号可取</td><td class="num">0.20</td><td class="dim">R1 P1</td></tr></tbody></table></div></td></tr>
 <tr class="row" data-i="9"><td class="qid"><a class="qlink" href="#q10">10</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">44</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">50</td><td class="num">33</td><td class="num">50</td><td class="mod">函数</td><td class="hint">两支上界与已取最值比较后解参数范围</td></tr>
-<tr class="detail" data-i="9"><td colspan="11"><div class="dwrap"><div class="dhead">分段函数存在最大值时求 a 的范围　答案：[√3,+∞)</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">先排除 a≤0：此时 −ax+3 斜率非负，x→+∞ 无上界</td><td class="num">0.30</td><td class="dim">K1 R1 P1</td></tr><tr><td class="s1">S2</td><td class="s2">a&gt;0 时右支上确界 3−a²，左支已取到最大值 0；比较两支上界</td><td class="num">0.50</td><td class="dim">K1 R2 A1 P1</td></tr><tr><td class="s1">S3</td><td class="s2">由 3−a²≤0 得 a≥√3，核验端点 a=√3 时最大值 0 在 x=0 取得</td><td class="num">0.28</td><td class="dim">R1 A1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="detail" data-i="9"><td colspan="11"><div class="dwrap"><div class="dhead">分段函数存在最大值时求 a 的范围　答案：{0}∪[√3,+∞)</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">先排除 a≤0：此时 −ax+3 斜率非负，x→+∞ 无上界</td><td class="num">0.30</td><td class="dim">K1 R1 P1</td></tr><tr><td class="s1">S2</td><td class="s2">a&gt;0 时右支上确界 3−a²，左支已取到最大值 0；比较两支上界</td><td class="num">0.50</td><td class="dim">K1 R2 A1 P1</td></tr><tr><td class="s1">S3</td><td class="s2">由 3−a²≤0 得 a≥√3，核验端点 a=√3 时最大值 0 在 x=0 取得</td><td class="num">0.28</td><td class="dim">R1 A1 P1</td></tr></tbody></table></div></td></tr>
 <tr class="row" data-i="10"><td class="qid"><a class="qlink" href="#q11">11</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">42</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">43</td><td class="num">41</td><td class="num">40</td><td class="mod">函数</td><td class="hint">产量、价格、环境成本归并为收益函数，极值点反解参数</td></tr>
 <tr class="detail" data-i="10"><td colspan="11"><div class="dwrap"><div class="dhead">施肥收益最大时求每亩增加收益　答案：740</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">由 x=15 时 Δy=255 解出 m=75</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">归并产量、售价、氮肥价、环境成本写出 g(x)=3Δy−2x−tx² 并整理</td><td class="num">0.42</td><td class="dim">K1 R1 A1 V1 I1</td></tr><tr><td class="s1">S3</td><td class="s2">求导 g′(x)=58−3x²/25−2tx，由最大值点 x=20 定 t=1/4</td><td class="num">0.38</td><td class="dim">K1 R1 A1 P1</td></tr><tr><td class="s1">S4</td><td class="s2">代回 g(20)=1160−320−100=740，并复核 g″&lt;0 单峰</td><td class="num">0.28</td><td class="dim">R1 A1 P1</td></tr></tbody></table></div></td></tr>
 <tr class="row" data-i="11"><td class="qid"><a class="qlink" href="#q12">12</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">63</span></td><td><span class="band b1">中档</span></td><td class="num">3</td><td class="num">65</td><td class="num">51</td><td class="num">80</td><td class="mod">数列</td><td class="hint">两个存在量词集合先翻译成与最大值 M 的关系</td></tr>

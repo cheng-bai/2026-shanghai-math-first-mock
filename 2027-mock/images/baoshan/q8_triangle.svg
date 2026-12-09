@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <line x1="30" y1="190" x2="270" y2="190" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <g stroke="#1E3A8A" stroke-width="2" fill="none">
+    <path d="M50,190 L200,190 L255,95 Z"/>
+  </g>
+  <g fill="#1E3A8A">
+    <circle cx="50" cy="190" r="2.4"/>
+    <circle cx="200" cy="190" r="2.4"/>
+    <circle cx="255" cy="95" r="2.4"/>
+  </g>
+  <g font-family="Georgia, serif" font-style="italic" font-size="15" fill="#334155">
+    <text x="38" y="208">A</text>
+    <text x="196" y="208">B</text>
+    <text x="260" y="92">C</text>
+  </g>
+  <text x="30" y="28" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#64748B">△ABC 绕直线 AB 旋转一周</text>
+</svg>

@@ -1,0 +1,3774 @@
+{
+  "analysis_id": "XUHUI-2027-MOCK1-HCT-01",
+  "paper_id": "2027届徐汇区高三一模数学",
+  "scope": "paper",
+  "source": "2027 届上海市徐汇区高三数学一模试卷；参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+  "algorithm": "HCT-rules-v1.1",
+  "parameter_version": "default-v1.1",
+  "dictionary_version": "xh-temp-2026-12-09",
+  "parameters": {
+    "weights": {
+      "K": 0.2,
+      "R": 0.25,
+      "A": 0.15,
+      "V": 0.15,
+      "P": 0.15,
+      "I": 0.1
+    },
+    "HCT_weights": [
+      0.45,
+      0.35,
+      0.2
+    ],
+    "C_scale": 3,
+    "repeat": [
+      1,
+      0.7,
+      0.4
+    ],
+    "depth_increment": 0.1,
+    "depth_cap": 1.3,
+    "band_thresholds": [
+      35,
+      65
+    ],
+    "rounding": "half_up"
+  },
+  "expected_question_ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17.1",
+    "17.2",
+    "18.1",
+    "18.2",
+    "19.1",
+    "19.2",
+    "20.1",
+    "20.2",
+    "20.3",
+    "21.1",
+    "21.2",
+    "21.3"
+  ],
+  "inventory_source": "2027-mock/xuhui-first.html 全卷 21 题，解答题按小问拆分为 26 个给分单元",
+  "engine": "0.1.2",
+  "statistics": {
+    "total": 28,
+    "valid": 28,
+    "pending": 0,
+    "coverage": 1.0,
+    "mean": 29.428571428571427,
+    "median": 32.0,
+    "maximum": 57,
+    "population_sd": 16.341071331002077,
+    "mean_scope": "全部小问等权",
+    "bands": {
+      "基础": 15,
+      "中档": 13,
+      "难题": 0
+    },
+    "known_points": 150,
+    "valid_known_points": 150,
+    "known_points_coverage": 1.0,
+    "known_points_weighted_mean": 32.56,
+    "whole_paper_weighted_mean": 32.56,
+    "weighted_scope": "输入范围内分值已知且全部定分（未独立核验原卷清单）",
+    "mean_HCT": {
+      "H": 43.964285714285715,
+      "C": 13.357142857142858,
+      "T": 25
+    },
+    "peak_profile": {
+      "K": 0.7857142857142857,
+      "R": 1.5357142857142858,
+      "A": 0.8214285714285714,
+      "V": 0.6428571428571429,
+      "P": 0.5357142857142857,
+      "I": 0.32142857142857145
+    }
+  },
+  "questions": [
+    {
+      "evidence": {
+        "id": "1",
+        "score": 4,
+        "question": "等差数列 a1=2、a3=6，求 a5",
+        "answer": "10",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "公差 d=(a3-a1)/2=2，a5=a3+2d=10",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 0,
+              "R": 1,
+              "A": 0,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第1题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "由等差中项与公差直接递推",
+        "branches": 0,
+        "source_ref": "第1题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "数列",
+        "module_name": "数列"
+      },
+      "computed": {
+        "id": "1",
+        "module": "数列",
+        "question": "等差数列 a1=2、a3=6，求 a5",
+        "score": 4,
+        "pending": false,
+        "H": 13,
+        "C": 4,
+        "T": 0,
+        "D": 7,
+        "B": 0,
+        "band": "基础",
+        "E": 0.125,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.125,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.125
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.125
+          }
+        ],
+        "peak": {
+          "K": 0,
+          "R": 1,
+          "A": 0,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "2",
+        "score": 4,
+        "question": "锐角 α，cos α=3/5，求 sin 2α",
+        "answer": "24/25",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "sin α=4/5，sin 2α=2 sin α cos α=24/25",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 0,
+              "R": 1,
+              "A": 1,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第2题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "先求 sin α 再套二倍角公式",
+        "branches": 0,
+        "source_ref": "第2题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "三角",
+        "module_name": "三角"
+      },
+      "computed": {
+        "id": "2",
+        "module": "三角",
+        "question": "锐角 α，cos α=3/5，求 sin 2α",
+        "score": 4,
+        "pending": false,
+        "H": 20,
+        "C": 6,
+        "T": 0,
+        "D": 11,
+        "B": 0,
+        "band": "基础",
+        "E": 0.2,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.2,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.2
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.2
+          }
+        ],
+        "peak": {
+          "K": 0,
+          "R": 1,
+          "A": 1,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "3",
+        "score": 4,
+        "question": "A、B 独立，P(A)=0.4，P(B)=0.5，求 P(A∩B)",
+        "answer": "0.2",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "P(A∩B)=P(A)P(B)=0.2",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 0,
+              "R": 1,
+              "A": 0,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第3题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "独立事件概率直接相乘",
+        "branches": 0,
+        "source_ref": "第3题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "概率",
+        "module_name": "概率"
+      },
+      "computed": {
+        "id": "3",
+        "module": "概率",
+        "question": "A、B 独立，P(A)=0.4，P(B)=0.5，求 P(A∩B)",
+        "score": 4,
+        "pending": false,
+        "H": 13,
+        "C": 4,
+        "T": 0,
+        "D": 7,
+        "B": 0,
+        "band": "基础",
+        "E": 0.125,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.125,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.125
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.125
+          }
+        ],
+        "peak": {
+          "K": 0,
+          "R": 1,
+          "A": 0,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "4",
+        "score": 4,
+        "question": "A={x|lg x>0}，B={x|(x-3)/x<0}，求 Ā∩B",
+        "answer": "(0,1]",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "A=(1,+∞)，B=(0,3)，Ā∩B=(0,1]",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 0,
+              "R": 1,
+              "A": 1,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第4题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "先解集合再取补集与交集",
+        "branches": 0,
+        "source_ref": "第4题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "集合",
+        "module_name": "集合"
+      },
+      "computed": {
+        "id": "4",
+        "module": "集合",
+        "question": "A={x|lg x>0}，B={x|(x-3)/x<0}，求 Ā∩B",
+        "score": 4,
+        "pending": false,
+        "H": 20,
+        "C": 6,
+        "T": 0,
+        "D": 11,
+        "B": 0,
+        "band": "基础",
+        "E": 0.2,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.2,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.2
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.2
+          }
+        ],
+        "peak": {
+          "K": 0,
+          "R": 1,
+          "A": 1,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "5",
+        "score": 4,
+        "question": "圆面积 S=πr²，r=2 时面积对半径的瞬时变化率",
+        "answer": "4π",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "S'(r)=2πr，r=2 时 S'(2)=4π",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 0,
+              "R": 1,
+              "A": 0,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第5题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "导数即瞬时变化率，S'(r)=2πr",
+        "branches": 0,
+        "source_ref": "第5题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "导数",
+        "module_name": "导数"
+      },
+      "computed": {
+        "id": "5",
+        "module": "导数",
+        "question": "圆面积 S=πr²，r=2 时面积对半径的瞬时变化率",
+        "score": 4,
+        "pending": false,
+        "H": 13,
+        "C": 4,
+        "T": 0,
+        "D": 7,
+        "B": 0,
+        "band": "基础",
+        "E": 0.125,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.125,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.125
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.125
+          }
+        ],
+        "peak": {
+          "K": 0,
+          "R": 1,
+          "A": 0,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "6",
+        "score": 4,
+        "question": "(x³-1/x)^8 展开式中 x⁴ 项系数",
+        "answer": "-56",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "通项 T_{k+1}=(-1)^k C(8,k)x^{24-4k}，令 24-4k=4 得 k=5，系数 -C(8,5)=-56",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 1,
+              "A": 1,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第6题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "通项定指数后取组合数",
+        "branches": 0,
+        "source_ref": "第6题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "计数",
+        "module_name": "计数"
+      },
+      "computed": {
+        "id": "6",
+        "module": "计数",
+        "question": "(x³-1/x)^8 展开式中 x⁴ 项系数",
+        "score": 4,
+        "pending": false,
+        "H": 30,
+        "C": 10,
+        "T": 0,
+        "D": 17,
+        "B": 0,
+        "band": "基础",
+        "E": 0.3,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.3,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.3
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.3
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 1,
+          "A": 1,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "7",
+        "score": 5,
+        "question": "单位正方体中 E∈C₁D₁、F∈CD，求三棱锥 E-ABF 体积",
+        "answer": "1/6",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "△ABF 面积恒为 1/2，E 到平面 ABF 距离恒为 1，V=1/3·1/2·1=1/6",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 1,
+              "A": 0,
+              "V": 1,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第7题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "等积变换：底面积与高均为定值",
+        "branches": 0,
+        "source_ref": "第7题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "立体几何",
+        "module_name": "立体几何"
+      },
+      "computed": {
+        "id": "7",
+        "module": "立体几何",
+        "question": "单位正方体中 E∈C₁D₁、F∈CD，求三棱锥 E-ABF 体积",
+        "score": 5,
+        "pending": false,
+        "H": 30,
+        "C": 10,
+        "T": 10,
+        "D": 19,
+        "B": 1,
+        "band": "基础",
+        "E": 0.3,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.3,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.3
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.3
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 1,
+          "A": 0,
+          "V": 1,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "8",
+        "score": 5,
+        "question": "偶函数分段 f(x)，恰 4 个零点，求 m 范围",
+        "answer": "(1,4)",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "正半轴两段各至多一正根：2^x=m 需 1<m<4，8/x=m 需 0<m≤4，交集并排除 f(0)=0",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第8题解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "偶函数对称性转化为正半轴两根，分段讨论",
+        "branches": 1,
+        "source_ref": "第8题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "函数",
+        "module_name": "函数"
+      },
+      "computed": {
+        "id": "8",
+        "module": "函数",
+        "question": "偶函数分段 f(x)，恰 4 个零点，求 m 范围",
+        "score": 5,
+        "pending": false,
+        "H": 58,
+        "C": 17,
+        "T": 20,
+        "D": 36,
+        "B": 1,
+        "band": "中档",
+        "E": 0.575,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.575,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.575
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.575
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 0
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "9",
+        "score": 5,
+        "question": "抛物线 y²=4x 上 A、B，以 AB 为斜边等腰直角△ABD，D 在 x 轴，求 |y1-y2|",
+        "answer": "4",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "由 MD⊥AB 且 MD=MA 得 |y1+y2|=|x1-x2|，代入 x=(y²)/4 约去 y1+y2 得 |y1-y2|=4",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 0,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第9题解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "旋转 90° 译中点向量关系，再用抛物线方程",
+        "branches": 1,
+        "source_ref": "第9题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "解析几何",
+        "module_name": "解析几何"
+      },
+      "computed": {
+        "id": "9",
+        "module": "解析几何",
+        "question": "抛物线 y²=4x 上 A、B，以 AB 为斜边等腰直角△ABD，D 在 x 轴，求 |y1-y2|",
+        "score": 5,
+        "pending": false,
+        "H": 55,
+        "C": 17,
+        "T": 30,
+        "D": 37,
+        "B": 1,
+        "band": "中档",
+        "E": 0.55,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.55,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.55
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.55
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 0,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "10",
+        "score": 5,
+        "question": "C1={z||z|+|z-1-i|=√2}，对任意 z∈C1 有 |z-a|≥|a|，求 a 范围",
+        "answer": "(-∞,0]",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "z=t(1+i)，0≤t≤1；平方得 2t(t-a)≥0，对任意 t 成立须 a≤0",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第10题解析"
+          }
+        ],
+        "t": [
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 2,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 2,
+        "B_evidence": "线段上参数化，平方后对 t 恒成立",
+        "branches": 1,
+        "source_ref": "第10题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "复数",
+        "module_name": "复数"
+      },
+      "computed": {
+        "id": "10",
+        "module": "复数",
+        "question": "C1={z||z|+|z-1-i|=√2}，对任意 z∈C1 有 |z-a|≥|a|，求 a 范围",
+        "score": 5,
+        "pending": false,
+        "H": 63,
+        "C": 19,
+        "T": 50,
+        "D": 45,
+        "B": 2,
+        "band": "中档",
+        "E": 0.625,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.625,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.625
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.625
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "11",
+        "score": 5,
+        "question": "地球半径 6371 km，塔高 34 m，无人机高 7500 m，求最短航程",
+        "answer": "20839",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "∠POQ=arccos(R/(R+34))，航程 r·∠POQ≈20838.586，精确到 1 米为 20839",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 2,
+              "V": 1,
+              "P": 1,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第11题解析"
+          }
+        ],
+        "t": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 2,
+        "B_evidence": "截面内两次相切求视界角，弧度乘半径",
+        "branches": 1,
+        "source_ref": "第11题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "三角",
+        "module_name": "三角"
+      },
+      "computed": {
+        "id": "11",
+        "module": "三角",
+        "question": "地球半径 6371 km，塔高 34 m，无人机高 7500 m，求最短航程",
+        "score": 5,
+        "pending": false,
+        "H": 70,
+        "C": 21,
+        "T": 50,
+        "D": 49,
+        "B": 2,
+        "band": "中档",
+        "E": 0.7,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.7,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.7
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.7
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 2,
+          "V": 1,
+          "P": 1,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "12",
+        "score": 5,
+        "question": "正八边形顶点选三点，使 |OA_i+OA_j+OA_k|≥R，求选法数",
+        "answer": "48",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "相对顶点配对 4×6=24；共不足半圆弧三点 8C(3,2)=24；余类 (2,3,3) 不合，共 48",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第12题解析"
+          }
+        ],
+        "t": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 2,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 2,
+        "B_evidence": "分类：相对顶点配对 / 共弧三点 / 余类排除",
+        "branches": 2,
+        "source_ref": "第12题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "计数",
+        "module_name": "计数"
+      },
+      "computed": {
+        "id": "12",
+        "module": "计数",
+        "question": "正八边形顶点选三点，使 |OA_i+OA_j+OA_k|≥R，求选法数",
+        "score": 5,
+        "pending": false,
+        "H": 63,
+        "C": 19,
+        "T": 60,
+        "D": 47,
+        "B": 2,
+        "band": "中档",
+        "E": 0.625,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.625,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.625
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.625
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 1
+        },
+        "branches": 2,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "13",
+        "score": 4,
+        "question": "1000 人抽 300 人调查锻炼时间，判断总体/个体/样本/容量",
+        "answer": "D",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "总体是 1000 个锻炼时间，个体是一名学生的时间，样本容量 300，选 D",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 0,
+              "R": 1,
+              "A": 0,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第13题解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "统计概念辨析，样本容量为 300",
+        "branches": 0,
+        "source_ref": "第13题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "统计",
+        "module_name": "统计"
+      },
+      "computed": {
+        "id": "13",
+        "module": "统计",
+        "question": "1000 人抽 300 人调查锻炼时间，判断总体/个体/样本/容量",
+        "score": 4,
+        "pending": false,
+        "H": 13,
+        "C": 4,
+        "T": 0,
+        "D": 7,
+        "B": 0,
+        "band": "基础",
+        "E": 0.125,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.125,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.125
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.125
+          }
+        ],
+        "peak": {
+          "K": 0,
+          "R": 1,
+          "A": 0,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "14",
+        "score": 4,
+        "question": "前四项绝对值单调不减或不增是等比数列的什么条件",
+        "answer": "B",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "等比数列 |a_{n+1}|=|q||a_n| 故必要；取 a_n=n 非等比，故不充分，选 B",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 1,
+              "A": 0,
+              "V": 0,
+              "P": 1,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第14题解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "等比数列绝对值单调，举反例说明不充分",
+        "branches": 0,
+        "source_ref": "第14题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "数列",
+        "module_name": "数列"
+      },
+      "computed": {
+        "id": "14",
+        "module": "数列",
+        "question": "前四项绝对值单调不减或不增是等比数列的什么条件",
+        "score": 4,
+        "pending": false,
+        "H": 30,
+        "C": 10,
+        "T": 10,
+        "D": 19,
+        "B": 1,
+        "band": "基础",
+        "E": 0.3,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.3,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.3
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.3
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 1,
+          "A": 0,
+          "V": 0,
+          "P": 1,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "15",
+        "score": 5,
+        "question": "正方体绕体对角线 BD1 旋转首次重合，求点 A 轨迹圆心角",
+        "answer": "C",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "A、C、B₁ 到轴距离相等且两两等距，构成正三角形，转 120° 三棱互换，选 C",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第15题解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "三棱轮换构成垂直于轴的正三角形",
+        "branches": 1,
+        "source_ref": "第15题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "立体几何",
+        "module_name": "立体几何"
+      },
+      "computed": {
+        "id": "15",
+        "module": "立体几何",
+        "question": "正方体绕体对角线 BD1 旋转首次重合，求点 A 轨迹圆心角",
+        "score": 5,
+        "pending": false,
+        "H": 50,
+        "C": 15,
+        "T": 30,
+        "D": 34,
+        "B": 1,
+        "band": "基础",
+        "E": 0.5,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.5,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.5
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.5
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "16",
+        "score": 5,
+        "question": "Ω:x+y=2，Γ:y=x+1/x(x>0)，判断两命题真假",
+        "answer": "C",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "①C 在 y=x 上代入 Γ 得 1=0，假；②取 C(1,2)、D(1/2,5/2) 平移得 A、B 在 Ω，邻边等且垂直，真，选 C",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第16题解析"
+          }
+        ],
+        "t": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 2,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 2,
+        "B_evidence": "①取反例垂直平分线 y=x 无交点；②构造正方形四点",
+        "branches": 1,
+        "source_ref": "第16题解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "解析几何",
+        "module_name": "解析几何"
+      },
+      "computed": {
+        "id": "16",
+        "module": "解析几何",
+        "question": "Ω:x+y=2，Γ:y=x+1/x(x>0)，判断两命题真假",
+        "score": 5,
+        "pending": false,
+        "H": 63,
+        "C": 19,
+        "T": 60,
+        "D": 47,
+        "B": 2,
+        "band": "中档",
+        "E": 0.625,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.625,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.625
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.625
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "17.1",
+        "score": 6,
+        "question": "补全甲乙茎叶图并求甲的第 75 百分位数",
+        "answer": "99",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "甲排序 82,90,93,99,106；5×75%=3.75，取第 4 个为 99",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 1,
+              "A": 1,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第17题(1)解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "排序后按 75% 位置取第 4 个",
+        "branches": 0,
+        "source_ref": "第17题(1)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "统计",
+        "module_name": "统计"
+      },
+      "computed": {
+        "id": "17.1",
+        "module": "统计",
+        "question": "补全甲乙茎叶图并求甲的第 75 百分位数",
+        "score": 6,
+        "pending": false,
+        "H": 30,
+        "C": 10,
+        "T": 0,
+        "D": 17,
+        "B": 1,
+        "band": "基础",
+        "E": 0.3,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.3,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.3
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.3
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 1,
+          "A": 1,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "17.2",
+        "score": 8,
+        "question": "从均值与方差角度推荐两名参赛学生",
+        "answer": "丙、丁（稳定优先可丙、乙）",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "均值 94、88.8、100、94，方差 66、34.96、22、49.2；丙最高最稳，同均值丁方差小于甲，推荐丙丁",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第17题(2)解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "先比均值再比方差，双标准下说明取舍",
+        "branches": 1,
+        "source_ref": "第17题(2)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "统计",
+        "module_name": "统计"
+      },
+      "computed": {
+        "id": "17.2",
+        "module": "统计",
+        "question": "从均值与方差角度推荐两名参赛学生",
+        "score": 8,
+        "pending": false,
+        "H": 58,
+        "C": 17,
+        "T": 30,
+        "D": 38,
+        "B": 1,
+        "band": "中档",
+        "E": 0.575,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.575,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.575
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.575
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 0
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "18.1",
+        "score": 6,
+        "question": "最大值在 x=π/6 取到，ω 取最小值时求单调增区间",
+        "answer": "[kπ-π/3, kπ+π/6]，k∈Z",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "ωπ/6+π/6=π/2+2kπ，ω>0 最小为 2；解 2x+π/6 落增区间得 [kπ-π/3,kπ+π/6]",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 1,
+              "A": 1,
+              "V": 1,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第18题(1)解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "相位条件定 ω 最小值，再解正弦增区间",
+        "branches": 0,
+        "source_ref": "第18题(1)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "三角",
+        "module_name": "三角"
+      },
+      "computed": {
+        "id": "18.1",
+        "module": "三角",
+        "question": "最大值在 x=π/6 取到，ω 取最小值时求单调增区间",
+        "score": 6,
+        "pending": false,
+        "H": 38,
+        "C": 12,
+        "T": 0,
+        "D": 21,
+        "B": 1,
+        "band": "基础",
+        "E": 0.375,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.375,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.375
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.375
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 1,
+          "A": 1,
+          "V": 1,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "18.2",
+        "score": 8,
+        "question": "y=1 在 [0,π] 恰三交点 P、Q、R，|PQ|:|QR|=1:3，求 A 与 ω 范围",
+        "answer": "A=√2，ω∈[25/12,31/12)",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "sin α=1/A，短长段相位差 π-2α 与 π+2α，3(π-2α)=π+2α 得 α=π/4，A=√2；9π/4≤ωπ+π/6<11π/4",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 2,
+              "V": 1,
+              "P": 2,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第18题(2)解析"
+          }
+        ],
+        "t": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 2,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 2,
+        "B_evidence": "相位交点交替间隔，比例定 α，再卡第三、四交点端点",
+        "branches": 1,
+        "source_ref": "第18题(2)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "三角",
+        "module_name": "三角"
+      },
+      "computed": {
+        "id": "18.2",
+        "module": "三角",
+        "question": "y=1 在 [0,π] 恰三交点 P、Q、R，|PQ|:|QR|=1:3，求 A 与 ω 范围",
+        "score": 8,
+        "pending": false,
+        "H": 78,
+        "C": 23,
+        "T": 60,
+        "D": 55,
+        "B": 2,
+        "band": "中档",
+        "E": 0.775,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.775,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.775
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.775
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 2,
+          "V": 1,
+          "P": 2,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "19.1",
+        "score": 6,
+        "question": "证平面 A₁MC⊥平面 ACC₁A₁",
+        "answer": "证明见解析",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "取 AC、A₁C 中点 H、I，BH⊥AC，HI∥AA₁，BH⊥HI，故 BH⊥侧面；MI∥BH，MI⊥侧面，证面面垂直",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 0,
+              "V": 1,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第19题(1)解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "中位线平移得线面垂直，再面面垂直",
+        "branches": 1,
+        "source_ref": "第19题(1)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "立体几何",
+        "module_name": "立体几何"
+      },
+      "computed": {
+        "id": "19.1",
+        "module": "立体几何",
+        "question": "证平面 A₁MC⊥平面 ACC₁A₁",
+        "score": 6,
+        "pending": false,
+        "H": 43,
+        "C": 13,
+        "T": 30,
+        "D": 30,
+        "B": 1,
+        "band": "基础",
+        "E": 0.425,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.425,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.425
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.425
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 0,
+          "V": 1,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "19.2",
+        "score": 8,
+        "question": "N∈A₁C，BN 与侧面成 π/4，求 CN",
+        "answer": "(√10+√2)/2",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "BH=√3，HN=BH=√3；CH=1，∠HCN=π/4，t²-√2t-2=0，正根 CN=(√2+√10)/2",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 2,
+              "V": 1,
+              "P": 1,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第19题(2)解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 2,
+        "B_evidence": "射影三角形求 HN，余弦定理解三角形 CHN",
+        "branches": 1,
+        "source_ref": "第19题(2)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "立体几何",
+        "module_name": "立体几何"
+      },
+      "computed": {
+        "id": "19.2",
+        "module": "立体几何",
+        "question": "N∈A₁C，BN 与侧面成 π/4，求 CN",
+        "score": 8,
+        "pending": false,
+        "H": 65,
+        "C": 19,
+        "T": 40,
+        "D": 44,
+        "B": 2,
+        "band": "中档",
+        "E": 0.65,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.65,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.65
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.65
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 2,
+          "V": 1,
+          "P": 1,
+          "I": 0
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "20.1",
+        "score": 4,
+        "question": "m=√3，M(x0<0) 在 Γ 上，求 ||MA|-|MB||，A(0,2)、B(0,-2)",
+        "answer": "2",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "x0<0 时 y²-x²/3=1，a=1，c=2，焦点 A、B，由定义差为 2a=2",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 1,
+              "A": 0,
+              "V": 1,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第20题(1)解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "左支双曲线定义，焦点即 A、B",
+        "branches": 0,
+        "source_ref": "第20题(1)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "解析几何",
+        "module_name": "解析几何"
+      },
+      "computed": {
+        "id": "20.1",
+        "module": "解析几何",
+        "question": "m=√3，M(x0<0) 在 Γ 上，求 ||MA|-|MB||，A(0,2)、B(0,-2)",
+        "score": 4,
+        "pending": false,
+        "H": 30,
+        "C": 10,
+        "T": 0,
+        "D": 17,
+        "B": 0,
+        "band": "基础",
+        "E": 0.3,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.3,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.3
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.3
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 1,
+          "A": 0,
+          "V": 1,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "20.2",
+        "score": 6,
+        "question": "P(1,1)，Γ 上关于 x 轴对称 C、D，|PC+PD|=|PC-PD|，求 m 范围",
+        "answer": "(0,1)",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "C(u,v)、D(u,-v)，数量积为零得 v²=1+(u-1)²；代入曲线得 u<0，m=-u/(1-u)∈(0,1)",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第20题(2)解析"
+          }
+        ],
+        "t": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 2,
+        "B_evidence": "向量等式译数量积为零，代入曲线判 u<0 开方",
+        "branches": 1,
+        "source_ref": "第20题(2)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "解析几何",
+        "module_name": "解析几何"
+      },
+      "computed": {
+        "id": "20.2",
+        "module": "解析几何",
+        "question": "P(1,1)，Γ 上关于 x 轴对称 C、D，|PC+PD|=|PC-PD|，求 m 范围",
+        "score": 6,
+        "pending": false,
+        "H": 63,
+        "C": 19,
+        "T": 50,
+        "D": 45,
+        "B": 2,
+        "band": "中档",
+        "E": 0.625,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.625,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.625
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.625
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "20.3",
+        "score": 8,
+        "question": "m=1，y=kx-1 三交点 R、S、T，求 S₂/S₁ 最小值",
+        "answer": "2(√2-1)",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "0<k<1；S₁=k/(1+k²)，S₂=k/(1+k)，比=(1+k²)/(1+k)=(1+k)+2/(1+k)-2≥2√2-2，k=√2-1 取等",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 2,
+              "V": 1,
+              "P": 2,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第20题(3)解析"
+          }
+        ],
+        "t": [
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 2,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 2,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 3,
+        "B_evidence": "分左右支求交点次序，面积比化 k 后基本不等式",
+        "branches": 1,
+        "source_ref": "第20题(3)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "解析几何",
+        "module_name": "解析几何"
+      },
+      "computed": {
+        "id": "20.3",
+        "module": "解析几何",
+        "question": "m=1，y=kx-1 三交点 R、S、T，求 S₂/S₁ 最小值",
+        "score": 8,
+        "pending": false,
+        "H": 78,
+        "C": 23,
+        "T": 70,
+        "D": 57,
+        "B": 3,
+        "band": "中档",
+        "E": 0.775,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.775,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.775
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.775
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 2,
+          "V": 1,
+          "P": 2,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "21.1",
+        "score": 4,
+        "question": "f=1、g=x、h=sin x，判断 (f,g)、(g,h) 是否单调对",
+        "answer": "(f,g) 是，(g,h) 不是",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "(f,g) 和与积均递增，是；(g,h)=x sin x 非增，不是",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 1,
+              "A": 0,
+              "V": 0,
+              "P": 0,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第21题(1)解析"
+          }
+        ],
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 0,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 0,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 0,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 0,
+        "B_evidence": "按定义检验和与积的单调性",
+        "branches": 0,
+        "source_ref": "第21题(1)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "函数",
+        "module_name": "函数"
+      },
+      "computed": {
+        "id": "21.1",
+        "module": "函数",
+        "question": "f=1、g=x、h=sin x，判断 (f,g)、(g,h) 是否单调对",
+        "score": 4,
+        "pending": false,
+        "H": 23,
+        "C": 7,
+        "T": 0,
+        "D": 13,
+        "B": 0,
+        "band": "基础",
+        "E": 0.225,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.225,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.225
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.225
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 1,
+          "A": 0,
+          "V": 0,
+          "P": 0,
+          "I": 0
+        },
+        "branches": 0,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "21.2",
+        "score": 6,
+        "question": "f=e^x+2026，g=e^x+a，(f,g) 为单调对，求 a 范围",
+        "answer": "a≥-2026",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "H(t)=(t+2026)(t+a)，差因子 t1+t2+2026+a 恒正须 a≥-2026；a<-2026 取小 t 反例",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 0
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第21题(2)解析"
+          }
+        ],
+        "t": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 1,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 0,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 1,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 0,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 1,
+        "B_evidence": "换元 t=e^x，二次乘积在 (0,+∞) 严格增",
+        "branches": 1,
+        "source_ref": "第21题(2)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "函数",
+        "module_name": "函数"
+      },
+      "computed": {
+        "id": "21.2",
+        "module": "函数",
+        "question": "f=e^x+2026，g=e^x+a，(f,g) 为单调对，求 a 范围",
+        "score": 6,
+        "pending": false,
+        "H": 58,
+        "C": 17,
+        "T": 30,
+        "D": 38,
+        "B": 1,
+        "band": "中档",
+        "E": 0.575,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.575,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.575
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.575
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 0
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    },
+    {
+      "evidence": {
+        "id": "21.3",
+        "score": 8,
+        "question": "f 奇、g>0、(f,g) 单调对，证 f 在 R 严格增",
+        "answer": "证明见解析",
+        "pending": false,
+        "steps": [
+          {
+            "id": "S1",
+            "type_id": "GEN-STEP",
+            "action": "f(0)=0，x<0 时 f(x)<0；反设 f(x)≥f(y) 由和递增得 g(y)>g(x)，乘积不等式矛盾；负半轴增，奇性推正半轴",
+            "input": "题设条件与前步结论",
+            "output": "中间结论",
+            "dependencies": [],
+            "dimensions": {
+              "K": 1,
+              "R": 2,
+              "A": 1,
+              "V": 1,
+              "P": 1,
+              "I": 1
+            },
+            "dimension_evidence": {
+              "K": "所用概念为课本定义与公式",
+              "R": "条件按定理串联到中间结论",
+              "A": "运算负荷与本题步数匹配",
+              "V": "表征在式、图、向量间转换",
+              "P": "含参数或端点需边界讨论",
+              "I": "涉及模块间知识交汇"
+            },
+            "phase_id": "G1",
+            "source_ref": "第21题(3)解析"
+          }
+        ],
+        "t": [
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "T_evidence": [
+          {
+            "item": 1,
+            "value": 2,
+            "evidence": "入口隐蔽：按本题入口与易错点评定"
+          },
+          {
+            "item": 2,
+            "value": 1,
+            "evidence": "竞争性入口：按本题入口与易错点评定"
+          },
+          {
+            "item": 3,
+            "value": 2,
+            "evidence": "错误暴露早晚：按本题入口与易错点评定"
+          },
+          {
+            "item": 4,
+            "value": 1,
+            "evidence": "回退范围：按本题入口与易错点评定"
+          },
+          {
+            "item": 5,
+            "value": 1,
+            "evidence": "端点退化遗漏：按本题入口与易错点评定"
+          }
+        ],
+        "B": 3,
+        "B_evidence": "先定符号，再在负半轴反证，借奇性推正半轴",
+        "branches": 1,
+        "source_ref": "第21题(3)解析",
+        "verification_status": "已核验",
+        "solution_basis": "以站内教师讲评页解析核对后的解法为主解法，参考答案及评分标准由公众号「轩轩不聊数学聊人生」提供，部分题目仅供参考",
+        "goal_phases": [
+          {
+            "id": "G1",
+            "type_id": "GEN-STEP",
+            "name": "求解本小问",
+            "goal": "按题设条件与定理逐步推进",
+            "direction": "按题设条件与定理逐步推进",
+            "output": "本小问的结论",
+            "step_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "module": "函数",
+        "module_name": "函数"
+      },
+      "computed": {
+        "id": "21.3",
+        "module": "函数",
+        "question": "f 奇、g>0、(f,g) 单调对，证 f 在 R 严格增",
+        "score": 8,
+        "pending": false,
+        "H": 63,
+        "C": 19,
+        "T": 70,
+        "D": 49,
+        "B": 3,
+        "band": "中档",
+        "E": 0.625,
+        "path": [
+          {
+            "id": "S1",
+            "s": 0.625,
+            "r": 1.0,
+            "d": 1.0,
+            "e": 0.625
+          }
+        ],
+        "step_scores": [
+          {
+            "id": "S1",
+            "s": 0.625
+          }
+        ],
+        "peak": {
+          "K": 1,
+          "R": 2,
+          "A": 1,
+          "V": 1,
+          "P": 1,
+          "I": 1
+        },
+        "branches": 1,
+        "review_flag": false
+      }
+    }
+  ]
+}

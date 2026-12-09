@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" width="300" height="260">
+  <g stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6 4" fill="none">
+    <path d="M120,175 L180,225"/>
+    <path d="M120,175 L240,185"/>
+  </g>
+  <g stroke="#1E3A8A" stroke-width="2" fill="none">
+    <path d="M160,55 L120,175"/>
+    <path d="M160,55 L80,215"/>
+    <path d="M160,55 L180,225"/>
+    <path d="M160,55 L240,185"/>
+    <path d="M120,175 L80,215 L180,225 L240,185 Z"/>
+  </g>
+  <g fill="#1E3A8A">
+    <circle cx="160" cy="55" r="2.4"/>
+    <circle cx="120" cy="175" r="2.2"/>
+    <circle cx="80" cy="215" r="2.2"/>
+    <circle cx="180" cy="225" r="2.2"/>
+    <circle cx="240" cy="185" r="2.2"/>
+  </g>
+  <g fill="#334155" font-family="Georgia, serif" font-style="italic" font-size="14">
+    <text x="156" y="46">P</text>
+    <text x="106" y="172">A</text>
+    <text x="64" y="228">B</text>
+    <text x="182" y="242">C</text>
+    <text x="244" y="182">D</text>
+  </g>
+  <text x="30" y="28" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#64748B">PA⊥底面ABCD，AD∥BC，∠BAD=90°</text>
+</svg>
