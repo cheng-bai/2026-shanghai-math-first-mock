@@ -1,0 +1,284 @@
+{
+  "version": "cm-temp-2026-12-09",
+  "types": [
+    {
+      "id": "INQ-EQ",
+      "name": "不等式等价变形",
+      "definition": "二次/分式不等式按符号法则取两根之间，保留端点",
+      "include": "解不等式",
+      "exclude": "解方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CPLX-ADD",
+      "name": "复数共轭加减",
+      "definition": "取共轭后实部虚部分别相加",
+      "include": "复数加减",
+      "exclude": "乘除模长",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SET-UNION",
+      "name": "集合并集",
+      "definition": "合并两个列举集合的元素去重",
+      "include": "并集",
+      "exclude": "计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "BINOM-COEF",
+      "name": "二项式系数",
+      "definition": "由组合数 C(n,k) 取指定项系数",
+      "include": "二项展开式",
+      "exclude": "系数最值",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "VEC-DOT",
+      "name": "向量垂直点积",
+      "definition": "垂直条件翻译为点积为零，解坐标参数",
+      "include": "平面/空间向量垂直",
+      "exclude": "共线",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CIRCLE-STD",
+      "name": "圆标准方程",
+      "definition": "配方成 (x-a)²+(y-b)²=r² 读半径求面积",
+      "include": "圆的方程",
+      "exclude": "圆与直线",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "EXP-IDENT",
+      "name": "指数函数待定系数",
+      "definition": "设 a^x，由已知点定底数再求值",
+      "include": "指数函数",
+      "exclude": "对数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "MONO-EXTREMUM",
+      "name": "二次式最值",
+      "definition": "消元后配方成顶点式求最大/最小值并取等",
+      "include": "函数最值",
+      "exclude": "导数最值",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "DERIV-SLOPE",
+      "name": "导数切线斜率",
+      "definition": "由图像取切线上两点，斜率即该点导数",
+      "include": "切线斜率读图",
+      "exclude": "切线方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "COUNT-GROUP",
+      "name": "分组组合计数",
+      "definition": "先固定特定对象归属，再用组合数选其余成员",
+      "include": "分组分配",
+      "exclude": "排列",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SEQ-CLASS",
+      "name": "等比数列分类讨论",
+      "definition": "按公比正负与发散极限分情形压缩取值范围",
+      "include": "等比数列范围",
+      "exclude": "等差数列",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-TRANS",
+      "name": "几何条件翻译",
+      "definition": "把题面几何关系译成距离、角或向量不等式",
+      "include": "新定义/几何条件",
+      "exclude": "代数恒等",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CONIC-DEF",
+      "name": "圆锥曲线定义",
+      "definition": "由椭圆/双曲线定义直接读出两距离之和或差",
+      "include": "定义应用",
+      "exclude": "方程联立",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SAMPLE-STAT",
+      "name": "样本数字特征",
+      "definition": "判断去掉首尾数据后平均数、中位数、百分位数、方差的稳定性",
+      "include": "数字特征比较",
+      "exclude": "抽样",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SPACE-DIR",
+      "name": "空间方向向量分解",
+      "definition": "把直线方向向量分解为竖直与水平分量，分析转动中的垂直",
+      "include": "空间向量方向",
+      "exclude": "法向量",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-ALG",
+      "name": "新定义代数验证",
+      "definition": "按题给新定义代入表达式，比较系数或取反例",
+      "include": "自定义函数/关系",
+      "exclude": "几何翻译",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PERIOD-READ",
+      "name": "周期与单调区间",
+      "definition": "化同名三角函数后读周期，换元套余弦/正弦单调区间",
+      "include": "三角周期单调",
+      "exclude": "解三角形",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRI-SOLVE",
+      "name": "解三角形",
+      "definition": "由三角条件定角，余弦定理求边，再算面积",
+      "include": "边角面积",
+      "exclude": "三角恒等变换",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SOLID-PAR",
+      "name": "线线平行证明",
+      "definition": "由共面与面面交线，结合已知平行线推得线线平行",
+      "include": "立体平行",
+      "exclude": "垂直证明",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROJ-ANGLE",
+      "name": "体积与线面角",
+      "definition": "求底面积与高得体积；建系求法向量，用方向向量夹角正弦算线面角",
+      "include": "空间向量求角",
+      "exclude": "证明平行",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SAMPLE-STRATA",
+      "name": "分层抽样",
+      "definition": "按层内比例分配样本名额",
+      "include": "分层随机抽样",
+      "exclude": "独立性",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-INDEP",
+      "name": "独立性判定",
+      "definition": "算 P(A)、P(B)、P(A∩B)，比较 P(A)P(B) 是否相等",
+      "include": "事件独立",
+      "exclude": "古典概型计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROP-INEQ",
+      "name": "比例不等式编组",
+      "definition": "设编组后目标人数，列两组比例不等式并化简为整数区间，枚举最小参数",
+      "include": "比例与整数枚举",
+      "exclude": "概率计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CONIC-DIST",
+      "name": "点到直线距离",
+      "definition": "由曲线定焦点，写直线方程后用距离公式",
+      "include": "距离公式",
+      "exclude": "弦长",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "HYPER-VEC",
+      "name": "双曲线向量关系",
+      "definition": "由向量等式解出交点坐标，代入曲线定参数再算斜率",
+      "include": "向量坐标化",
+      "exclude": "韦达定理",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "QUAD-VIETA-P",
+      "name": "联立韦达与钝角转化",
+      "definition": "联立曲线与直线，韦达定理表达交点和积；钝角译数量积小于零；恒成立条件分解端点",
+      "include": "焦点弦综合",
+      "exclude": "定义直接读数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SYM-DEF",
+      "name": "中心对称集代数验证",
+      "definition": "代入中心对称定义式，化简后令各项系数为零求对称中心",
+      "include": "中心对称集合",
+      "exclude": "周期证明",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "POLY-IDENT",
+      "name": "三角换元多项式恒等",
+      "definition": "和差角展开后以 cos x 换元，按多项式恒等系数全为零解参数",
+      "include": "三角恒等",
+      "exclude": "解方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SYM-COMPOSE",
+      "name": "两次对称复合与周期",
+      "definition": "两次中心对称复合出平移关系，由有界性消去纵向漂移，正反向闭合充要",
+      "include": "对称与周期证明",
+      "exclude": "求对称中心",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ANGLE-RANGE",
+      "name": "角的范围与对称搬运",
+      "definition": "由对称关系把一个象限的角区间镜像到另一象限，核验端点",
+      "include": "角区间对称",
+      "exclude": "三角解方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "GEN-STEP",
+      "name": "常规步骤",
+      "definition": "题面直接对应的标准动作，无额外转换",
+      "include": "常规代入化简",
+      "exclude": "新构造",
+      "aliases": [],
+      "status": "本次临时词典"
+    }
+  ]
+}

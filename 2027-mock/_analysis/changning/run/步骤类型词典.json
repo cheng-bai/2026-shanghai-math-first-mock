@@ -1,0 +1,284 @@
+{
+  "version": "cn-temp-2026-12-09",
+  "types": [
+    {
+      "id": "SET-MEM",
+      "name": "集合元素归属与互异性",
+      "definition": "由列举法判定元素归属，处理重复书写",
+      "include": "集合判定",
+      "exclude": "计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "INQ-EQ",
+      "name": "不等式等价变形",
+      "definition": "分式/二次不等式同解变形，含禁值与取等核验",
+      "include": "解不等式",
+      "exclude": "解方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CPLX-MOD",
+      "name": "复数运算与模",
+      "definition": "复数四则运算后求模",
+      "include": "模",
+      "exclude": "共轭方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "FUNC-EVEN",
+      "name": "偶函数解析式特征",
+      "definition": "由 f(−x)=f(x) 比较系数定参数",
+      "include": "偶函数",
+      "exclude": "奇函数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "BINOM-COEF",
+      "name": "二项展开式系数",
+      "definition": "通项定位指定项并算组合数系数",
+      "include": "二项式",
+      "exclude": "系数和",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "INEQ-AM",
+      "name": "基本不等式与取等核验",
+      "definition": "均值不等式放缩并核验取等条件",
+      "include": "最值",
+      "exclude": "二次函数最值",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SOLID-SPHERE",
+      "name": "球表面积体积",
+      "definition": "由表面积求半径再算体积",
+      "include": "球",
+      "exclude": "圆锥",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRI-SOLVE",
+      "name": "解三角形",
+      "definition": "余弦定理定边，面积公式收尾",
+      "include": "正弦/余弦定理",
+      "exclude": "向量法",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PARABOLA-DEF",
+      "name": "抛物线定义与焦半径",
+      "definition": "准线距离与焦半径互转，核验取等",
+      "include": "抛物线定义",
+      "exclude": "标准方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PIECEWISE-EXT",
+      "name": "分段函数最值与参数讨论",
+      "definition": "分支出上界并与已取到最值比较，解参数范围",
+      "include": "分段函数",
+      "exclude": "连续函数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "MODEL-OPT",
+      "name": "函数模型应用与最值",
+      "definition": "多类文字条件归并为收益/成本函数，反解参数",
+      "include": "应用题",
+      "exclude": "纯统计",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "MONO-EXTREMUM",
+      "name": "单调性与最值",
+      "definition": "求导定单调区间，极值点反解参数",
+      "include": "最值",
+      "exclude": "极值计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SEQ-SET",
+      "name": "数列新定义集合转化",
+      "definition": "把存在量词集合转成数列大小关系，周期下比较",
+      "include": "数列集合",
+      "exclude": "递推求通项",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SPACE-COUNT",
+      "name": "空间几何计数与法向量",
+      "definition": "建系求法向量，筛除落在面内的直线后计数",
+      "include": "平行计数",
+      "exclude": "体积计算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-RELATION",
+      "name": "事件关系与对立",
+      "definition": "用对立、包含关系识别事件运算",
+      "include": "事件关系",
+      "exclude": "概率计算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SEQ-NECESSARY",
+      "name": "数列充要条件判断",
+      "definition": "通项比较证充分性，反例否定必要性",
+      "include": "条件判断",
+      "exclude": "数列求和",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "QUANT-GEO",
+      "name": "几何量词转化",
+      "definition": "全称/存在量词转距离极值不等式，定位最近点",
+      "include": "量词",
+      "exclude": "纯代数恒成立",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "STAT-PERCENT",
+      "name": "样本数字特征与百分位数",
+      "definition": "排序后算极差、百分位数",
+      "include": "百分位数",
+      "exclude": "回归",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-CLASSIC",
+      "name": "古典概率计数",
+      "definition": "组合数作分母，分类型相乘作分子",
+      "include": "不放回",
+      "exclude": "独立重复",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-INDEP",
+      "name": "独立性判定",
+      "definition": "用 P(AB)=P(A)P(B) 比较核验独立性",
+      "include": "独立",
+      "exclude": "互斥",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "VEC-PARALLEL",
+      "name": "向量平行与三角求值",
+      "definition": "平行坐标条件转三角比，再用公式求值",
+      "include": "向量平行",
+      "exclude": "数量积",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRIG-COMPOSE",
+      "name": "三角恒等变换与单调区间",
+      "definition": "数量积/二倍角化简为正弦型，由单调区间定参数",
+      "include": "辅助角",
+      "exclude": "解三角形",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SOLID-PERP",
+      "name": "立体几何垂直判定",
+      "definition": "线面垂直的判定与性质定理选用",
+      "include": "垂直",
+      "exclude": "平行",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROJ-ANGLE",
+      "name": "线面角与二面角",
+      "definition": "法向量求线面角、二面角，反解高并定锐钝",
+      "include": "线面角/二面角",
+      "exclude": "距离",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ELLIPSE-DEF",
+      "name": "椭圆定义与标准方程",
+      "definition": "由焦点三角形焦半径和用定义求 a,c,b",
+      "include": "椭圆定义",
+      "exclude": "离心率",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "FOCAL-TRIANGLE",
+      "name": "焦点三角形角度",
+      "definition": "焦半径与面积、余弦定理联立消元求角",
+      "include": "焦点三角形",
+      "exclude": "弦长",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CONIC-FIXED",
+      "name": "圆锥曲线定点",
+      "definition": "几何条件转斜率关系，联立韦达后由恒成立条件定定点",
+      "include": "定点",
+      "exclude": "定值",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-ALG",
+      "name": "新定义代数验证",
+      "definition": "代定义式作差比较符号，得出必要条件",
+      "include": "定义验证",
+      "exclude": "周期性",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "DERIVE-MONO",
+      "name": "导数单调性与参数范围",
+      "definition": "求导定单调区间，反例压缩参数下界并证充分",
+      "include": "导数",
+      "exclude": "极值证明",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "DERIVE-PROOF",
+      "name": "导数性质反证与传递",
+      "definition": "反证加积分估值压出导数符号，再传递到函数单调性",
+      "include": "导数证明",
+      "exclude": "计算题",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "GEN-STEP",
+      "name": "常规步骤",
+      "definition": "未能归入专类的基本代入、整理与套用",
+      "include": "代入；整理",
+      "exclude": "需专门设计的转化",
+      "aliases": [],
+      "status": "本次临时词典"
+    }
+  ]
+}

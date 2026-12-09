@@ -1,0 +1,450 @@
+<!--dx:begin-->
+<p>以下逐小问给出六维规则分、难度曲线与讲评优先级；题号和柱子都可点，点了回到本页对应一题。</p>
+<style>.dx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;--acc:#9E3B2E}
+.dx *{box-sizing:border-box}
+.dx{background:#EFEAE0}
+.dx{margin:0;background:var(--paper);color:var(--ink);font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;
+ font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;text-align:justify}
+.dx{max-width:1040px;margin:0 auto;padding:64px 56px 96px}
+.dx .mast{border-bottom:1px solid var(--ink);padding-bottom:26px;margin-bottom:34px}
+.dx .kicker{font-size:12px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+.dx h1{font-size:40px;line-height:1.24;margin:14px 0 6px;font-weight:600;letter-spacing:.02em}
+.dx h1 em{font-style:normal;color:var(--acc)}
+.dx .lede{font-size:15px;color:var(--mut);max-width:660px}
+.dx .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin:30px 0 6px}
+.dx .big{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;font-size:76px;line-height:.92;letter-spacing:-.02em}
+.dx .big span{font-size:15px;letter-spacing:.04em;color:var(--mut);display:block;margin-top:10px;font-family:"Songti SC",serif}
+.dx .hero p{max-width:430px;margin:0;font-size:15px;color:var(--mut)}
+.dx section{margin-top:64px}
+.dx .sh{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:26px}
+.dx .sh h2{font-size:19px;margin:0;letter-spacing:.06em;font-weight:600}
+.dx .sh .no{font-family:Georgia,serif;font-size:12px;color:var(--acc);letter-spacing:.1em}
+.dx .sh .sub{font-size:12.5px;color:var(--mut);justify-self:end;text-align:right;letter-spacing:.04em}
+.dx .kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.dx .kpi div{padding:22px 18px 20px;border-left:1px solid var(--rule)}
+.dx .kpi div:first-child{border-left:0;padding-left:0}
+.dx .kpi b{display:block;font-family:"Iowan Old Style",Georgia,serif;font-size:34px;line-height:1.1;letter-spacing:-.01em}
+.dx .kpi i{font-style:normal;font-size:12.5px;color:var(--mut);display:block;margin-top:6px}
+.dx .kpi b small{font-size:14px;color:var(--mut);margin-left:3px}
+.dx .chart{display:block;width:100%}
+.dx .cap{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.7}
+.dx .two{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:start}
+.dx svg .ax{font-family:Georgia,serif;font-size:10px;fill:#9A9184}
+.dx svg .axdim{font-size:10px;fill:#B0A695;letter-spacing:.06em}
+.dx svg .axlab{font-size:10.5px;fill:var(--mut);letter-spacing:.1em}
+.dx svg .xl{font-size:9px;fill:#8C8375}
+.dx svg .grouplab{font-size:10px;fill:var(--mut);letter-spacing:.14em}
+.dx svg .note{font-size:9.5px;fill:var(--acc);letter-spacing:.02em}
+.dx svg .dotlab{font-size:9.5px;fill:var(--ink)}
+.dx svg .rl{font-size:11px;fill:var(--mut);letter-spacing:.06em}
+.dx svg .rv{font-family:Georgia,serif;font-size:9px;fill:var(--acc)}
+.dx svg .ml{font-size:11.5px;fill:var(--ink)}
+.dx svg .mv{font-family:Georgia,serif;font-size:10px;fill:var(--mut)}
+.dx svg .md{font-size:10px;fill:#9A9184}
+.dx .bar, .dx .dot{transition:opacity .18s}
+.dx .dim{opacity:.35}
+.dx ol.prio{list-style:none;margin:0;padding:0;counter-reset:none}
+.dx .prio li{display:flex;gap:22px;padding:20px 0;border-top:1px solid var(--rule)}
+.dx .prio li:last-child{border-bottom:1px solid var(--rule)}
+.dx .idx{font-family:Georgia,serif;font-size:13px;color:var(--acc);padding-top:4px;letter-spacing:.08em}
+.dx .pt{font-size:15.5px}
+.dx .pd{font-size:13.5px;color:var(--mut);margin-top:4px}
+.dx .pj{font-size:12.5px;color:var(--acc);margin-top:6px;letter-spacing:.01em}
+.dx table{width:100%;border-collapse:collapse;font-size:13.5px}
+.dx th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--mut);border-bottom:1px solid var(--ink);padding:8px 6px}
+.dx td{padding:9px 6px;border-bottom:1px solid #EAE4D8;vertical-align:top}
+.dx td.num{font-family:Georgia,serif;font-variant-numeric:tabular-nums;text-align:right}
+.dx .qid{font-family:Georgia,serif;font-size:14px}
+.dx .band{font-size:11px;letter-spacing:.08em;padding:1px 6px;border:1px solid currentColor}
+.dx .band.b0{color:#8C8375}
+.dx .band.b1{color:var(--ink)}
+.dx .band.b2{color:var(--acc)}
+.dx .hint{font-size:12px;color:var(--mut);max-width:230px}
+.dx .row{cursor:pointer}
+.dx .row:hover{background:#F4EFE3}
+.dx .detail{display:none;background:#F8F4EA}
+.dx .detail.open{display:table-row}
+.dx .dwrap{padding:14px 12px 18px}
+.dx .dhead{font-size:13px;margin-bottom:12px}
+.dx .steps{font-size:12.5px}
+.dx .steps th{border-bottom:1px solid var(--rule)}
+.dx .steps td{border-bottom:1px dotted #E2DACA;color:#3A342B}
+.dx .s1{font-family:Georgia,serif;color:var(--mut);width:34px}
+.dx .dim{font-family:Georgia,serif;color:var(--mut);white-space:nowrap}
+.dx .filters{display:flex;gap:10px;margin-bottom:14px;font-size:12px}
+.dx .filters button{font:inherit;background:none;border:1px solid var(--rule);color:var(--mut);padding:3px 12px;cursor:pointer;letter-spacing:.06em}
+.dx .filters button.on{border-color:var(--acc);color:var(--acc)}
+.dx .foot{margin-top:60px;border-top:1px solid var(--ink);padding-top:18px;font-size:12px;color:var(--mut);line-height:1.9}
+.dx .tip{position:fixed;pointer-events:none;background:#14120F;color:#F7F3E8;font-size:12px;padding:6px 10px;letter-spacing:.03em;opacity:0;transition:opacity .15s;z-index:9;max-width:260px}
+.dx{padding:34px 38px 44px;background:#FBF9F5;border-top:1px solid #DCE6DE;border-bottom:1px solid #DCE6DE;margin:22px 0 46px}
+.dx h2,.dx h3{font-weight:600}
+.dx .qlink{color:inherit;text-decoration:none;border-bottom:1px dotted #B9AFA0}
+.dx .qlink:hover{color:var(--acc);border-bottom-color:var(--acc)}
+.dx .prio b a{color:inherit;text-decoration:none;border-bottom:1px dotted #B9AFA0}
+.dx .prio b a:hover{color:var(--acc)}
+.dx .foot a{color:var(--acc);text-decoration:none}
+.dx .hintx{color:#8A8175;font-size:12.5px;letter-spacing:.02em}
+.dx svg{max-width:100%;height:auto}
+.dx table{margin:0 auto;background:transparent}
+.dx th,.dx td{border-left:0;border-right:0;border-top:0}
+.dx thead th{border-bottom:1px solid #14120F}
+.dx tbody td{border-bottom:1px solid #EAE4D8}
+@media(max-width:900px){.dx{padding:22px 16px 28px}.dx .kpi{grid-template-columns:repeat(2,1fr)}.dx .two{grid-template-columns:1fr;gap:28px}
+.dx .hero{display:block;margin:20px 0 4px}.dx .big{font-size:52px}.dx .big span{display:block;margin-top:0}
+.dx .sh{flex-wrap:wrap;gap:2px 10px}.dx .sh .sub{margin-left:0}
+.dx .tbox{overflow-x:auto;-webkit-overflow-scrolling:touch}.dx .tbox table{min-width:740px}
+.dx h1,.dx .kicker{letter-spacing:.02em}}
+@media print{.dx{border:0;padding:0}.dx .filters{display:none}}
+#tx{background:transparent;border:0;max-width:none;padding:0;margin:30px 0 0}
+#tx .foot{border-top:1px solid #D9D2C4;margin-top:26px;padding-top:12px}
+#tx .qlink,#tx .prio b a,#tx a{color:inherit}
+#tx .qlink:hover,#tx .prio b a:hover{color:#9E3B2E}
+</style>
+<div class="dx" id="tx">
+<div class="kicker">29 个可独立给分单元 · 150 分 · HCT-rules-v1.1</div>
+<div class="hero"><div class="big">33.1<span>分值加权规则指数 · 全卷 150 分</span></div>
+ <p>这套卷的骨架是常规题铺底、少数后问收口：填空与选择大半在基础档，真正需要停下来找桥梁的是第 12 题的集合定义、第 16 题的双命题极值、第 20(3) 的定点转化和第 21(3) 的导数证明。规则指数只反映题目结构难度，不等同于得分率。<br><span class="hintx">点任意题号或柱子，可直接跳到本页对应一题。</span></p></div>
+<section>
+ <div class="sh"><span class="no">01</span><h2>四个数看清这套卷</h2><span class="sub">等权均值 30.0 · 中位数 24 · 标准差 18.3</span></div>
+ <div class="kpi">
+  <div><b>18<small>/ 29</small></b><i>小问落在基础档（≤34 分）</i></div>
+  <div><b>10<small>/ 29</small></b><i>小问落在中档（35–64 分）</i></div>
+  <div><b>1<small>小问</small></b><i>难题档：21(3)，共 8 分</i></div>
+  <div><b>80<small>H</small></b><i>最高单步负荷：21(3)</i></div>
+ </div>
+ <p class="cap">占比：18 问占 62.1% 的小问、55% 的分值（82 分）；10 问占 34.5% 的小问、40% 的分值（60 分）；1 问占 3.4% 的小问、5% 的分值（8 分）。难度重心落在解答题的后两问与填空末段：10、11、12、16 四问把中档段撑起来，解答题里 18(2)、19(2)、20(2)、20(3)、21(2) 依次落在中档，全卷唯一难题是末问 21(3)。基础档覆盖了概率、统计与多数前置小问，属于送分与常规训练部分。</p>
+</section>
+<section>
+ <div class="sh"><span class="no">02</span><h2>难度曲线</h2><span class="sub">按原卷顺序 · 纵轴为规则指数 D</span></div>
+<svg viewBox="0 0 980 312" class="chart" role="img" aria-label="逐小问规则难度 D">
+<rect x="46" y="155.4" width="916" height="90.6" fill="#F7F3EA"/>
+<rect x="46" y="77.7" width="916" height="77.7" fill="#EFE8DA"/>
+<rect x="46" y="-13.0" width="916" height="90.7" fill="#F4E6E1"/>
+<line x1="46" x2="962" y1="155.4" y2="155.4" stroke="#D9D2C4" stroke-dasharray="2 4"/>
+<text x="38" y="159" text-anchor="end" class="ax">35</text>
+<line x1="46" x2="962" y1="77.7" y2="77.7" stroke="#D9D2C4" stroke-dasharray="2 4"/>
+<text x="38" y="81" text-anchor="end" class="ax">65</text>
+<text x="962" y="-11" text-anchor="end" class="axdim">难题 65–100</text>
+<text x="962" y="71" text-anchor="end" class="axdim">中档 35–64</text>
+<text x="52" y="238" class="axdim">基础 0–34</text>
+<line x1="47.5" x2="423.5" y1="276" y2="276" stroke="#14120F" stroke-width=".7"/>
+<line x1="47.5" y1="276" x2="47.5" y2="281" stroke="#14120F" stroke-width=".7"/>
+<line x1="423.5" y1="276" x2="423.5" y2="281" stroke="#14120F" stroke-width=".7"/>
+<text x="235.5" y="291" text-anchor="middle" class="grouplab">填空 54 分</text>
+<line x1="426.5" x2="549.9" y1="276" y2="276" stroke="#14120F" stroke-width=".7"/>
+<line x1="426.5" y1="276" x2="426.5" y2="281" stroke="#14120F" stroke-width=".7"/>
+<line x1="549.9" y1="276" x2="549.9" y2="281" stroke="#14120F" stroke-width=".7"/>
+<text x="488.2" y="291" text-anchor="middle" class="grouplab">选择 18 分</text>
+<line x1="552.9" x2="960.5" y1="276" y2="276" stroke="#14120F" stroke-width=".7"/>
+<line x1="552.9" y1="276" x2="552.9" y2="281" stroke="#14120F" stroke-width=".7"/>
+<line x1="960.5" y1="276" x2="960.5" y2="281" stroke="#14120F" stroke-width=".7"/>
+<text x="756.7" y="291" text-anchor="middle" class="grouplab">解答 78 分</text>
+<g class="bar" data-i="0"><rect x="49.0" y="217.5" width="25.6" height="28.5" fill="#B3A996"/></g>
+<g class="bar" data-i="1"><rect x="80.6" y="217.5" width="25.6" height="28.5" fill="#B3A996"/></g>
+<g class="bar" data-i="2"><rect x="112.2" y="217.5" width="25.6" height="28.5" fill="#B3A996"/></g>
+<g class="bar" data-i="3"><rect x="143.8" y="212.3" width="25.6" height="33.7" fill="#B3A996"/></g>
+<g class="bar" data-i="4"><rect x="175.3" y="217.5" width="25.6" height="28.5" fill="#B3A996"/></g>
+<g class="bar" data-i="5"><rect x="206.9" y="212.3" width="25.6" height="33.7" fill="#B3A996"/></g>
+<g class="bar" data-i="6"><rect x="238.5" y="217.5" width="25.6" height="28.5" fill="#B3A996"/></g>
+<g class="bar" data-i="7"><rect x="270.1" y="183.8" width="25.6" height="62.2" fill="#B3A996"/></g>
+<g class="bar" data-i="8"><rect x="301.7" y="168.3" width="25.6" height="77.7" fill="#B3A996"/></g>
+<g class="bar" data-i="9"><rect x="333.3" y="132.0" width="25.6" height="114.0" fill="#3B342B"/></g>
+<g class="bar" data-i="10"><rect x="364.9" y="137.2" width="25.6" height="108.8" fill="#3B342B"/></g>
+<g class="bar" data-i="11"><rect x="396.4" y="82.8" width="25.6" height="163.2" fill="#3B342B"/></g>
+<g class="bar" data-i="12"><rect x="428.0" y="134.6" width="25.6" height="111.4" fill="#3B342B"/></g>
+<g class="bar" data-i="13"><rect x="459.6" y="227.9" width="25.6" height="18.1" fill="#B3A996"/></g>
+<g class="bar" data-i="14"><rect x="491.2" y="178.7" width="25.6" height="67.3" fill="#B3A996"/></g>
+<g class="bar" data-i="15"><rect x="522.8" y="95.8" width="25.6" height="150.2" fill="#3B342B"/></g>
+<g class="bar" data-i="16"><rect x="554.4" y="170.9" width="25.6" height="75.1" fill="#B3A996"/></g>
+<g class="bar" data-i="17"><rect x="586.0" y="189.0" width="25.6" height="57.0" fill="#B3A996"/></g>
+<g class="bar" data-i="18"><rect x="617.6" y="196.8" width="25.6" height="49.2" fill="#B3A996"/></g>
+<g class="bar" data-i="19"><rect x="649.1" y="194.2" width="25.6" height="51.8" fill="#B3A996"/></g>
+<g class="bar" data-i="20"><rect x="680.7" y="124.3" width="25.6" height="121.7" fill="#3B342B"/></g>
+<g class="bar" data-i="21"><rect x="712.3" y="202.0" width="25.6" height="44.0" fill="#B3A996"/></g>
+<g class="bar" data-i="22"><rect x="743.9" y="106.1" width="25.6" height="139.9" fill="#3B342B"/></g>
+<g class="bar" data-i="23"><rect x="775.5" y="191.6" width="25.6" height="54.4" fill="#B3A996"/></g>
+<g class="bar" data-i="24"><rect x="807.1" y="134.6" width="25.6" height="111.4" fill="#3B342B"/></g>
+<g class="bar" data-i="25"><rect x="838.7" y="93.2" width="25.6" height="152.8" fill="#3B342B"/></g>
+<g class="bar" data-i="26"><rect x="870.2" y="217.5" width="25.6" height="28.5" fill="#B3A996"/></g>
+<g class="bar" data-i="27"><rect x="901.8" y="139.8" width="25.6" height="106.2" fill="#3B342B"/></g>
+<g class="bar" data-i="28"><rect x="933.4" y="69.9" width="25.6" height="176.1" fill="#9E3B2E"/></g>
+<text x="61.8" y="259" text-anchor="middle" class="xl">1</text>
+<text x="156.6" y="259" text-anchor="middle" class="xl">4</text>
+<text x="251.3" y="259" text-anchor="middle" class="xl">7</text>
+<text x="346.1" y="259" text-anchor="middle" class="xl">10</text>
+<text x="440.8" y="259" text-anchor="middle" class="xl">13</text>
+<text x="472.4" y="259" text-anchor="middle" class="xl">14</text>
+<text x="504.0" y="259" text-anchor="middle" class="xl">15</text>
+<text x="535.6" y="259" text-anchor="middle" class="xl">16</text>
+<text x="567.2" y="259" text-anchor="middle" class="xl">17(1)</text>
+<text x="598.8" y="259" text-anchor="middle" class="xl">17(2)</text>
+<text x="630.3" y="259" text-anchor="middle" class="xl">17(3)</text>
+<text x="661.9" y="259" text-anchor="middle" class="xl">18(1)</text>
+<text x="693.5" y="259" text-anchor="middle" class="xl">18(2)</text>
+<text x="725.1" y="259" text-anchor="middle" class="xl">19(1)</text>
+<text x="756.7" y="259" text-anchor="middle" class="xl">19(2)</text>
+<text x="788.3" y="259" text-anchor="middle" class="xl">20(1)</text>
+<text x="819.9" y="259" text-anchor="middle" class="xl">20(2)</text>
+<text x="851.4" y="259" text-anchor="middle" class="xl">20(3)</text>
+<text x="883.0" y="259" text-anchor="middle" class="xl">21(1)</text>
+<text x="914.6" y="259" text-anchor="middle" class="xl">21(2)</text>
+<text x="946.2" y="259" text-anchor="middle" class="xl">21(3)</text>
+<line x1="409.2" y1="80.8" x2="409.2" y2="75.8" stroke="#9E3B2E" stroke-width=".7"/>
+<text x="409.2" y="72.8" class="note" text-anchor="middle">集合定义门槛</text>
+<line x1="535.6" y1="93.8" x2="535.6" y2="88.8" stroke="#9E3B2E" stroke-width=".7"/>
+<text x="535.6" y="85.8" class="note" text-anchor="middle">双命题极值</text>
+<line x1="851.4" y1="91.2" x2="851.4" y2="86.2" stroke="#9E3B2E" stroke-width=".7"/>
+<text x="851.4" y="83.2" class="note" text-anchor="middle">定点桥梁</text>
+<line x1="946.2" y1="67.9" x2="946.2" y2="62.9" stroke="#9E3B2E" stroke-width=".7"/>
+<text x="930.0" y="59.9" class="note" text-anchor="middle">压轴证明</text>
+</svg>
+ <p class="cap">1–7 题压在 11–13 的基础平台；第 8、9 题由余弦定理组合、抛物线定义转换抬到 24、30；第 10、11 题升入中档 44、42，第 12 题冲到 63 是填空段高点；第 13 题回落到 43 一线，14 题 7、15 题 26 又回基础，16 题再抬到 58。解答题前段 17(1) 29、17(2) 22、17(3) 19、18(1) 20、19(1) 17、20(1) 21、21(1) 11 都在基础平台；中段 18(2) 47、19(2) 54、20(2) 43、21(2) 41 进入中档，20(3) 59 再抬一档，末问 21(3) 68 收口全卷最高。整段曲线没有连续高压区，压力集中在个别后问。</p>
+</section>
+<section>
+ <div class="sh"><span class="no">03</span><h2>难在第一步，还是难在走远</h2><span class="sub">横轴连续负担 C · 纵轴单步峰值 H · 面积示分值</span></div>
+ <div class="two">
+  <div><svg viewBox="0 0 470 330" class="chart" role="img" aria-label="单步峰值 H 与连续负担 C 的关系"><rect x="42" y="18" width="412" height="266" fill="#FCFAF5"/>
+<line x1="42" x2="454" y1="217.5" y2="217.5" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<line x1="145.0" x2="145.0" y1="18" y2="284" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<text x="35" y="222" text-anchor="end" class="ax">25</text>
+<text x="145.0" y="298" text-anchor="middle" class="ax">25</text>
+<line x1="42" x2="454" y1="151.0" y2="151.0" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<line x1="248.0" x2="248.0" y1="18" y2="284" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<text x="35" y="155" text-anchor="end" class="ax">50</text>
+<text x="248.0" y="298" text-anchor="middle" class="ax">50</text>
+<line x1="42" x2="454" y1="84.5" y2="84.5" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<line x1="351.0" x2="351.0" y1="18" y2="284" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<text x="35" y="88" text-anchor="end" class="ax">75</text>
+<text x="351.0" y="298" text-anchor="middle" class="ax">75</text>
+<line x1="42" x2="454" y1="18.0" y2="18.0" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<line x1="454.0" x2="454.0" y1="18" y2="284" stroke="#D9D2C4" stroke-dasharray="1 4"/>
+<text x="35" y="22" text-anchor="end" class="ax">100</text>
+<text x="454.0" y="298" text-anchor="middle" class="ax">100</text>
+<text x="248.0" y="322" text-anchor="middle" class="axlab">连续负担 C →</text>
+<text transform="translate(14,151.0) rotate(-90)" text-anchor="middle" class="axlab">单步峰值 H →</text>
+<g class="dot" data-i="0"><circle cx="66.7" cy="230.8" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="1"><circle cx="66.7" cy="230.8" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="2"><circle cx="66.7" cy="230.8" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="3"><circle cx="70.8" cy="222.8" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="4"><circle cx="66.7" cy="230.8" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="5"><circle cx="66.7" cy="230.8" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="6"><circle cx="66.7" cy="230.8" r="6.5" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="7"><circle cx="99.7" cy="204.2" r="6.5" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="8"><circle cx="145.0" cy="204.2" r="6.5" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="9"><circle cx="178.0" cy="151.0" r="6.5" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="10"><circle cx="210.9" cy="169.6" r="6.5" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="11"><circle cx="252.1" cy="111.1" r="6.5" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="12"><circle cx="157.4" cy="137.7" r="6.1" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="13"><circle cx="58.5" cy="249.4" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="14"><circle cx="120.3" cy="204.2" r="6.5" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="15"><circle cx="198.6" cy="89.8" r="6.5" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="16"><circle cx="116.2" cy="182.9" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="17"><circle cx="99.7" cy="204.2" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="18"><circle cx="107.9" cy="204.2" r="6.9" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="19"><circle cx="120.3" cy="204.2" r="6.9" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="20"><circle cx="190.3" cy="137.7" r="7.8" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="21"><circle cx="120.3" cy="222.8" r="6.9" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="22"><circle cx="223.3" cy="116.4" r="7.8" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="23"><circle cx="103.8" cy="190.9" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="24"><circle cx="198.6" cy="156.3" r="6.9" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="25"><circle cx="227.4" cy="111.1" r="7.8" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="26"><circle cx="66.7" cy="230.8" r="6.1" fill="#B3A996" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="27"><circle cx="157.4" cy="156.3" r="6.9" fill="#3B342B" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<g class="dot" data-i="28"><circle cx="227.4" cy="71.2" r="7.8" fill="#9E3B2E" fill-opacity=".82" stroke="#14120F" stroke-width=".5"/></g>
+<text x="239.4" y="67.2" class="dotlab">21(3)</text>
+<text x="264.1" y="107.1" class="dotlab">12</text>
+<text x="239.4" y="107.1" class="dotlab">20(3)</text>
+<text x="210.6" y="85.8" class="dotlab">16</text>
+<text x="235.3" y="112.4" class="dotlab">19(2)</text></svg>
+<p class="cap">横轴是连续负担 C、纵轴是单步峰值 H：H 高 C 短是单点突破型，H、C 都高是走远型。21(3) H80、C45 与 12 题 H65、C51 两项都高，既要单点突破又要把链条走完；20(3) H65、C45、19(2) H63、C44 同样偏走远；16 题 H73、C38 峰值突出而链条居中，属单点突破；11 题 H43、C41 峰值不高但链条偏长。左下送分位是 1、2、3、5、7、14、21(1) 一带，单步峰值不超过 20、链条负担不超过 6。</p></div>
+  <div><svg viewBox="0 0 300 300" class="chart" role="img" aria-label="六维峰值画像"><polygon points="150.0,126.0 172.5,139.0 172.5,165.0 150.0,178.0 127.5,165.0 127.5,139.0" fill="none" stroke="#D9D2C4" stroke-width=".5"/>
+<polygon points="150.0,100.0 195.0,126.0 195.0,178.0 150.0,204.0 105.0,178.0 105.0,126.0" fill="none" stroke="#D9D2C4" stroke-width=".5"/>
+<polygon points="150.0,74.0 217.5,113.0 217.5,191.0 150.0,230.0 82.5,191.0 82.5,113.0" fill="none" stroke="#D9D2C4" stroke-width=".5"/>
+<polygon points="150.0,48.0 240.1,100.0 240.1,204.0 150.0,256.0 59.9,204.0 59.9,100.0" fill="none" stroke="#D9D2C4" stroke-width=".5"/>
+<line x1="150" y1="152" x2="150.0" y2="48.0" stroke="#D9D2C4" stroke-width=".5"/>
+<line x1="150" y1="152" x2="240.1" y2="100.0" stroke="#D9D2C4" stroke-width=".5"/>
+<line x1="150" y1="152" x2="240.1" y2="204.0" stroke="#D9D2C4" stroke-width=".5"/>
+<line x1="150" y1="152" x2="150.0" y2="256.0" stroke="#D9D2C4" stroke-width=".5"/>
+<line x1="150" y1="152" x2="59.9" y2="204.0" stroke="#D9D2C4" stroke-width=".5"/>
+<line x1="150" y1="152" x2="59.9" y2="100.0" stroke="#D9D2C4" stroke-width=".5"/>
+<polygon points="150.0,107.2 210.6,117.0 185.7,172.6 150.0,169.9 122.0,168.1 132.9,142.1" fill="#9E3B2E" fill-opacity=".16" stroke="#9E3B2E" stroke-width="1.1"/>
+<circle cx="150.0" cy="107.2" r="2.2" fill="#9E3B2E"/>
+<text x="150.0" y="26.2" text-anchor="middle" class="rl">知识识别</text>
+<text x="150.0" y="37.2" text-anchor="middle" class="rv">0.86</text>
+<circle cx="210.6" cy="117.0" r="2.2" fill="#9E3B2E"/>
+<text x="265.0" y="89.1" text-anchor="middle" class="rl">条件推理</text>
+<text x="265.0" y="100.1" text-anchor="middle" class="rv">1.34</text>
+<circle cx="185.7" cy="172.6" r="2.2" fill="#9E3B2E"/>
+<text x="265.0" y="214.9" text-anchor="middle" class="rl">运算负荷</text>
+<text x="265.0" y="225.9" text-anchor="middle" class="rv">0.79</text>
+<circle cx="150.0" cy="169.9" r="2.2" fill="#9E3B2E"/>
+<text x="150.0" y="277.8" text-anchor="middle" class="rl">表征转换</text>
+<text x="150.0" y="288.8" text-anchor="middle" class="rv">0.34</text>
+<circle cx="122.0" cy="168.1" r="2.2" fill="#9E3B2E"/>
+<text x="35.0" y="214.9" text-anchor="middle" class="rl">参数边界</text>
+<text x="35.0" y="225.9" text-anchor="middle" class="rv">0.62</text>
+<circle cx="132.9" cy="142.1" r="2.2" fill="#9E3B2E"/>
+<text x="35.0" y="89.1" text-anchor="middle" class="rl">知识交汇</text>
+<text x="35.0" y="100.1" text-anchor="middle" class="rv">0.38</text></svg>
+<p class="cap">六维峰值：条件推理 R 1.34 为最支柱，知识识别 K 0.86、运算负荷 A 0.79 次之，参数边界 P 0.62 居中，知识交汇 I 0.38、表征转换 V 0.34 最轻。这套卷主要吃条件翻译和推理链条，不靠不同模块在同一关键推理里深度耦合，算力压力有限。</p></div>
+ </div>
+</section>
+<section>
+ <div class="sh"><span class="no">04</span><h2>模块热度</h2><span class="sub">平均规则指数 · 按难度降序</span></div>
+<svg viewBox="0 0 560 348" class="chart" role="img" aria-label="模块平均难度">
+<text x="0" y="18" class="ml">数列</text>
+<rect x="136" y="10" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="10" width="106.8" height="5" fill="#14120F"/>
+<text x="388" y="18" class="mv" text-anchor="start">44.5</text>
+<text x="540" y="18" text-anchor="end" class="md">2 问 · 10 分</text>
+<text x="0" y="48" class="ml">解析几何</text>
+<rect x="136" y="40" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="40" width="101.3" height="5" fill="#14120F"/>
+<text x="388" y="48" class="mv" text-anchor="start">42.2</text>
+<text x="540" y="48" text-anchor="end" class="md">5 问 · 28 分</text>
+<text x="0" y="78" class="ml">函数</text>
+<rect x="136" y="70" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="70" width="87.6" height="5" fill="#14120F"/>
+<text x="388" y="78" class="mv" text-anchor="start">36.5</text>
+<text x="540" y="78" text-anchor="end" class="md">6 问 · 32 分</text>
+<text x="0" y="108" class="ml">立体几何</text>
+<rect x="136" y="100" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="100" width="75.0" height="5" fill="#B3A996"/>
+<text x="388" y="108" class="mv" text-anchor="start">31.2</text>
+<text x="540" y="108" text-anchor="end" class="md">4 问 · 23 分</text>
+<text x="0" y="138" class="ml">三角</text>
+<rect x="136" y="130" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="130" width="72.8" height="5" fill="#B3A996"/>
+<text x="388" y="138" class="mv" text-anchor="start">30.3</text>
+<text x="540" y="138" text-anchor="end" class="md">3 问 · 19 分</text>
+<text x="0" y="168" class="ml">统计</text>
+<rect x="136" y="160" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="160" width="69.6" height="5" fill="#B3A996"/>
+<text x="388" y="168" class="mv" text-anchor="start">29.0</text>
+<text x="540" y="168" text-anchor="end" class="md">1 问 · 4 分</text>
+<text x="0" y="198" class="ml">概率</text>
+<rect x="136" y="190" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="190" width="38.4" height="5" fill="#B3A996"/>
+<text x="388" y="198" class="mv" text-anchor="start">16.0</text>
+<text x="540" y="198" text-anchor="end" class="md">3 问 · 14 分</text>
+<text x="0" y="228" class="ml">不等式</text>
+<rect x="136" y="220" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="220" width="28.8" height="5" fill="#B3A996"/>
+<text x="388" y="228" class="mv" text-anchor="start">12.0</text>
+<text x="540" y="228" text-anchor="end" class="md">2 问 · 8 分</text>
+<text x="0" y="258" class="ml">集合</text>
+<rect x="136" y="250" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="250" width="26.4" height="5" fill="#B3A996"/>
+<text x="388" y="258" class="mv" text-anchor="start">11.0</text>
+<text x="540" y="258" text-anchor="end" class="md">1 问 · 4 分</text>
+<text x="0" y="288" class="ml">复数</text>
+<rect x="136" y="280" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="280" width="26.4" height="5" fill="#B3A996"/>
+<text x="388" y="288" class="mv" text-anchor="start">11.0</text>
+<text x="540" y="288" text-anchor="end" class="md">1 问 · 4 分</text>
+<text x="0" y="318" class="ml">计数</text>
+<rect x="136" y="310" width="240" height="5" fill="#EFE9DC"/>
+<rect x="136" y="310" width="26.4" height="5" fill="#B3A996"/>
+<text x="388" y="318" class="mv" text-anchor="start">11.0</text>
+<text x="540" y="318" text-anchor="end" class="md">1 问 · 4 分</text>
+</svg>
+ <p class="cap">按模块平均规则指数降序：数列 2 问 10 分、均值 44.5，样本小、被第 12 题拉高；解析几何 5 问 28 分、均值 42.2，是成规模模块里最高；函数 6 问 32 分、均值 36.5；立体几何 4 问 23 分、均值 31.2；三角 3 问 19 分、均值 30.3；统计 1 问 4 分、均值 29.0，样本不足不下结论；概率 3 问 14 分、均值 16.0，集中在基础档。</p>
+</section>
+<section>
+ <div class="sh"><span class="no">05</span><h2>讲评优先级</h2><span class="sub">按 D 降序取前六 · 附 B 与返工风险</span></div>
+ <ol class="prio">
+<li><span class="idx">01</span><div><div class="pt"><b><a href="#q21">21(3)</a></b>　D 68 · B 3 · 难题 · 8 分</div><div class="pd">反证+积分估值压出 f′≤0，再传递到 f 严格递减</div><div class="pj">漏掉 f′ 不恒零这一步，或把 f′ 递减直接当成 f 递减</div></div></li>
+<li><span class="idx">02</span><div><div class="pt"><b><a href="#q12">12</a></b>　D 63 · B 3 · 中档 · 5 分</div><div class="pd">两个存在量词集合先翻译成与最大值 M 的关系</div><div class="pj">量词方向弄反，要到端点检验才暴露</div></div></li>
+<li><span class="idx">03</span><div><div class="pt"><b><a href="#q20">20(3)</a></b>　D 59 · B 3 · 中档 · 8 分</div><div class="pd">两角相等转斜率和为零，再由含 m 恒成立定定点</div><div class="pj">斜率不存在特例与恒成立系数边界易漏</div></div></li>
+<li><span class="idx">04</span><div><div class="pt"><b><a href="#q16">16</a></b>　D 58 · B 2 · 中档 · 5 分</div><div class="pd">全称/存在量词转距离极值不等式，分别定位最近点</div><div class="pj">最近点取在顶点还是边点易判错</div></div></li>
+<li><span class="idx">05</span><div><div class="pt"><b><a href="#q19">19(2)</a></b>　D 54 · B 2 · 中档 · 8 分</div><div class="pd">先由线面角反解高 h，再算二面角并定锐钝</div><div class="pj">线面角正弦余弦混淆、法向量方向错</div></div></li>
+<li><span class="idx">06</span><div><div class="pt"><b><a href="#q18">18(2)</a></b>　D 47 · B 2 · 中档 · 8 分</div><div class="pd">严格增转导数区间不越过正弦单调边界</div><div class="pj">端点导数为零是否破坏严格增判断易错</div></div></li>
+</ol>
+ <p class="cap">B 为 3 的三问——12、20(3)、21(3)——都属于题面没有给出中间桥梁、需自己找到等价转化的门槛：12 是集合关系与最大值的等价判据，20(3) 是角相等与斜率相反数的等价，21(3) 是反证加估值压出导数符号。B 为 2 的中档问入口留有局部线索，但走完链条仍需多步。</p>
+</section>
+<section>
+ <div class="sh"><span class="no">06</span><h2>逐小问明细</h2><span class="sub">题号可跳本页对应一题 · 点击行展开步骤与六维</span></div>
+ <div class="filters"><button class="on" data-f="all">全部 29</button><button data-f="b0">基础 18</button><button data-f="b1">中档 10</button><button data-f="b2">难题 1</button><button data-f="hi">B≥2</button></div>
+ <div class="tbox"><table id="t"><thead><tr><th>题</th><th>型</th><th>分</th><th>D</th><th>档</th><th>B</th><th>H</th><th>C</th><th>T</th><th>主模块</th><th>关键卡点</th></tr></thead>
+ <tbody><tr class="row" data-i="0"><td class="qid"><a class="qlink" href="#q1">1</a></td><td>填空</td><td class="num">4</td><td class="num d"><span class="dval">11</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">20</td><td class="num">6</td><td class="num">0</td><td class="mod">集合</td><td class="hint">由交集元素归属直接读数，无额外构造</td></tr>
+<tr class="detail" data-i="0"><td colspan="11"><div class="dwrap"><div class="dhead">A∩B={3} 时求 m　答案：3</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">由交集元素归属 3∈B，读得 m=3，回代核验 B={3,4}</td><td class="num">0.20</td><td class="dim">R1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="1"><td class="qid"><a class="qlink" href="#q2">2</a></td><td>填空</td><td class="num">4</td><td class="num d"><span class="dval">11</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">20</td><td class="num">6</td><td class="num">0</td><td class="mod">不等式</td><td class="hint">分式不等式按符号法则同解变形</td></tr>
+<tr class="detail" data-i="1"><td colspan="11"><div class="dwrap"><div class="dhead">分式不等式 (x−1)/(x+2)&lt;0 的解集　答案：(−2,1)</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">分子分母异号等价于 (x−1)(x+2)&lt;0，解两根之间并排除 x=−2</td><td class="num">0.20</td><td class="dim">R1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="2"><td class="qid"><a class="qlink" href="#q3">3</a></td><td>填空</td><td class="num">4</td><td class="num d"><span class="dval">11</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">20</td><td class="num">6</td><td class="num">0</td><td class="mod">复数</td><td class="hint">复数四则运算后求模</td></tr>
+<tr class="detail" data-i="2"><td colspan="11"><div class="dwrap"><div class="dhead">z/(3+i)=i 时求 |z|　答案：√10</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">z=i(3+i)=−1+3i，再求模 |z|=√(1+9)</td><td class="num">0.20</td><td class="dim">R1 A1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="3"><td class="qid"><a class="qlink" href="#q4">4</a></td><td>填空</td><td class="num">4</td><td class="num d"><span class="dval">13</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">23</td><td class="num">7</td><td class="num">0</td><td class="mod">函数</td><td class="hint">偶函数奇次项系数为零</td></tr>
+<tr class="detail" data-i="3"><td colspan="11"><div class="dwrap"><div class="dhead">f(x)=(a−1)x²+2ax−1 为偶函数时求 a　答案：0</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">由 f(−x)=f(x) 得 −4ax=0 对任意 x 成立，故 a=0</td><td class="num">0.23</td><td class="dim">K1 R1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="4"><td class="qid"><a class="qlink" href="#q5">5</a></td><td>填空</td><td class="num">4</td><td class="num d"><span class="dval">11</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">20</td><td class="num">6</td><td class="num">0</td><td class="mod">计数</td><td class="hint">通项定位指定项并算组合数系数</td></tr>
+<tr class="detail" data-i="4"><td colspan="11"><div class="dwrap"><div class="dhead">(2x+1)^4 展开式中 x² 项系数　答案：24</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">通项 C₄ᵏ(2x)^k，取 k=2 得 C₄²·2²=24</td><td class="num">0.20</td><td class="dim">R1 A1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="5"><td class="qid"><a class="qlink" href="#q6">6</a></td><td>填空</td><td class="num">4</td><td class="num d"><span class="dval">13</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">20</td><td class="num">6</td><td class="num">10</td><td class="mod">不等式</td><td class="hint">均值不等式放缩并核验取等条件</td></tr>
+<tr class="detail" data-i="5"><td colspan="11"><div class="dwrap"><div class="dhead">ab=1, a,b&gt;0 时 a+3b 的最小值　答案：2√3</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">a+3b≥2√(3ab)=2√3，核验取等 a=3b</td><td class="num">0.20</td><td class="dim">R1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="6"><td class="qid"><a class="qlink" href="#q7">7</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">11</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">20</td><td class="num">6</td><td class="num">0</td><td class="mod">立体几何</td><td class="hint">由表面积求半径再求体积</td></tr>
+<tr class="detail" data-i="6"><td colspan="11"><div class="dwrap"><div class="dhead">表面积 16π 的球体积　答案：32π/3</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">由 4πr²=16π 得 r=2，再 V=4/3πr³</td><td class="num">0.20</td><td class="dim">R1 A1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="7"><td class="qid"><a class="qlink" href="#q8">8</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">24</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">30</td><td class="num">14</td><td class="num">30</td><td class="mod">三角</td><td class="hint">余弦定理定边，负根舍去后面积公式收尾</td></tr>
+<tr class="detail" data-i="7"><td colspan="11"><div class="dwrap"><div class="dhead">b=1,c=√3,C=2π/3 时三角形面积　答案：√3/4</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">余弦定理 c²=a²+b²−2ab cos C 得 a²+a−2=0，舍去 a=−2</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">面积 S=1/2 ab sin C 代入得 √3/4</td><td class="num">0.12</td><td class="dim">R1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="8"><td class="qid"><a class="qlink" href="#q9">9</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">30</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">30</td><td class="num">25</td><td class="num">40</td><td class="mod">解析几何</td><td class="hint">准线距离转焦半径，再核验等号可取</td></tr>
+<tr class="detail" data-i="8"><td colspan="11"><div class="dwrap"><div class="dhead">抛物线上动点到两直线距离之和的最小值　答案：3√2</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">识别 l₂:x=−1 为准线，点到准线距离转为焦半径 |PF|，F(1,0)</td><td class="num">0.30</td><td class="dim">K1 R1 V1</td></tr><tr><td class="s1">S2</td><td class="s2">|PF|+d₁≥d(F,l₁)，点到直线距离得 6/√2=3√2</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S3</td><td class="s2">核验过 F 垂直 l₁ 的直线与抛物线交点落在 F 与 l₁ 之间，等号可取</td><td class="num">0.20</td><td class="dim">R1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="9"><td class="qid"><a class="qlink" href="#q10">10</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">44</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">50</td><td class="num">33</td><td class="num">50</td><td class="mod">函数</td><td class="hint">两支上界与已取最值比较后解参数范围</td></tr>
+<tr class="detail" data-i="9"><td colspan="11"><div class="dwrap"><div class="dhead">分段函数存在最大值时求 a 的范围　答案：[√3,+∞)</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">先排除 a≤0：此时 −ax+3 斜率非负，x→+∞ 无上界</td><td class="num">0.30</td><td class="dim">K1 R1 P1</td></tr><tr><td class="s1">S2</td><td class="s2">a&gt;0 时右支上确界 3−a²，左支已取到最大值 0；比较两支上界</td><td class="num">0.50</td><td class="dim">K1 R2 A1 P1</td></tr><tr><td class="s1">S3</td><td class="s2">由 3−a²≤0 得 a≥√3，核验端点 a=√3 时最大值 0 在 x=0 取得</td><td class="num">0.28</td><td class="dim">R1 A1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="10"><td class="qid"><a class="qlink" href="#q11">11</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">42</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">43</td><td class="num">41</td><td class="num">40</td><td class="mod">函数</td><td class="hint">产量、价格、环境成本归并为收益函数，极值点反解参数</td></tr>
+<tr class="detail" data-i="10"><td colspan="11"><div class="dwrap"><div class="dhead">施肥收益最大时求每亩增加收益　答案：740</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">由 x=15 时 Δy=255 解出 m=75</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">归并产量、售价、氮肥价、环境成本写出 g(x)=3Δy−2x−tx² 并整理</td><td class="num">0.42</td><td class="dim">K1 R1 A1 V1 I1</td></tr><tr><td class="s1">S3</td><td class="s2">求导 g′(x)=58−3x²/25−2tx，由最大值点 x=20 定 t=1/4</td><td class="num">0.38</td><td class="dim">K1 R1 A1 P1</td></tr><tr><td class="s1">S4</td><td class="s2">代回 g(20)=1160−320−100=740，并复核 g″&lt;0 单峰</td><td class="num">0.28</td><td class="dim">R1 A1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="11"><td class="qid"><a class="qlink" href="#q12">12</a></td><td>填空</td><td class="num">5</td><td class="num d"><span class="dval">63</span></td><td><span class="band b1">中档</span></td><td class="num">3</td><td class="num">65</td><td class="num">51</td><td class="num">80</td><td class="mod">数列</td><td class="hint">两个存在量词集合先翻译成与最大值 M 的关系</td></tr>
+<tr class="detail" data-i="11"><td colspan="11"><div class="dwrap"><div class="dhead">P⊆Q 时 φ 的取值范围　答案：[0, π/3]</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">周期 6 下翻译：n∈P 等价 a_n≠M；n∈Q 等价 a_n≠M 且 M 已在前面出现</td><td class="num">0.65</td><td class="dim">K2 R2 V1 P1 I1</td></tr><tr><td class="s1">S2</td><td class="s2">由 P⊆Q 推出：凡非最大值项前面都出现过最大值，即首项 a₁ 本身为 M</td><td class="num">0.42</td><td class="dim">K1 R2 P1</td></tr><tr><td class="s1">S3</td><td class="s2">单位圆上间隔 π/3 的六点纵坐标比较，sin θ 最大对应 θ∈[π/3,2π/3]</td><td class="num">0.62</td><td class="dim">K1 R2 A1 V1 P1 I1</td></tr><tr><td class="s1">S4</td><td class="s2">代回 φ=0、φ=π/3 两个端点，核验首项均为最大值</td><td class="num">0.20</td><td class="dim">R1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="12"><td class="qid"><a class="qlink" href="#q13">13</a></td><td>选择</td><td class="num">4</td><td class="num d"><span class="dval">43</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">55</td><td class="num">28</td><td class="num">40</td><td class="mod">立体几何</td><td class="hint">区分直线平行于平面与落在平面内，逐一筛除</td></tr>
+<tr class="detail" data-i="12"><td colspan="11"><div class="dwrap"><div class="dhead">正方体中与平面 ACD₁ 平行的顶点直线条数　答案：3 条（C）</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">建系求平面 ACD₁ 法向量 n=(1,−1,1)</td><td class="num">0.38</td><td class="dim">K1 R1 A1 V1</td></tr><tr><td class="s1">S2</td><td class="s2">方向向量点积为零筛出 6 条，再排除两端点同在面内的 3 条，余 3 条</td><td class="num">0.55</td><td class="dim">K1 R2 A1 P1 I1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="13"><td class="qid"><a class="qlink" href="#q14">14</a></td><td>选择</td><td class="num">4</td><td class="num d"><span class="dval">7</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">13</td><td class="num">4</td><td class="num">0</td><td class="mod">概率</td><td class="hint">对立事件与事件并的直接对应</td></tr>
+<tr class="detail" data-i="13"><td colspan="11"><div class="dwrap"><div class="dhead">1−P(Ā∩B̄) 对应哪个事件　答案：B（至少有一个发生）</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">Ā∩B̄ 为都不发生，其对立事件为 A∪B，故 1−P(Ā∩B̄)=P(A∪B)</td><td class="num">0.12</td><td class="dim">R1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="14"><td class="qid"><a class="qlink" href="#q15">15</a></td><td>选择</td><td class="num">5</td><td class="num d"><span class="dval">26</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">30</td><td class="num">19</td><td class="num">30</td><td class="mod">数列</td><td class="hint">通项比较证充分性，反例否定必要性</td></tr>
+<tr class="detail" data-i="14"><td colspan="11"><div class="dwrap"><div class="dhead">「互反」是「d₁=−d₂」的什么条件　答案：A（充分非必要）</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">互反时 a_n+b_n=0 对一切 n 成立，取 n=1,2 得 a₁=−b₁ 且 d₁=−d₂</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">仅 d₁=−d₂ 时 a_n+b_n=a₁+b₁，首项和非零即非互反，举反例</td><td class="num">0.30</td><td class="dim">K1 R1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="15"><td class="qid"><a class="qlink" href="#q16">16</a></td><td>选择</td><td class="num">5</td><td class="num d"><span class="dval">58</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">73</td><td class="num">38</td><td class="num">60</td><td class="mod">解析几何</td><td class="hint">全称/存在量词转距离极值不等式，分别定位最近点</td></tr>
+<tr class="detail" data-i="15"><td colspan="11"><div class="dwrap"><div class="dhead">圆与正方形两命题的真假　答案：D（两命题均真）</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">①圆上到 P 最近距离 R−|OP|，正方形内最远为顶点 √2/2 a，得 a/R≤√2/2</td><td class="num">0.65</td><td class="dim">K2 R2 V1 P1 I1</td></tr><tr><td class="s1">S2</td><td class="s2">②对称性取第一象限，距离在 θ=0 最大 R−a/2，得 a≥R；结合 0&lt;a&lt;√2R</td><td class="num">0.72</td><td class="dim">K2 R2 A1 V1 P1 I1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="16"><td class="qid"><a class="qlink" href="#q17">17(1)</a></td><td>解答</td><td class="num">4</td><td class="num d"><span class="dval">29</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">38</td><td class="num">18</td><td class="num">30</td><td class="mod">统计</td><td class="hint">百分位数位置规则：整数位置取两项平均</td></tr>
+<tr class="detail" data-i="16"><td colspan="11"><div class="dwrap"><div class="dhead">12 个数据的极差与第 75 百分位数　答案：极差 175.5；百分位数 147.35</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">12 个降水量从小到大排列</td><td class="num">0.20</td><td class="dim">R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">极差 225.9−50.4；12×75%=9 为整数，取第 9、10 项平均 147.35</td><td class="num">0.38</td><td class="dim">K1 R1 A1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="17"><td class="qid"><a class="qlink" href="#q17">17(2)</a></td><td>解答</td><td class="num">4</td><td class="num d"><span class="dval">22</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">30</td><td class="num">14</td><td class="num">20</td><td class="mod">概率</td><td class="hint">分子分类相乘，分母为总抽法</td></tr>
+<tr class="detail" data-i="17"><td colspan="11"><div class="dwrap"><div class="dhead">不放回抽 3 个月恰有一个丰水月的概率　答案：28/55</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">数出丰水月 4 个（6,7,8,9 月），其余 8 个</td><td class="num">0.12</td><td class="dim">R1</td></tr><tr><td class="s1">S2</td><td class="s2">P=C₄¹C₈²/C₁₂³=4×28/220=28/55</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="18"><td class="qid"><a class="qlink" href="#q17">17(3)</a></td><td>解答</td><td class="num">6</td><td class="num d"><span class="dval">19</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">30</td><td class="num">16</td><td class="num">0</td><td class="mod">概率</td><td class="hint">独立性判据比较，丰水月集合沿用 (2)</td></tr>
+<tr class="detail" data-i="18"><td colspan="11"><div class="dwrap"><div class="dhead">判断事件 A（丰水月）与 B（汛期）是否独立　答案：不相互独立</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">算 P(A)=4/12，P(B)=6/12，P(AB)=4/12（丰水月集合沿用 (2)）</td><td class="num">0.20</td><td class="dim">R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">比较 P(A)P(B)=1/6 与 P(AB)=1/3，不相等，故不独立</td><td class="num">0.30</td><td class="dim">K1 R1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="19"><td class="qid"><a class="qlink" href="#q18">18(1)</a></td><td>解答</td><td class="num">6</td><td class="num d"><span class="dval">20</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">30</td><td class="num">19</td><td class="num">0</td><td class="mod">三角</td><td class="hint">向量平行条件转三角比，二倍角公式求值</td></tr>
+<tr class="detail" data-i="19"><td colspan="11"><div class="dwrap"><div class="dhead">a∥b 时求 tan 2x　答案：√3</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">平行条件 cos x=√3 sin x，得 tan x=√3/3</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">二倍角公式 tan2x=2tan x/(1−tan²x)=√3</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="20"><td class="qid"><a class="qlink" href="#q18">18(2)</a></td><td>解答</td><td class="num">8</td><td class="num d"><span class="dval">47</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">55</td><td class="num">36</td><td class="num">50</td><td class="mod">三角</td><td class="hint">严格增转导数区间不越过正弦单调边界</td></tr>
+<tr class="detail" data-i="20"><td colspan="11"><div class="dwrap"><div class="dhead">g(x) 在 [0,π/4] 严格增时 ω 的最大值　答案：2/3</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">数量积结合二倍角化简 f(x)=sin(2x+π/6)+5/2</td><td class="num">0.55</td><td class="dim">K1 R2 A1 V1 I1</td></tr><tr><td class="s1">S2</td><td class="s2">g′(x)≥0 且自变量区间含于正弦递增区间 [−π/2,π/2]</td><td class="num">0.42</td><td class="dim">K1 R2 P1</td></tr><tr><td class="s1">S3</td><td class="s2">由 ωπ/2+π/6≤π/2 解 ω≤2/3，核验端点导数为零仍严格增</td><td class="num">0.28</td><td class="dim">R1 A1 P1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="21"><td class="qid"><a class="qlink" href="#q19">19(1)</a></td><td>解答</td><td class="num">6</td><td class="num d"><span class="dval">17</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">23</td><td class="num">19</td><td class="num">0</td><td class="mod">立体几何</td><td class="hint">底面中线与锥高分别垂直 AB，归并到判定定理</td></tr>
+<tr class="detail" data-i="21"><td colspan="11"><div class="dwrap"><div class="dhead">求证 AB⊥平面 POM　答案：证明见解析</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">OA=OB，M 为 AB 中点，故 OM⊥AB</td><td class="num">0.23</td><td class="dim">K1 R1</td></tr><tr><td class="s1">S2</td><td class="s2">PO⊥底面，AB⊂底面，故 PO⊥AB</td><td class="num">0.12</td><td class="dim">R1</td></tr><tr><td class="s1">S3</td><td class="s2">OM∩PO=O 且均在平面 POM 内，由判定定理 AB⊥平面 POM</td><td class="num">0.23</td><td class="dim">K1 R1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="22"><td class="qid"><a class="qlink" href="#q19">19(2)</a></td><td>解答</td><td class="num">8</td><td class="num d"><span class="dval">54</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">63</td><td class="num">44</td><td class="num">50</td><td class="mod">立体几何</td><td class="hint">先由线面角反解高 h，再算二面角并定锐钝</td></tr>
+<tr class="detail" data-i="22"><td colspan="11"><div class="dwrap"><div class="dhead">OM 与平面 PAB 成 45° 时求二面角 M−PB−O　答案：60°</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">建系设 OP=h，写各点坐标，求平面 PAB 法向量 n=(2h,2h,4)</td><td class="num">0.38</td><td class="dim">K1 R1 A1 V1</td></tr><tr><td class="s1">S2</td><td class="s2">线面角 45° 正弦公式列方程，平方整理得 h=√2</td><td class="num">0.55</td><td class="dim">K1 R2 A1 P1 I1</td></tr><tr><td class="s1">S3</td><td class="s2">求平面 MPB 法向量 n₂，算余弦得 1/2，二面角为锐角取 60°</td><td class="num">0.62</td><td class="dim">K1 R2 A1 V1 P1 I1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="23"><td class="qid"><a class="qlink" href="#q20">20(1)</a></td><td>解答</td><td class="num">4</td><td class="num d"><span class="dval">21</span></td><td><span class="band b0">基础</span></td><td class="num">1</td><td class="num">35</td><td class="num">15</td><td class="num">0</td><td class="mod">解析几何</td><td class="hint">椭圆定义把等边三角形焦半径转成 2a</td></tr>
+<tr class="detail" data-i="23"><td colspan="11"><div class="dwrap"><div class="dhead">求椭圆 Γ 的标准方程　答案：x²/4+y²/3=1</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">焦距 2 得 c=1；等边三角形焦半径各为 2，椭圆定义 2a=4</td><td class="num">0.35</td><td class="dim">K1 R1 A1 I1</td></tr><tr><td class="s1">S2</td><td class="s2">b²=a²−c²=3，写出标准方程</td><td class="num">0.12</td><td class="dim">R1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="24"><td class="qid"><a class="qlink" href="#q20">20(2)</a></td><td>解答</td><td class="num">6</td><td class="num d"><span class="dval">43</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">48</td><td class="num">38</td><td class="num">40</td><td class="mod">解析几何</td><td class="hint">面积式与余弦定理联立，相除消 pq 求角</td></tr>
+<tr class="detail" data-i="24"><td colspan="11"><div class="dwrap"><div class="dhead">面积给定求 ∠F₁MF₂ 的余弦值　答案：11/21</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">设 p=|MF₁|,q=|MF₂|，p+q=4；面积式 pq sin θ=3√5/2</td><td class="num">0.42</td><td class="dim">K1 R1 A1 V1 I1</td></tr><tr><td class="s1">S2</td><td class="s2">余弦定理 4=(p+q)²−2pq(1+cosθ)，得 pq(1+cosθ)=6</td><td class="num">0.47</td><td class="dim">K1 R2 A1 I1</td></tr><tr><td class="s1">S3</td><td class="s2">两式相除得 tan(θ/2)=√5/4，半角公式求 cosθ=11/21</td><td class="num">0.42</td><td class="dim">K1 R2 A1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="25"><td class="qid"><a class="qlink" href="#q20">20(3)</a></td><td>解答</td><td class="num">8</td><td class="num d"><span class="dval">59</span></td><td><span class="band b1">中档</span></td><td class="num">3</td><td class="num">65</td><td class="num">45</td><td class="num">70</td><td class="mod">解析几何</td><td class="hint">两角相等转斜率和为零，含 m 恒成立定定点</td></tr>
+<tr class="detail" data-i="25"><td colspan="11"><div class="dwrap"><div class="dhead">x 轴上是否存在定点 P 使 ∠F₁PA=∠F₁PB　答案：存在，P(4,0)</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">P、F₁ 同在 x 轴，两角相等等价于 PA、PB 关于 x 轴对称，即 k_PA+k_PB=0</td><td class="num">0.65</td><td class="dim">K2 R2 V1 P1 I1</td></tr><tr><td class="s1">S2</td><td class="s2">设 l:x=my+1 联立椭圆，韦达写 y₁+y₂、y₁y₂</td><td class="num">0.35</td><td class="dim">K1 R1 A1 I1</td></tr><tr><td class="s1">S3</td><td class="s2">代入斜率和为零整理出含 m 的恒等式，令各系数为零得 t=4</td><td class="num">0.65</td><td class="dim">K2 R2 A1 P1 I1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="26"><td class="qid"><a class="qlink" href="#q21">21(1)</a></td><td>解答</td><td class="num">4</td><td class="num d"><span class="dval">11</span></td><td><span class="band b0">基础</span></td><td class="num">0</td><td class="num">20</td><td class="num">6</td><td class="num">0</td><td class="mod">函数</td><td class="hint">代定义作差，符号由定义域直接判定</td></tr>
+<tr class="detail" data-i="26"><td colspan="11"><div class="dwrap"><div class="dhead">判断 f(x)=x²−3x，D=(0,+∞)，A={3} 是否具性质 A　答案：具有性质 A</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">代定义 f(x+3)−f(x)=6x&gt;0 对任意 x&gt;0 成立</td><td class="num">0.20</td><td class="dim">R1 A1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="27"><td class="qid"><a class="qlink" href="#q21">21(2)</a></td><td>解答</td><td class="num">6</td><td class="num d"><span class="dval">41</span></td><td><span class="band b1">中档</span></td><td class="num">2</td><td class="num">48</td><td class="num">28</td><td class="num">50</td><td class="mod">函数</td><td class="hint">新定义还原成严格增，反例压缩参数下界</td></tr>
+<tr class="detail" data-i="27"><td colspan="11"><div class="dwrap"><div class="dhead">f(x)=xe^x−2ex，D=(a,+∞)，A=(0,1) 时求 a 范围　答案：[1,+∞)</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">求导 f′=e^x(x+1)−2e，零点 x=1，定 f 在 (−∞,1) 减、(1,+∞) 增</td><td class="num">0.30</td><td class="dim">K1 R1 A1</td></tr><tr><td class="s1">S2</td><td class="s2">必要性：a&lt;1 时取 x∈(a,1)，f′&lt;0，t 充分小时 f(x+t)&lt;f(x)，矛盾</td><td class="num">0.47</td><td class="dim">K1 R2 P1 I1</td></tr><tr><td class="s1">S3</td><td class="s2">充分性：a≥1 时 D⊂(1,+∞)，f 严格增，对 t&gt;0 有 f(x+t)&gt;f(x)</td><td class="num">0.12</td><td class="dim">R1</td></tr></tbody></table></div></td></tr>
+<tr class="row" data-i="28"><td class="qid"><a class="qlink" href="#q21">21(3)</a></td><td>解答</td><td class="num">8</td><td class="num d"><span class="dval">68</span></td><td><span class="band b2">难题</span></td><td class="num">3</td><td class="num">80</td><td class="num">45</td><td class="num">80</td><td class="mod">函数</td><td class="hint">反证加积分估值压出 f′≤0，再传递到 f 严格递减</td></tr>
+<tr class="detail" data-i="28"><td colspan="11"><div class="dwrap"><div class="dhead">证明 f′ 具性质 A 是 f 具性质 A 的充分条件　答案：证明见解析</div><table class="steps"><thead><tr><th>步</th><th>数学动作</th><th>s</th><th>六维（非零项）</th></tr></thead><tbody><tr><td class="s1">S1</td><td class="s2">f′ 具性质 A：任意 t&lt;0 有 f′(x+t)&gt;f′(x)，即 f′ 在 R 上严格递减</td><td class="num">0.30</td><td class="dim">K1 R1 V1</td></tr><tr><td class="s1">S2</td><td class="s2">反证 f′≤0：若 f′(x₀)&gt;0，由 f′ 递减积分估值 f(x₀−s)≤f(x₀)−f′(x₀)s→−∞，与 x&lt;0 时 f(x)&gt;0 矛盾</td><td class="num">0.80</td><td class="dim">K2 R2 A1 V1 P2 I1</td></tr><tr><td class="s1">S3</td><td class="s2">f′ 严格递减且不在任何区间恒零，故 f 严格递减；t&lt;0 时 x+t&lt;x，得 f(x+t)&gt;f(x)</td><td class="num">0.50</td><td class="dim">K2 R2 I1</td></tr></tbody></table></div></td></tr></tbody></table></div>
+</section>
+<div class="foot">口径说明：D=round(0.45H+0.35C+0.20T)，H=round(100·max s)，C=round[100(1−e^(−Σe/3))]，T=10Σt；六维各 0–2，s 按 0.20K/0.25R/0.15A/0.15V/0.15P/0.10I 加权。权重与阈值未经实测校准，D=70 不代表 70% 学生做错。B 为小问层独立结构判断，不并入 D。数据：评分明细 29 单元 / 62 步 / 150 分，覆盖率 100%。本卷有逐小问分值与题面星级；规则分与星级口径不同，星级只作讲评参考。17(3) 沿用第 17(2) 问得到的丰水月集合，未重复计工作量。</div><div class="tip" id="tip"></div>
+
+<script>(function(){
+const Q=[{"id": "1", "D": 11, "band": "基础", "B": 0, "H": 20, "C": 6, "T": 0, "question": "A∩B={3} 时求 m"}, {"id": "2", "D": 11, "band": "基础", "B": 0, "H": 20, "C": 6, "T": 0, "question": "分式不等式 (x−1)/(x+2)<0 的解集"}, {"id": "3", "D": 11, "band": "基础", "B": 0, "H": 20, "C": 6, "T": 0, "question": "z/(3+i)=i 时求 |z|"}, {"id": "4", "D": 13, "band": "基础", "B": 0, "H": 23, "C": 7, "T": 0, "question": "f(x)=(a−1)x²+2ax−1 为偶函数时求 a"}, {"id": "5", "D": 11, "band": "基础", "B": 0, "H": 20, "C": 6, "T": 0, "question": "(2x+1)^4 展开式中 x² 项系数"}, {"id": "6", "D": 13, "band": "基础", "B": 1, "H": 20, "C": 6, "T": 10, "question": "ab=1, a,b>0 时 a+3b 的最小值"}, {"id": "7", "D": 11, "band": "基础", "B": 0, "H": 20, "C": 6, "T": 0, "question": "表面积 16π 的球体积"}, {"id": "8", "D": 24, "band": "基础", "B": 1, "H": 30, "C": 14, "T": 30, "question": "b=1,c=√3,C=2π/3 时三角形面积"}, {"id": "9", "D": 30, "band": "基础", "B": 1, "H": 30, "C": 25, "T": 40, "question": "抛物线上动点到两直线距离之和的最小值"}, {"id": "10", "D": 44, "band": "中档", "B": 2, "H": 50, "C": 33, "T": 50, "question": "分段函数存在最大值时求 a 的范围"}, {"id": "11", "D": 42, "band": "中档", "B": 2, "H": 43, "C": 41, "T": 40, "question": "施肥收益最大时求每亩增加收益"}, {"id": "12", "D": 63, "band": "中档", "B": 3, "H": 65, "C": 51, "T": 80, "question": "P⊆Q 时 φ 的取值范围"}, {"id": "13", "D": 43, "band": "中档", "B": 2, "H": 55, "C": 28, "T": 40, "question": "正方体中与平面 ACD₁ 平行的顶点直线条数"}, {"id": "14", "D": 7, "band": "基础", "B": 0, "H": 13, "C": 4, "T": 0, "question": "1−P(Ā∩B̄) 对应哪个事件"}, {"id": "15", "D": 26, "band": "基础", "B": 1, "H": 30, "C": 19, "T": 30, "question": "「互反」是「d₁=−d₂」的什么条件"}, {"id": "16", "D": 58, "band": "中档", "B": 2, "H": 73, "C": 38, "T": 60, "question": "圆与正方形两命题的真假"}, {"id": "17.1", "D": 29, "band": "基础", "B": 1, "H": 38, "C": 18, "T": 30, "question": "12 个数据的极差与第 75 百分位数"}, {"id": "17.2", "D": 22, "band": "基础", "B": 1, "H": 30, "C": 14, "T": 20, "question": "不放回抽 3 个月恰有一个丰水月的概率"}, {"id": "17.3", "D": 19, "band": "基础", "B": 1, "H": 30, "C": 16, "T": 0, "question": "判断事件 A（丰水月）与 B（汛期）是否独立"}, {"id": "18.1", "D": 20, "band": "基础", "B": 1, "H": 30, "C": 19, "T": 0, "question": "a∥b 时求 tan 2x"}, {"id": "18.2", "D": 47, "band": "中档", "B": 2, "H": 55, "C": 36, "T": 50, "question": "g(x) 在 [0,π/4] 严格增时 ω 的最大值"}, {"id": "19.1", "D": 17, "band": "基础", "B": 1, "H": 23, "C": 19, "T": 0, "question": "求证 AB⊥平面 POM"}, {"id": "19.2", "D": 54, "band": "中档", "B": 2, "H": 63, "C": 44, "T": 50, "question": "OM 与平面 PAB 成 45° 时求二面角 M−PB−O"}, {"id": "20.1", "D": 21, "band": "基础", "B": 1, "H": 35, "C": 15, "T": 0, "question": "求椭圆 Γ 的标准方程"}, {"id": "20.2", "D": 43, "band": "中档", "B": 2, "H": 48, "C": 38, "T": 40, "question": "面积给定求 ∠F₁MF₂ 的余弦值"}, {"id": "20.3", "D": 59, "band": "中档", "B": 3, "H": 65, "C": 45, "T": 70, "question": "x 轴上是否存在定点 P 使 ∠F₁PA=∠F₁PB"}, {"id": "21.1", "D": 11, "band": "基础", "B": 0, "H": 20, "C": 6, "T": 0, "question": "判断 f(x)=x²−3x，D=(0,+∞)，A={3} 是否具性质 A"}, {"id": "21.2", "D": 41, "band": "中档", "B": 2, "H": 48, "C": 28, "T": 50, "question": "f(x)=xe^x−2ex，D=(a,+∞)，A=(0,1) 时求 a 范围"}, {"id": "21.3", "D": 68, "band": "难题", "B": 3, "H": 80, "C": 45, "T": 80, "question": "证明 f′ 具性质 A 是 f 具性质 A 的充分条件"}];
+const tip=document.getElementById('tip');
+function show(e,i){const q=Q[i];tip.innerHTML='<b>'+q.id+'</b>　D '+q.D+' · '+q.band+'<br>'+q.question+'<br>B '+q.B+' · H '+q.H+' · C '+q.C+' · T '+q.T;
+tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=(e.clientY+16)+'px';}
+function hide(){tip.style.opacity=0;}
+document.querySelectorAll('.bar,.dot').forEach(g=>{g.addEventListener('mouseenter',e=>show(e,+g.dataset.i));g.addEventListener('mousemove',e=>show(e,+g.dataset.i));g.addEventListener('mouseleave',hide);});
+const rows=[...document.querySelectorAll('tr.row')],det=[...document.querySelectorAll('tr.detail')];
+const dOf=i=>det.find(x=>x.dataset.i===i);
+rows.forEach(r=>r.addEventListener('click',()=>{dOf(r.dataset.i).classList.toggle('open');}));
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const f=b.dataset.f;
+ rows.forEach(r=>{const q=Q[+r.dataset.i];let ok=f==='all'||(f==='hi'?q.B>=2:q.band===(f==='b0'?'基础':f==='b1'?'中档':'难题'));
+ r.style.display=ok?'':'none';dOf(r.dataset.i).classList.toggle('open',false);
+ if(!ok)dOf(r.dataset.i).style.display='none';else dOf(r.dataset.i).style.display='';});}));
+document.querySelectorAll('.bar,.dot').forEach(g=>{g.style.cursor='pointer';g.addEventListener('click',()=>{const q=Q[+g.dataset.i];location.href='#q'+q.id.split('.')[0];});});
+})();</script>
+
+</div>
+<!--dx:end-->

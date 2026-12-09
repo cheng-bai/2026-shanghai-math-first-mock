@@ -1,0 +1,257 @@
+{
+  "version": "pt-temp-2026-12-09",
+  "types": [
+    {
+      "id": "GEN-STEP",
+      "name": "常规步骤",
+      "definition": "未能归入专类的基本代入、整理与套用",
+      "include": "代入；整理",
+      "exclude": "需专门设计的转化",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "DOMAIN-DEF",
+      "name": "定义直接套用",
+      "definition": "由函数或概念定义直接读出定义域、要素或结论",
+      "include": "定义域；定义套用",
+      "exclude": "变式转换",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CPLX-CONJ",
+      "name": "共轭复数运算",
+      "definition": "共轭只改虚部符号，再做数乘",
+      "include": "共轭",
+      "exclude": "模长辐角",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PERIOD-READ",
+      "name": "周期读数",
+      "definition": "由 y=cosωx 周期公式直接读出最小正周期",
+      "include": "周期",
+      "exclude": "单调区间",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "EVEN-REMAP",
+      "name": "偶性区间搬运",
+      "definition": "用 f(x)=f(-x) 把待求区间搬到已知表达式一段",
+      "include": "偶函数求解析式",
+      "exclude": "奇函数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-INDEP",
+      "name": "独立事件概率",
+      "definition": "独立事件与其对立事件仍独立，相乘求交事件概率",
+      "include": "独立",
+      "exclude": "互斥",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "BINOM-TERM",
+      "name": "二项通项凑指数",
+      "definition": "写出通项按未知数指数定 k，再算符号与组合数",
+      "include": "指定项系数",
+      "exclude": "系数和",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SET-INTERVAL",
+      "name": "区间交集端点比较",
+      "definition": "按两区间左右位置分类，比较端点开闭定范围",
+      "include": "交集为空",
+      "exclude": "集合运算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SEQ-Q",
+      "name": "等比通项与求和分支",
+      "definition": "由通项关系定公比，按公比符号分支检验求和",
+      "include": "等比数列",
+      "exclude": "等差数列",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SOLID-VOL",
+      "name": "组合体体积加减",
+      "definition": "正方体体积减截去锥体与挖去半球，清点各部分数量",
+      "include": "组合体体积",
+      "exclude": "表面积",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CONIC-DEF",
+      "name": "圆锥曲线定义与距离关系",
+      "definition": "用双曲线定义把到两焦点距离差写成 2a，配合向量分点",
+      "include": "焦点距离",
+      "exclude": "渐近线",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-STRATEGY",
+      "name": "赛制概率分层比较",
+      "definition": "先比十位再比个位分层算条件胜率，比较各选择最优",
+      "include": "构数比较",
+      "exclude": "独立重复试验",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "VEC-DOT",
+      "name": "数量积恒等与二次型最值",
+      "definition": "用三向量和恒等式化简数量积和，在闭球上分段求二次型最值",
+      "include": "数量积最值",
+      "exclude": "向量平行",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "MONO-EQUIV",
+      "name": "单调性等价翻译",
+      "definition": "由两函数单调性把不等式等价翻译成同一大小关系",
+      "include": "充要判断",
+      "exclude": "解不等式",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRIG-SIGN",
+      "name": "象限角与倍角符号",
+      "definition": "由象限定单角符号判二倍角符号，不确定项举反例",
+      "include": "符号判断",
+      "exclude": "求值",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "FOLD-COORD",
+      "name": "翻折定位与空间角",
+      "definition": "用翻折不变量与附加条件定折后点坐标，再逐项算空间角",
+      "include": "翻折",
+      "exclude": "展开图",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "QUANTIFIER",
+      "name": "量词翻译与反例",
+      "definition": "把集合定义翻成全称量词命题，用包含方向推理或最小反例推翻",
+      "include": "量词；反例",
+      "exclude": "计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SAMPLE-STAT",
+      "name": "组中值加权数字特征",
+      "definition": "频率和为 1 定未知柱高，组中值加权算均值与方差",
+      "include": "直方图；均值方差",
+      "exclude": "回归",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SOLID-PERP",
+      "name": "线面垂直判定",
+      "definition": "先算清底面几何，用数量积与线面垂直判定定理推线线垂直",
+      "include": "垂直证明",
+      "exclude": "平行证明",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PLANE-NORMAL",
+      "name": "法向量与二面角",
+      "definition": "建系取两平面法向量，叉积后用法向量夹角求锐二面角余弦",
+      "include": "二面角",
+      "exclude": "线面角",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "MONO-EXTREMUM",
+      "name": "求导定极值",
+      "definition": "求导找零点，按变号表判定极大极小并代值",
+      "include": "极值",
+      "exclude": "最值",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "RANGE-UNION",
+      "name": "值域并集与补集",
+      "definition": "先求固定参数下导数值域射线，再对参数取并集后取补集",
+      "include": "斜率存在性",
+      "exclude": "判别式分类",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CONIC-STD",
+      "name": "通径与标准参数",
+      "definition": "由通径长等标准几何量直接读出抛物线参数",
+      "include": "通径",
+      "exclude": "切线",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "QUAD-VIETA-P",
+      "name": "联立韦达与切线交点",
+      "definition": "直线联立曲线得韦达关系，套切线交点坐标公式",
+      "include": "韦达；切线交点",
+      "exclude": "判别式",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "AREA-RATIO",
+      "name": "行列式面积比",
+      "definition": "坐标行列式算两三角形面积，相除约去因子得比值",
+      "include": "面积比",
+      "exclude": "等积变换",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-TRANS",
+      "name": "新定义翻译",
+      "definition": "把序排列定义翻成两函数差在某区间定号，求交集判断",
+      "include": "定义翻译",
+      "exclude": "概念背诵",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "DIFF-RATIO",
+      "name": "割线斜率与凸性",
+      "definition": "由割线斜率随位置递增条件，推出商函数严格递增",
+      "include": "凸性；商函数单调性",
+      "exclude": "二阶导数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ORDER-COUNT",
+      "name": "序排列区间计数",
+      "definition": "按差函数零点切分区间，逐段数上下次序并按参数临界值汇总",
+      "include": "次序计数",
+      "exclude": "概率计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    }
+  ]
+}

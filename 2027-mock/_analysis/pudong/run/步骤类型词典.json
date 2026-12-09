@@ -1,0 +1,239 @@
+{
+  "version": "pd-temp-2026-12-09",
+  "types": [
+    {
+      "id": "INQ-EQ",
+      "name": "不等式等价变形",
+      "definition": "含分式/绝对值/二次不等式的同解变形，含禁值与取等核验",
+      "include": "解不等式",
+      "exclude": "仅在解方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CIRCLE-CENTER",
+      "name": "圆一般方程圆心",
+      "definition": "配方或由一般方程系数读出圆心坐标",
+      "include": "圆的圆心",
+      "exclude": "半径计算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "DOT-PROD",
+      "name": "数量积坐标运算",
+      "definition": "坐标形式对应相乘再相加",
+      "include": "数量积",
+      "exclude": "投影",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "BASIC-INEQ",
+      "name": "基本不等式求积最值",
+      "definition": "和定积最大/积定和最小，含取等条件核验",
+      "include": "基本不等式",
+      "exclude": "消元配方",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SET-MEM",
+      "name": "集合元素归属与分段",
+      "definition": "由描述法判定元素归属，根式不等式分段求解",
+      "include": "集合判定",
+      "exclude": "计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PERCENTILE",
+      "name": "百分位数",
+      "definition": "排序后按 np 是否整数定位分位项",
+      "include": "百分位数",
+      "exclude": "均值方差",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SOLID-SECTION",
+      "name": "立体截面与内切球",
+      "definition": "轴截面投影到平面图形，内切球半径即截面内切圆半径",
+      "include": "内切球/截面",
+      "exclude": "外接球",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "DERIV-DEF",
+      "name": "导数定义",
+      "definition": "认出差商极限即函数在该点的导数",
+      "include": "导数定义",
+      "exclude": "求导法则应用",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "ARITH-PROP",
+      "name": "等差数列性质求和",
+      "definition": "下标成等差对应项成等差、奇数项和等于中间项乘项数",
+      "include": "等差数列",
+      "exclude": "等比数列",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CPLX-DIST",
+      "name": "复数几何距离",
+      "definition": "复数条件转为复平面直线，三角不等式或对称求距离和最值",
+      "include": "复数距离最值",
+      "exclude": "复数模方程",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRI-SOLVE",
+      "name": "解三角形",
+      "definition": "正弦定理表边、余弦定理求第三边，内角和排除正弦分支",
+      "include": "测量/解三角形",
+      "exclude": "三角恒等变换",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "VEC-STRUCT",
+      "name": "单位向量结构推断",
+      "definition": "把向量和为零的条件翻译成相反向量配对结构，模长平方恒等式化简",
+      "include": "向量结构推断",
+      "exclude": "数量积直接计算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-INDEP",
+      "name": "独立性与互斥辨析",
+      "definition": "区分能否同时发生与一方是否影响另一方概率",
+      "include": "事件关系辨析",
+      "exclude": "概率计算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "CPLX-ZERO",
+      "name": "复数零乘积与垂直",
+      "definition": "零乘积条件与向量垂直/零向量数量积为零的包含关系",
+      "include": "充要条件辨析",
+      "exclude": "复数除法",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRIG-PHASE",
+      "name": "相位差与周期",
+      "definition": "面积只认相位差绝对值，相位平移后两支都要验证",
+      "include": "圆周运动/周期",
+      "exclude": "单调区间",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-TRANS",
+      "name": "新定义翻译",
+      "definition": "把新定义规则翻成可推理的等价关系，识别桥梁条件",
+      "include": "新定义阅读",
+      "exclude": "代定义验算",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "NEWDEF-ALG",
+      "name": "新定义代数验证",
+      "definition": "按定义代入配对关系作代数推导与反例构造",
+      "include": "定义验算/反例",
+      "exclude": "定义翻译",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SPACE-VEC",
+      "name": "空间向量建系求角",
+      "definition": "建系写坐标，方向向量数量积求异面直线所成角",
+      "include": "空间向量求角",
+      "exclude": "线面平行判定",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SPACE-FLAT",
+      "name": "线面平行判定",
+      "definition": "求面法向量，方向向量与法向量垂直，并排除直线在面内",
+      "include": "线面平行",
+      "exclude": "线面垂直",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "TRIG-SUM",
+      "name": "三角恒等合并",
+      "definition": "和差化积把两项并成单个正弦型函数",
+      "include": "三角合并",
+      "exclude": "周期单调约束",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "MONO-INTERVAL",
+      "name": "单调区间与周期约束",
+      "definition": "周期条件限参数族，单调区间右端点落入同一增区间",
+      "include": "周期+单调",
+      "exclude": "奇偶判定",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-CLASSIC",
+      "name": "古典概率计数",
+      "definition": "逐季度/逐情形比对计数后比总数",
+      "include": "古典概型",
+      "exclude": "独立重复试验",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "PROB-REPEAT",
+      "name": "独立重复试验对立事件",
+      "definition": "至少一台类问题用对立事件补集计算",
+      "include": "二项分布",
+      "exclude": "古典计数",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "SAMPLE-VAR",
+      "name": "方差与数字特征",
+      "definition": "用 x̄²−x̄² 算法列方差方程，递减条件取舍根",
+      "include": "方差方程",
+      "exclude": "抽样比例",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "QUAD-VIETA-P",
+      "name": "联立与韦达",
+      "definition": "圆与椭圆联立消元，二次方程解的取舍",
+      "include": "解析几何联立",
+      "exclude": "直线条数映射",
+      "aliases": [],
+      "status": "本次临时词典"
+    },
+    {
+      "id": "GEN-STEP",
+      "name": "常规步骤",
+      "definition": "可明确指认的常规动作，不另立类型",
+      "include": "常规运算",
+      "exclude": "关键转化",
+      "aliases": [],
+      "status": "本次临时词典"
+    }
+  ]
+}
