@@ -1,13 +1,33 @@
 // 构建单文件离线 HTML：KaTeX 服务端预渲染，woff2 字体内联，SVG 配图内联
-// 输出：合卷 ../index.html；单卷 HTML 写入临时目录供 Chrome 打印三份 PDF
+// 输出：合卷 source/out/bundle.html；单卷 HTML 写入临时目录供 Chrome 打印三份 PDF
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const katex = require("/Users/thj/node_modules/katex");
 const { PAPERS } = require("./content.cjs");
 const { FIG } = require("./figures.cjs");
 
-const KDIR = "/Users/thj/node_modules/katex/dist";
+const KDIR = path.resolve(__dirname, "..", "..", "FY27分类汇编", "vendor", "katex");
+const KATEX_JS = path.join(KDIR, "katex.min.js");
+const KATEX_CSS = path.join(KDIR, "katex.min.css");
+const KATEX_FONTS = path.join(KDIR, "fonts");
+for (const searched of [KATEX_JS, KATEX_CSS, KATEX_FONTS]) {
+  if (!fs.existsSync(searched)) {
+    console.error("找不到 KaTeX 文件:", searched);
+    process.exit(1);
+  }
+}
+let katex;
+try {
+  katex = require(KATEX_JS);
+} catch (err) {
+  console.error("无法加载 KaTeX:", KATEX_JS);
+  console.error(err && err.message ? err.message : err);
+  process.exit(1);
+}
+if (!katex || typeof katex.renderToString !== "function") {
+  console.error("KaTeX 已加载，但没有 renderToString:", KATEX_JS);
+  process.exit(1);
+}
 
 // ---------- KaTeX CSS 内联（仅保留 woff2，base64 嵌入） ----------
 function embedKatexCss() {
@@ -275,16 +295,46 @@ const footHtml = `
     <p>说明：本文件试题转录自公开微信公众号文章，仅用于教研与个人学习；题目文字、数据已对照原卷逐题校核，配图为依据题意重绘的示意图，不代表原卷图形比例。答案解析未收录，如需教师版请另行整理。</p>
   </footer>`;
 
-// 合卷 index.html
+// 合卷 bundle.html
 const papersHtml = PAPERS.map(renderPaper).join("");
 const tabs = PAPERS.map((p, i) => `<button class="tab${i === 0 ? " active" : ""}" data-target="paper-${p.id}">${p.title}</button>`).join("");
-const outDir = path.join(__dirname, "..");
-fs.writeFileSync(path.join(outDir, "index.html"), shell({ tabs, main: heroHtml + papersHtml + footHtml }), "utf8");
+const outDir = path.join(__dirname, "out");
+const bundleFile = path.join(outDir, "bundle.html");
+
+function resolvedOutputPath(file) {
+  const abs = path.resolve(file);
+  try {
+    return fs.realpathSync(abs);
+  } catch (err) {
+    try {
+      return path.join(fs.realpathSync(path.dirname(abs)), path.basename(abs));
+    } catch (parentErr) {
+      return abs;
+    }
+  }
+}
+
+function assertNotPublishedPage(file) {
+  const resolved = resolvedOutputPath(file);
+  const mockDir = resolvedOutputPath(path.join(__dirname, ".."));
+  if (resolved === path.join(mockDir, "index.html")) {
+    console.error("拒绝写入已发布目录页:", resolved);
+    process.exit(1);
+  }
+  if (path.dirname(resolved) === mockDir && path.basename(resolved).endsWith("-first.html")) {
+    console.error("拒绝写入已发布教师讲评页:", resolved);
+    process.exit(1);
+  }
+}
+
+assertNotPublishedPage(bundleFile);
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(bundleFile, shell({ tabs, main: heroHtml + papersHtml + footHtml }), "utf8");
 
 // 单卷 HTML（临时目录，供打印 PDF）
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "yimo-"));
 for (const paper of PAPERS) {
   fs.writeFileSync(path.join(tmpDir, `${paper.id}.html`), shell({ main: renderPaper(paper) + footHtml, title: `${paper.title}高三数学一模试题` }), "utf8");
 }
-console.log("written:", path.join(outDir, "index.html"));
+console.log("written:", bundleFile);
 console.log("tmp:", tmpDir);

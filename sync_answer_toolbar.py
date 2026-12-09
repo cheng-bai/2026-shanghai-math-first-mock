@@ -55,6 +55,8 @@ def main():
         rel = path.relative_to(ROOT)
         if any(part.startswith('.') or part == 'node_modules' for part in rel.parts):
             continue
+        if rel.parts[:3] == ('2027-mock', 'source', 'out'):
+            continue
         source = path.read_bytes().decode('utf-8')
         result = wire(rel, source)
         if INJECTION.search(result):

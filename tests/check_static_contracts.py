@@ -108,6 +108,30 @@ def check_paper_blanks(html, label):
                 f'{label} q{number}: expected one ASCII underscore for the answer blank')
 
 
+def check_2027_published_review_pages(root):
+    mock = root / '2027-mock'
+    index = (mock / 'index.html').read_text(encoding='utf-8')
+    require(
+        '<title>27 年模考 · 上海高三数学试卷与专题</title>' in index,
+        '2027-mock/index.html is no longer the district directory',
+    )
+    require('教师讲评版' in index, '2027-mock/index.html no longer labels teacher review pages')
+    for slug in ('huangpu', 'putuo', 'pudong'):
+        require(
+            f'href="{slug}-first.html"' in index,
+            f'2027-mock/index.html no longer links {slug}-first.html',
+        )
+        page = (mock / f'{slug}-first.html').read_text(encoding='utf-8')
+        require(
+            '· 教师讲评版</title>' in page,
+            f'2027-mock/{slug}-first.html is no longer a teacher review page',
+        )
+        require(
+            '<strong>答案</strong>' in page,
+            f'2027-mock/{slug}-first.html no longer contains answer blocks',
+        )
+
+
 def check_no_temp_artifacts(root):
     junk = [p.relative_to(root).as_posix() for p in root.glob('.tmp-*')]
     require(not junk, f'Unexpected temporary directories in repo root: {junk}')
@@ -134,6 +158,7 @@ def main():
             check_paper_blanks(html, paper.name)
     for required in ('paper-builder/index.html', 'answer-check/review.js', '阅读模板/解析工具栏.js', '阅读模板/解析工具栏.css'):
         require((ROOT / required).is_file(), f'Missing workbench asset: {required}')
+    check_2027_published_review_pages(ROOT)
     check_no_temp_artifacts(ROOT)
     print('Checked 32 OCR student pages, PDF release manifest, 20-paper no-JS catalog contract, workbench assets, and clean root.')
 

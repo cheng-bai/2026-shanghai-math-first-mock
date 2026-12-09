@@ -1,5 +1,6 @@
 // 由 source/content.cjs + source/figures.cjs 生成三卷学生版试题页面
 // 用法：node build-student-pages.cjs
+// 输出：source/out/*-first-student.html。写入前若目标是已发布目录页或教师讲评页，直接退出。
 const fs = require("fs");
 const path = require("path");
 const { PAPERS } = require("./source/content.cjs");
@@ -111,9 +112,38 @@ function shell(paper) {
 </html>`;
 }
 
+function resolvedOutputPath(file) {
+  const abs = path.resolve(file);
+  try {
+    return fs.realpathSync(abs);
+  } catch (err) {
+    try {
+      return path.join(fs.realpathSync(path.dirname(abs)), path.basename(abs));
+    } catch (parentErr) {
+      return abs;
+    }
+  }
+}
+
+function assertNotPublishedPage(file) {
+  const resolved = resolvedOutputPath(file);
+  const mockDir = resolvedOutputPath(__dirname);
+  if (resolved === path.join(mockDir, "index.html")) {
+    console.error("拒绝写入已发布目录页:", resolved);
+    process.exit(1);
+  }
+  if (path.dirname(resolved) === mockDir && path.basename(resolved).endsWith("-first.html")) {
+    console.error("拒绝写入已发布教师讲评页:", resolved);
+    process.exit(1);
+  }
+}
+
+const outDir = path.join(__dirname, "source", "out");
 for (const paper of PAPERS) {
   const slug = SLUG[paper.id];
-  const file = path.join(__dirname, `${slug}-first.html`);
+  const file = path.join(outDir, `${slug}-first-student.html`);
+  assertNotPublishedPage(file);
+  fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(file, shell(paper), "utf8");
-  console.log("written:", path.basename(file));
+  console.log("written:", path.relative(__dirname, file));
 }
