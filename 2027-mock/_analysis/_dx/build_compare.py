@@ -144,6 +144,10 @@ CSS = """<style>.cx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;-
 .cx svg .nm{font-size:14.5px;fill:var(--ink)}
 .cx svg .nms{font-size:10.5px;fill:#9A9184;letter-spacing:.04em}
 .cx svg .tag{font-size:9.8px;fill:#5C5549;letter-spacing:.03em}
+.cx svg .pref{font-size:9.5px;fill:#8C8375;letter-spacing:.06em}
+.cx svg .srow{font-size:11.5px;fill:#6E675C}
+.cx svg .srow .pref{font-size:8px}
+.cx .mval .pref{font-size:8.5px;color:#8C8375;letter-spacing:.06em;margin-right:3px}
 .cx svg .vh{fill:var(--mut);font-size:11px;letter-spacing:.08em}
 .cx svg .ax{font-family:Georgia,serif;font-size:10.5px;fill:#9A9184}
 .cx svg .val{font-family:"Iowan Old Style",Georgia,serif;font-size:21px;fill:var(--ink)}
@@ -162,17 +166,17 @@ CSS = """<style>.cx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;-
 .cx .track.empty{position:relative;height:12px;margin-top:4px;border:1px dashed #CFC7B7;background:transparent}
 .cx .track.empty span{font-size:9.5px;color:#8C8375;letter-spacing:.05em;line-height:12px;padding-left:6px}
 .cx .lolli-mob{display:none}
-.cx .mrow{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EFEAE0}
+.cx .mrow{display:grid;grid-template-columns:110px 1fr 72px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EFEAE0}
 .cx .mrow:last-of-type{border-bottom:0}
 .cx .mname b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
 .cx .mname small{display:block;font-size:9px;color:#9A9184;letter-spacing:0;line-height:1.45}
 .cx .mtrack{position:relative;height:1px;background:#D9D2C4}
 .cx .mtrack i{position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateX(-4.5px)}
 .cx .mtrack i.acc{background:var(--acc)}
-.cx .mval{font-family:"Iowan Old Style",Georgia,serif;font-size:17px;text-align:right}
+.cx .mval{font-family:"Iowan Old Style",Georgia,serif;font-size:16px;text-align:right}
 .cx .mval.acc{color:var(--acc)}
 .cx .mval small{display:block;white-space:normal;font-family:"Songti SC",serif;font-size:9px;color:#9A9184;letter-spacing:.02em;line-height:1.5}
-.cx .mobax{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;font-size:9px;color:#9A9184;padding-bottom:5px}
+.cx .mobax{display:grid;grid-template-columns:110px 1fr 72px;gap:10px;align-items:center;font-size:9px;color:#9A9184;padding-bottom:5px}
 .cx .mobax .mline{position:relative;height:1px;background:#EFEAE0}
 .cx .mobax .mline b{position:absolute;left:68.75%;top:-7px;transform:translateX(-50%);font-weight:400;font-size:9px}
 .cx .track span{display:block;font-size:10px;color:#4A443A;line-height:15px;padding-left:6px;overflow:hidden;white-space:nowrap}
@@ -204,6 +208,9 @@ CSS = """<style>.cx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;-
  .cx .kpi{grid-template-columns:1fr 1fr}
  .cx .kpi div{border-left:0;padding:14px 0 12px;border-bottom:1px solid var(--rule)}
  .cx .kpi div:nth-child(3){grid-column:1/-1;border-bottom:0}
+ .cx .sh{grid-template-columns:auto 1fr;row-gap:2px}
+ .cx .sh h3{line-height:1.5}
+ .cx .sh .sub{grid-column:1/-1;justify-self:start;text-align:left;white-space:normal}
  .cx .verdict{font-size:15.5px;line-height:1.85}
  .cx .howto{padding:14px 16px 16px}
  .cx .howto li{font-size:12.5px}
@@ -253,10 +260,9 @@ def block():
         "jiading":   lambda d: f'{d["band_n"]["基础"]} 问基础，零难题',
     }
 
-    svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="六卷平均难度分点线图">']
+    svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="六卷等权平均难度分点线图，右侧另标加权指数">']
     svg.append('<text x="8" y="66" class="vh">卷别</text>')
-    svg.append('<text x="772" y="66" text-anchor="end" class="vh">平均难度分</text>')
-    svg.append('<text x="800" y="66" class="vh">难题问数 / 另一口径</text>')
+    svg.append('<text x="810" y="66" text-anchor="end" class="vh">等权 · 加权（另标）</text>')
     svg.append(f'<line x1="{L}" y1="74" x2="{L}" y2="446" stroke="#D9D2C4"/>')
     svg.append(f'<line x1="{L}" y1="446" x2="{R}" y2="446" stroke="#D9D2C4"/>')
     svg.append(f'<line x1="{x(35):.0f}" y1="78" x2="{x(35):.0f}" y2="446" stroke="#C9C2B4" stroke-dasharray="3 5"/>')
@@ -270,13 +276,13 @@ def block():
         svg.append(f'<text x="8" y="{y + 18}" class="tag">{tag_tpl[p["key"]](p)}</text>')
         svg.append(f'<line x1="{L}" y1="{y + 4}" x2="{x(p["mean"]):.1f}" y2="{y + 4}" stroke="#D9D2C4"/>')
         svg.append(f'<circle cx="{x(p["mean"]):.1f}" cy="{y + 4}" r="5" fill="{"#9E3B2E" if p is top else "#14120F"}"/>')
-        svg.append(f'<text x="772" y="{y + 10}" text-anchor="end" class="{hi}">{fmt1(p["mean"])}</text>')
-        hard = p["band_n"]["难题"]
-        svg.append(f'<text x="800" y="{y + 2}" class="note">难题 {hard} 问</text>')
+        svg.append(f'<text x="810" y="{y + 10}" text-anchor="end"><tspan class="pref">等权&#8201;</tspan>'
+                   f'<tspan class="{hi}">{fmt1(p["mean"])}</tspan></text>')
         if p["weighted"]:
-            svg.append(f'<text x="800" y="{y + 18}" class="note">加权 {fmt1(p["weighted"])}（另一口径）</text>')
+            svg.append(f'<text x="810" y="{y + 24}" text-anchor="end" class="srow">'
+                       f'<tspan class="pref">加权&#8201;</tspan>{fmt1(p["weighted"])}</text>')
         else:
-            svg.append(f'<text x="800" y="{y + 18}" class="note">原卷未标分值</text>')
+            svg.append(f'<text x="810" y="{y + 24}" text-anchor="end" class="srow">原卷未标分值，无加权值</text>')
     svg.append('</svg>')
 
     def pct(v):
@@ -284,14 +290,14 @@ def block():
 
     mob = []
     for p in by_mean:
-        hard = p["band_n"]["难题"]
-        sub = f'难题 {hard} 问<br>' + (f'加权 {fmt1(p["weighted"])}' if p["weighted"] else '未标分值')
+        sub = (f'<span class="pref">加权</span>{fmt1(p["weighted"])}' if p["weighted"]
+               else '原卷未标分值，无加权值')
         cls = "mval acc" if p is top else "mval"
         dot = " acc" if p is top else ""
         mob.append(f'''<div class="mrow">
  <div class="mname"><b>{p["name"]}</b><small>{tag_tpl[p["key"]](p)}</small></div>
  <div class="mtrack"><i class="{dot.strip()}" style="left:{pct(p["mean"]):.1f}%"></i></div>
- <div class="{cls}">{fmt1(p["mean"])}<small>{sub}</small></div>
+ <div class="{cls}"><span class="pref">等权</span>{fmt1(p["mean"])}<small>{sub}</small></div>
 </div>''')
     mob.insert(0, '<div class="mobax"><span></span><div class="mline"><b>中档 35</b></div><span style="text-align:right">轴 24–40</span></div>')
 
@@ -420,10 +426,14 @@ def block():
     mid4 = by_mean[1:-1]
     mid_hi, mid_lo = mid4[0], mid4[-1]
     mid_gap = mid_hi["mean"] - mid_lo["mean"]
+    _scored = [p for p in ps if p["weighted"]]
+    _wl = min(_scored, key=lambda p: p["weighted"])
+    _wnote = (f'{fmt1(low["weighted"])}' if low["weighted"]
+              else f'{fmt1(_wl["weighted"])}（{_wl["name"]}）')
     verdict = (f'{top["name"]}最难（<em>{fmt1(top["mean"])}</em>），{low["name"]}最浅（<em>{fmt1(low["mean"])}</em>），'
                f'六卷极差 {fmt1(spread)}；'
                f'{"、".join(p["name"] for p in mid4)}挤在 {fmt1(mid_lo["mean"])}–{fmt1(mid_hi["mean"])} 之间，'
-               f'只差 {fmt1(mid_gap)} 分。')
+               f'只差 {fmt1(mid_gap)} 分。换成分值加权，最低仍是{low["name"]}（{_wnote}），排序不变。')
 
     foot = (f'数据：六卷评分明细（HCT-rules-v1.1），{tot_units} 个给分单元 / {tot_steps} 步；'
             f'嘉定原卷未印逐小问分值，按上海一模标准赋分；普陀原卷未标分值，分值维度留空；'
@@ -442,7 +452,7 @@ def block():
   <ol>
    <li>横轴是<b>平均难度分</b>（0–100），<b>越靠右越难</b>；一行一卷。</li>
    <li>行的上下只是按分数从高到低排，<b>要比的是点的左右</b>；卷名下面一行是这卷的形状特征。</li>
-   <li>灰虚线 35 是「中档」的分界；<b class="acc">朱砂</b>是全卷最高的一卷；右侧两行小字是难题问数、分值加权（另一口径）。</li>
+   <li>灰虚线 35 是「中档」的分界；<b class="acc">朱砂</b>是全卷最高的一卷；每行右侧是「等权 xx.x」横轴坐标，下面一行小字「加权 xx.x」是另一把尺，只作旁注。</li>
   </ol>
  </div>
 
@@ -453,12 +463,12 @@ def block():
  </div>
 
  <section>
-  <div class="sh"><span class="no">01</span><h3>平均难度分（0–100）</h3><span class="sub">每个可给分的小问算一票，分值不参与</span></div>
+  <div class="sh"><span class="no">01</span><h3>横轴＝等权平均难度分（每个小问算一票）</h3><span class="sub">0–100 · 加权指数另标，不参与横轴排序</span></div>
   <div class="lolli-desk">{"".join(svg)}</div>
   <div class="lolli-mob">{"".join(mob)}</div>
-  <p class="cap">这一列数字是把每个小问按规则折算到 0–100 再取平均，也就是「等权规则均值」：
-  每个可给分的小问算 1 票，原卷给多少分不参与，所以六卷都算得出。另五卷（含嘉定）的分值加权写在右侧小字里，
-  是另一套算法，不参与这里的排序；普陀原卷未标逐题分值，小字直接注明，嘉定按上海一模标准赋分。</p>
+  <p class="cap">每个点旁边的「等权 xx.x」就是横轴坐标：每个可给分的小问算 1 票、按规则折算到 0–100 再取平均，
+  原卷给多少分不参与，所以六卷都算得出（俗称等权规则均值）。下面一行的「加权 xx.x」是另一把尺：
+  按每题分值加权，只作旁注、不参与横轴排序。普陀原卷未标分值，没有加权值；嘉定按上海一模标准赋分。</p>
  </section>
 
  <section>
