@@ -1,0 +1,97 @@
+.question-nav .practice-jump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5em;
+  margin-top: 12px;
+  padding: .4em .6em;
+  background: #edf5ef;
+  border-radius: 5px;
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.question-nav .practice-jump:hover, .question-nav .practice-jump[aria-current], .practice-index a:hover {background: #e6f0e8}
+.putuo-pdf-note {margin-top: .45em; font-size: .9rem; color: var(--muted)}
+.practice-index, .practice-panel {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7faf7;
+  scroll-margin-top: 16px;
+}
+.practice-panel {margin-top: .7em}
+.practice-index > summary, .practice-panel > summary, .practice-answer > summary {
+  padding: .48em .85em;
+  cursor: pointer;
+  color: var(--deep);
+  font-weight: 600;
+}
+.practice-index > summary:hover, .practice-panel > summary:hover, .practice-answer > summary:hover {
+  background: #e7f1e9;
+  border-radius: 5px;
+}
+.practice-index > summary small, .practice-panel > summary small {
+  margin-inline-start: .65em;
+  font-size: .88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.practice-index-body {padding: .5em .9em .9em; border-top: 1px solid var(--line)}
+.practice-index-body p {font-size: .91rem; color: var(--muted)}
+.practice-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .3em .6em;
+  margin: .55em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.practice-index li a {
+  display: block;
+  min-height: 36px;
+  padding: .25em .55em;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.practice-index li span {display: inline-block; min-width: 1.55em; margin-inline-end: .3em; color: var(--muted)}
+.practice-panel:target, .practice-index:target {border-color: var(--teal)}
+.practice-item {padding: .75em .9em; border-top: 1px solid var(--line); background: var(--paper)}
+.practice-item h4 {margin-bottom: .25em; color: var(--deep); font-size: 1.02rem}
+.practice-item p + p, .practice-answer-content p + p {margin-top: .4em}
+.practice-item .choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .15em .85em;
+  margin-block: .4em;
+}
+.practice-item .choices.wide {grid-template-columns: repeat(2, minmax(0, 1fr))}
+.practice-item .choices p {margin: 0; text-align: start}
+.practice-item img {display: block; max-width: min(100%, 320px); height: auto; margin: .55em auto}
+.practice-item figcaption {text-align: center}
+.practice-item .practice-source, .practice-item .practice-transfer {font-size: .94rem; color: var(--muted)}
+.practice-answer {margin-top: .6em; border-radius: 5px; background: var(--answer)}
+.practice-answer > summary {color: var(--ochre)}
+.practice-answer > summary:hover {background: #f6ead8}
+.practice-answer-content {padding: 0 .85em .65em}
+.practice-return {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em 1em;
+  padding: .35em .9em;
+  border-top: 1px solid var(--line);
+  font-size: .94rem;
+}
+.practice-quick {font-size: .94rem}
+.putuo-order-table {max-width: 100%; overflow-x: auto}
+.putuo-order-table tbody td:last-child {text-align: center}
+@media(max-width: 740px) {
+  .question-nav .practice-jump {margin-top: 0}
+}
+@container (max-width: 28rem) {
+  .practice-item .choices {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .practice-item .choices.wide {grid-template-columns: minmax(0, 1fr)}
+}
+@media print {
+  .practice-index, .practice-jump, .practice-panel, .practice-quick, .putuo-pdf-note {display: none}
+  .exam > .practice-index + h2 {margin-top: 0}
+}
