@@ -313,12 +313,40 @@
 </div>
 <div class="answer"><p><strong>答案</strong>　（1）<span class="math inline">||MA|-|MB||=2</span>；<br>（2）<span class="math inline">m</span> 的取值范围为 <span class="math inline">(0,1)</span>；<br>（3）<span class="math inline">\dfrac{S_2}{S_1}</span> 的最小值为 <span class="math inline">2(\sqrt{2}-1)</span>。</p></div>
 <div class="solution"><h4>解析</h4>
-<p>（1）当 <span class="math inline">x_0&lt;0</span> 时，点 <span class="math inline">M</span> 满足 <span class="math inline">y_0^2-\dfrac{x_0^2}{3}=1</span>。这条双曲线的实半轴长为 <span class="math inline">a=1</span>，虚半轴长为 <span class="math inline">b=\sqrt{3}</span>，故半焦距 <span class="math inline">c=\sqrt{1+3}=2</span>，两个焦点恰为 <span class="math inline">A</span>、<span class="math inline">B</span>。由双曲线的定义，<span class="math inline">||MA|-|MB||=2a=2</span>。</p>
-<p>（2）设 <span class="math inline">C(u,v)</span>、<span class="math inline">D(u,-v)</span>，其中 <span class="math inline">v&gt;0</span>。将向量等式 <span class="math inline">\left|\overrightarrow{PC}+\overrightarrow{PD}\right|=\left|\overrightarrow{PC}-\overrightarrow{PD}\right|</span> 两边平方并相减，得 <span class="math inline">\overrightarrow{PC}\cdot\overrightarrow{PD}=0</span>。由 <span class="math inline">P(1,1)</span>，有 <span class="math inline">(u-1)^2+(v-1)(-v-1)=0</span>，即 <span class="math inline">v^2=1+(u-1)^2</span>。</p>
-<p>把它代入曲线方程，得 <span class="math inline">\dfrac{u|u|}{m^2}+(u-1)^2=0</span>。当 <span class="math inline">u\ge0</span> 时，两项均非负且不能同时为零，故 <span class="math inline">u&lt;0</span>。于是 <span class="math inline">(1-u)^2=\dfrac{u^2}{m^2}</span>，即 <span class="math inline">m=\dfrac{-u}{1-u}</span>（<span class="math inline">1-u&gt;0</span>），所以 <span class="math inline">0&lt;m&lt;1</span>。反之，任取 <span class="math inline">m\in(0,1)</span>，令 <span class="math inline">u=-\dfrac{m}{1-m}</span>、<span class="math inline">v=\sqrt{1+(u-1)^2}</span>，则 <span class="math inline">C(u,v)</span>、<span class="math inline">D(u,-v)</span> 是曲线上两个不同的点，且满足题设向量等式。故所求范围为 <span class="math inline">(0,1)</span>。</p>
-<p>（3）点 <span class="math inline">(0,-1)</span> 恒为交点。对 <span class="math inline">x\ge0</span>，将 <span class="math inline">y=kx-1</span> 代入 <span class="math inline">x^2+y^2=1</span> 得 <span class="math inline">x[(1+k^2)x-2k]=0</span>，另有正根当且仅当 <span class="math inline">k&gt;0</span>。对 <span class="math inline">x&lt;0</span>，代入 <span class="math inline">y^2-x^2=1</span> 得 <span class="math inline">x[(k^2-1)x-2k]=0</span>，当 <span class="math inline">k&gt;0</span> 时另有负根当且仅当 <span class="math inline">0&lt;k&lt;1</span>。每一侧除零根外至多一个交点，故恰有三个交点当且仅当 <span class="math inline">0&lt;k&lt;1</span>。按横坐标次序 <span class="math inline">x_R=\dfrac{2k}{k^2-1}</span>，<span class="math inline">S=(0,-1)</span>，<span class="math inline">x_T=\dfrac{2k}{1+k^2}</span>。</p>
-<p>以 <span class="math inline">OS</span> 为底，得 <span class="math inline">S_1=\dfrac{x_T}{2}=\dfrac{k}{1+k^2}</span>。直线 <span class="math inline">RS</span> 的方程为 <span class="math inline">kx-y-1=0</span>，点 <span class="math inline">Q(1,0)</span> 到它的距离为 <span class="math inline">\dfrac{1-k}{\sqrt{1+k^2}}</span>，而 <span class="math inline">|RS|=(-x_R)\sqrt{1+k^2}</span>，故 <span class="math inline">S_2=\dfrac{(-x_R)(1-k)}{2}=\dfrac{k}{1+k}</span>。</p>
-<p>于是 <span class="math inline">\dfrac{S_2}{S_1}=\dfrac{1+k^2}{1+k}=(1+k)+\dfrac{2}{1+k}-2\ge2\sqrt{2}-2</span>，当且仅当 <span class="math inline">1+k=\sqrt{2}</span> 即 <span class="math inline">k=\sqrt{2}-1\in(0,1)</span> 时取等号。所以最小值为 <span class="math inline">2(\sqrt{2}-1)</span>。</p>
+<figure class="figure">
+<svg viewBox="0 0 300 240" role="img" aria-label="曲线Γ示意图" style="width:min(250px,100%)">
+<line x1="18" y1="120" x2="285" y2="120" stroke="#9ab0ab" stroke-width="1"/>
+<line x1="150" y1="12" x2="150" y2="228" stroke="#9ab0ab" stroke-width="1"/>
+<path d="M150,65 A55,55 0 0 1 150,175" fill="none" stroke="#00685f" stroke-width="1.6"/>
+<path d="M150,65 C120,55 82,32 52,12" fill="none" stroke="#1e4478" stroke-width="1.6"/>
+<path d="M150,175 C120,185 82,208 52,228" fill="none" stroke="#1e4478" stroke-width="1.6"/>
+<circle cx="150" cy="10" r="3" fill="#91400a"/><circle cx="150" cy="230" r="3" fill="#91400a"/>
+<text x="158" y="15" font-size="11" fill="#91400a">A(0,2)</text>
+<text x="158" y="228" font-size="11" fill="#91400a">B(0,-2)</text>
+<text x="206" y="58" font-size="10" fill="#00685f">右半圆弧</text>
+<text x="34" y="46" font-size="10" fill="#1e4478">左支双曲线</text>
+</svg>
+<figcaption>曲线 <span class="math inline">\Gamma</span> 由右半圆弧与左支双曲线拼成（示意，两支形状随 <span class="math inline">m</span> 变化）；<span class="math inline">A</span>、<span class="math inline">B</span> 为第(1)问焦点。</figcaption>
+</figure>
+
+<p class="step">（1）</p>
+<p class="idea"><strong>思路</strong>：先按 <span class="math inline">x_0&lt;0</span> 去掉绝对值，把曲线写成标准双曲线，再对照焦点与双曲线定义求两距离之差。</p>
+<p>当 <span class="math inline">x_0&lt;0</span> 时，<span class="math inline">|x_0|=-x_0</span>，曲线化为 <span class="math inline">y_0^2-\dfrac{x_0^2}{3}=1</span>。</p>
+<p>这是上下开口的双曲线：实半轴 <span class="math inline">a=1</span>，虚半轴 <span class="math inline">b=\sqrt{3}</span>，半焦距 <span class="math inline">c=\sqrt{a^2+b^2}=2</span>，两个焦点恰为 <span class="math inline">A(0,2)</span>、<span class="math inline">B(0,-2)</span>。</p>
+<p>由双曲线定义，<span class="math inline">||MA|-|MB||=2a=2</span>。</p>
+
+<p class="step">（2）</p>
+<p class="idea"><strong>思路</strong>：两向量模长相等，平方后相减即可化为点积为零（垂直），再把对称点坐标代入曲线求 <span class="math inline">m</span> 的范围。</p>
+<p>设对称点 <span class="math inline">C(u,v)</span>、<span class="math inline">D(u,-v)</span>（<span class="math inline">v&gt;0</span>）。</p>
+<p>把等式 <span class="math inline">\left|\overrightarrow{PC}+\overrightarrow{PD}\right|=\left|\overrightarrow{PC}-\overrightarrow{PD}\right|</span> 两边平方相减，得 <span class="math inline">\overrightarrow{PC}\cdot\overrightarrow{PD}=0</span>；代入 <span class="math inline">P(1,1)</span>，即 <span class="math inline">(u-1)^2+(v-1)(-v-1)=0</span>，整理为 <span class="math inline">v^2=1+(u-1)^2</span>。</p>
+<p>将其代入曲线方程：<span class="math inline">\dfrac{u|u|}{m^2}+(u-1)^2=0</span>。若 <span class="math inline">u\ge0</span>，两项均非负且不能同时为零，矛盾，故 <span class="math inline">u&lt;0</span>。于是 <span class="math inline">(1-u)^2=\dfrac{u^2}{m^2}</span>，即 <span class="math inline">m=\dfrac{-u}{1-u}</span>（<span class="math inline">1-u&gt;0</span>），所以 <span class="math inline">0&lt;m&lt;1</span>。</p>
+<p>反之，任取 <span class="math inline">m\in(0,1)</span>，令 <span class="math inline">u=-\dfrac{m}{1-m}</span>、<span class="math inline">v=\sqrt{1+(u-1)^2}</span>，所得 <span class="math inline">C(u,v)</span>、<span class="math inline">D(u,-v)</span> 确为曲线上两点并满足题设，故所求范围为 <span class="math inline">(0,1)</span>。</p>
+
+<p class="step">（3）</p>
+<p class="idea"><strong>思路</strong>：直线恒过定点 <span class="math inline">(0,-1)</span>；分别代入左右两支，先确定三交点对应的 <span class="math inline">k</span> 范围与交点次序，再分别算两个三角形面积、求比值最值。</p>
+<p>定点 <span class="math inline">(0,-1)</span> 恒在直线与曲线上。对 <span class="math inline">x\ge0</span>，代入 <span class="math inline">x^2+y^2=1</span> 得 <span class="math inline">x[(1+k^2)x-2k]=0</span>，另有正根当且仅当 <span class="math inline">k&gt;0</span>；对 <span class="math inline">x&lt;0</span>，代入 <span class="math inline">y^2-x^2=1</span> 得 <span class="math inline">x[(k^2-1)x-2k]=0</span>，另有负根当且仅当 <span class="math inline">0&lt;k&lt;1</span>。两侧除零根外各至多一个交点，故恰有三交点当且仅当 <span class="math inline">0&lt;k&lt;1</span>。按横坐标次序：<span class="math inline">x_R=\dfrac{2k}{k^2-1}</span>，<span class="math inline">S=(0,-1)</span>，<span class="math inline">x_T=\dfrac{2k}{1+k^2}</span>。</p>
+<p>以 <span class="math inline">OS</span> 为底，<span class="math inline">S_1=\dfrac{x_T}{2}=\dfrac{k}{1+k^2}</span>。直线 <span class="math inline">RS</span> 为 <span class="math inline">kx-y-1=0</span>，点 <span class="math inline">Q(1,0)</span> 到它的距离为 <span class="math inline">\dfrac{1-k}{\sqrt{1+k^2}}</span>，且 <span class="math inline">|RS|=(-x_R)\sqrt{1+k^2}</span>，故 <span class="math inline">S_2=\dfrac{(-x_R)(1-k)}{2}=\dfrac{k}{1+k}</span>。</p>
+<p>于是 <span class="math inline">\dfrac{S_2}{S_1}=\dfrac{1+k^2}{1+k}=(1+k)+\dfrac{2}{1+k}-2\ge2\sqrt{2}-2</span>，当且仅当 <span class="math inline">1+k=\sqrt{2}</span>，即 <span class="math inline">k=\sqrt{2}-1\in(0,1)</span> 时取等号，最小值为 <span class="math inline">2(\sqrt{2}-1)</span>。</p>
 </div></article>
 <article class="question" id="q21" aria-labelledby="qt21"><div class="stem">
 <h3 id="qt21">第21题</h3>
