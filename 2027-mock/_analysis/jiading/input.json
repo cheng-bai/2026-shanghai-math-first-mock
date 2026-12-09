@@ -37,7 +37,7 @@
  "questions": [
   {
    "id": "1",
-   "score": null,
+   "score": 4,
    "question": "A∪B={1,2,3,4,5}，由 B={2,a} 求 a",
    "answer": "4",
    "pending": false,
@@ -128,7 +128,7 @@
   },
   {
    "id": "2",
-   "score": null,
+   "score": 4,
    "question": "解分式不等式 (x+1)/(x−1)>0",
    "answer": "(−∞,−1)∪(1,+∞)",
    "pending": false,
@@ -219,7 +219,7 @@
   },
   {
    "id": "3",
-   "score": null,
+   "score": 4,
    "question": "a+b=(1+t,3) 与 (1,1) 平行，求 t",
    "answer": "2",
    "pending": false,
@@ -310,7 +310,7 @@
   },
   {
    "id": "4",
-   "score": null,
+   "score": 4,
    "question": "a2=5，a5=11，求 S6",
    "answer": "48",
    "pending": false,
@@ -401,7 +401,7 @@
   },
   {
    "id": "5",
-   "score": null,
+   "score": 4,
    "question": "x>0,y>0，xy=3，求 x+2y 最小值",
    "answer": "2√6",
    "pending": false,
@@ -492,7 +492,7 @@
   },
   {
    "id": "6",
-   "score": null,
+   "score": 4,
    "question": "z1,z2 为 z²−2z+4=0 两根，求 z1/z2+z2/z1",
    "answer": "−1",
    "pending": false,
@@ -583,7 +583,7 @@
   },
   {
    "id": "7",
-   "score": null,
+   "score": 5,
    "question": "(1+2x)^5(1−x) 展开式中 x² 的系数",
    "answer": "30",
    "pending": false,
@@ -674,7 +674,7 @@
   },
   {
    "id": "8",
-   "score": null,
+   "score": 5,
    "question": "半径 2，过 A 的平面与 OA 成 π/6，求截面圆周长",
    "answer": "2√3 π",
    "pending": false,
@@ -805,7 +805,7 @@
   },
   {
    "id": "9",
-   "score": null,
+   "score": 5,
    "question": "5 本不同书分给甲乙丙每人至少一本，分法数",
    "answer": "150",
    "pending": false,
@@ -936,7 +936,7 @@
   },
   {
    "id": "10",
-   "score": null,
+   "score": 5,
    "question": "直角三角形 ABC 内动点 P 满足 PB=2PC，求 AP·BC 最大值",
    "answer": "6",
    "pending": false,
@@ -1067,7 +1067,7 @@
   },
   {
    "id": "11",
-   "score": null,
+   "score": 5,
    "question": "f(t)=at³+bt²+ct+d，两端导数为 0、初高 1 与 5、导函数最大值 3，求 f(t)",
    "answer": "−t³+3t²+1（0≤t≤2）",
    "pending": false,
@@ -1198,7 +1198,7 @@
   },
   {
    "id": "12",
-   "score": null,
+   "score": 5,
    "question": "三内角正弦两两不等，{sinA,sinB,sinC}={sinθ,sin2θ,cos4θ}，θ∈(0,π/4)，求 θ 集合",
    "answer": "{π/14}",
    "pending": false,
@@ -1369,7 +1369,7 @@
   },
   {
    "id": "13",
-   "score": null,
+   "score": 4,
    "question": "判断哪一项属于实验获取的数据",
    "answer": "B",
    "pending": false,
@@ -1460,7 +1460,7 @@
   },
   {
    "id": "14",
-   "score": null,
+   "score": 4,
    "question": "log_a 2=−1，解 log_a(x−1)>−2",
    "answer": "(1,5)",
    "pending": false,
@@ -1551,7 +1551,7 @@
   },
   {
    "id": "15",
-   "score": null,
+   "score": 5,
    "question": "P 与关于 y=x 的对称点 P' 均在 Ω 内，求 P 构成的图形",
    "answer": "C（y=√x 与 y=x² 围成叶形区域）",
    "pending": false,
@@ -1682,7 +1682,7 @@
   },
   {
    "id": "16",
-   "score": null,
+   "score": 5,
    "question": "a_n=n，b_n=(√2)^n，对任意 λ 三边均成锐角三角形，求 n 的个数",
    "answer": "5（n=2,3,4,5,6）",
    "pending": false,
@@ -1853,7 +1853,7 @@
   },
   {
    "id": "17.1",
-   "score": null,
+   "score": 6,
    "question": "不放回抽 2 件恰 1 件不合格的概率",
    "answer": "16/45",
    "pending": false,
@@ -1944,7 +1944,7 @@
   },
   {
    "id": "17.2",
-   "score": null,
+   "score": 8,
    "question": "判断事件 A（第一次合格）与 B（第二次合格）是否独立",
    "answer": "不相互独立",
    "pending": false,
@@ -2075,7 +2075,7 @@
   },
   {
    "id": "18.1",
-   "score": null,
+   "score": 6,
    "question": "求 PB 与底面 ABCD 所成角的大小",
    "answer": "arctan(3√10/10)",
    "pending": false,
@@ -2206,7 +2206,7 @@
   },
   {
    "id": "18.2",
-   "score": null,
+   "score": 8,
    "question": "证 BD⊥平面 PAC，并求 A 到平面 PBC 的距离",
    "answer": "证明见解析；距离 2√2",
    "pending": false,
@@ -2377,7 +2377,7 @@
   },
   {
    "id": "19.1",
-   "score": null,
+   "score": 6,
    "question": "f(x)=sin x+cos2x 在 [0,π] 上的最大值与最小值",
    "answer": "最大值 9/8，最小值 0",
    "pending": false,
@@ -2508,7 +2508,7 @@
   },
   {
    "id": "19.2",
-   "score": null,
+   "score": 8,
    "question": "f 最小正周期；f(x)=m 在 [0,2026π] 恰 2026 解，求 m 范围",
    "answer": "T=2π；m∈(−2,0)∪{9/8}",
    "pending": false,
@@ -2679,7 +2679,7 @@
   },
   {
    "id": "20.1",
-   "score": null,
+   "score": 4,
    "question": "抛物线上到焦点 F 距离等于 4 的点坐标",
    "answer": "(3,±2√3)",
    "pending": false,
@@ -2770,7 +2770,7 @@
   },
   {
    "id": "20.2",
-   "score": null,
+   "score": 6,
    "question": "过 A 的直线交抛物线于 M,N，中点 P，求 |OP|²−(|MN|/2)²",
    "answer": "5",
    "pending": false,
@@ -2901,7 +2901,7 @@
   },
   {
    "id": "20.3",
-   "score": null,
+   "score": 8,
    "question": "以两弦为直径作圆，公共弦 XY 是否恒过与直线选取无关的定点 Q，并证唯一",
    "answer": "存在 Q(0,0)，唯一",
    "pending": false,
@@ -3072,7 +3072,7 @@
   },
   {
    "id": "21.1",
-   "score": null,
+   "score": 4,
    "question": "f(x)=x，求 V_f(0)",
    "answer": "R",
    "pending": false,
@@ -3163,7 +3163,7 @@
   },
   {
    "id": "21.2",
-   "score": null,
+   "score": 6,
    "question": "f(x)=m ln x−x，m≤0 时证对任意 x0，V_f(x0)={x0}",
    "answer": "证明见解析",
    "pending": false,
@@ -3294,7 +3294,7 @@
   },
   {
    "id": "21.3",
-   "score": null,
+   "score": 8,
    "question": "f_n(x)=x³+nx²+nx，对任意 x0，V 内两点间区间仍在 V 内，求 n 范围",
    "answer": "[0,3]",
    "pending": false,

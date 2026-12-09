@@ -423,9 +423,12 @@ def table_block(rows, nar, meta):
 def foot_block(detail, rows, nar):
     st = detail["statistics"]
     nstep = sum(len(r["ev"]["steps"]) for r in rows)
+    note = nar.get("points_note")
     if all(r["cp"]["score"] for r in rows):
         data = (f"数据：评分明细 {len(rows)} 单元 / {nstep} 步 / {int(st['known_points'])} 分，"
                 f"覆盖率 {st['coverage'] * 100:.0f}%。")
+        if note:
+            data = (f"数据：评分明细 {len(rows)} 单元 / {nstep} 步 / {int(st['known_points'])} 分；{note}。")
     else:
         data = (f"数据：评分明细 {len(rows)} 单元 / {nstep} 步；原卷未标逐小问分值，"
                 "故只报等权统计，不做分值加权。")

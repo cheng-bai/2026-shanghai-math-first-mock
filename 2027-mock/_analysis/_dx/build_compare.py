@@ -380,10 +380,11 @@ def block():
 </div>''')
 
     # ---- 05 reads (所有数字取自上面事实) ----
+    nscored = sum(1 for p in ps if p["weighted"])
     wmin = min((p["weighted"] for p in ps if p["weighted"]))
     wmax = max((p["weighted"] for p in ps if p["weighted"]))
-    wgap = min((p["weighted"] - p["mean"] for p in ps if p["weighted"]))
-    wgapmax = max((p["weighted"] - p["mean"] for p in ps if p["weighted"]))
+    wgap = min((round(p["weighted"], 1) - round(p["mean"], 1) for p in ps if p["weighted"]))
+    wgapmax = max((round(p["weighted"], 1) - round(p["mean"], 1) for p in ps if p["weighted"]))
     r_ranks = []
     for p in ps:
         order = sorted(DIMS, key=lambda d: -p["peaks"][d[0]])
@@ -406,7 +407,7 @@ def block():
         f'均值相近不同难：{hp["name"]} {fmt1(hp["mean"])} 对 {cm["name"]} {fmt1(cm["mean"])} 只差 '
         f'{fmt1(abs(round(hp["mean"], 1) - round(cm["mean"], 1)))}，难题却是 {hp["band_n"]["难题"]} 问 '
         f'{hp["band_s"]["难题"]} 分对 {cm["band_n"]["难题"]} 问 {cm["band_s"]["难题"]} 分，单步峰值 {hp["hmax"]} 对 {cm["hmax"]}。',
-        f'另一口径：四卷分值加权 {fmt1(wmin)}–{fmt1(wmax)}，比各自等权平均高 {wgap:.1f}–{wgapmax:.1f} 分，'
+        f'另一口径：{nscored} 卷分值加权 {fmt1(wmin)}–{fmt1(wmax)}，比各自等权平均高 {wgap:.1f}–{wgapmax:.1f} 分，'
         '分值压在填空尾段与解答后问上。',
         f'能力维度（点开 03）：R 条件推理有 {r_ok}/{len(ps)} 卷排第一或第二；最轻的一维全落在 V 表征或 I 交汇'
         f'（{v_min} 卷 V、{i_min} 卷 I）——难在翻译和链条，不在模块耦合。',
@@ -425,7 +426,8 @@ def block():
                f'只差 {fmt1(mid_gap)} 分。')
 
     foot = (f'数据：六卷评分明细（HCT-rules-v1.1），{tot_units} 个给分单元 / {tot_steps} 步；'
-            f'星级解析自各卷题面标注。嘉定、普陀原卷未标逐题分值，分值维度留空；'
+            f'嘉定原卷未印逐小问分值，按上海一模标准赋分；普陀原卷未标分值，分值维度留空；'
+            f'星级解析自各卷题面标注，'
             f'{ "、".join(p["name"] for p in unstarry) }无题面星级，不参加星级对比。')
 
     html = f'''{BEGIN}{CSS.replace(".cx", "#cmp")}
@@ -455,8 +457,8 @@ def block():
   <div class="lolli-desk">{"".join(svg)}</div>
   <div class="lolli-mob">{"".join(mob)}</div>
   <p class="cap">这一列数字是把每个小问按规则折算到 0–100 再取平均，也就是「等权规则均值」：
-  每个可给分的小问算 1 票，原卷给多少分不参与，所以六卷都算得出。四卷的分值加权写在右侧小字里，
-  是另一套算法，不参与这里的排序；嘉定、普陀原卷未标逐题分值，小字直接注明。</p>
+  每个可给分的小问算 1 票，原卷给多少分不参与，所以六卷都算得出。另五卷（含嘉定）的分值加权写在右侧小字里，
+  是另一套算法，不参与这里的排序；普陀原卷未标逐题分值，小字直接注明，嘉定按上海一模标准赋分。</p>
  </section>
 
  <section>
@@ -464,7 +466,7 @@ def block():
   {legend}
   {"".join(rows)}
   <p class="cap">把每个小问按难度分切成三档：≤34 基础、35–64 中档、≥65 难题。题数占比按各卷自己的单元数归一
-  （{unit_list}，按上表顺序），只看比例不看题数；分值占比只有四卷能算，嘉定、普陀那条留空并注明，不推算。</p>
+  （{unit_list}，按上表顺序），只看比例不看题数；分值占比五卷能算（嘉定按上海一模标准赋分），普陀那条留空并注明，不推算。</p>
  </section>
 
  <details class="fold">

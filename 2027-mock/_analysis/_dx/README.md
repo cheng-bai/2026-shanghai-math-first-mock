@@ -130,3 +130,7 @@ python3 2027-mock/_analysis/_dx/build_compare.py build --inject 2027-mock/index.
 - 开头结论 `verdict`、读图三步 `howto`、结尾 `reads` 都写成 f-string，数字从 `facts` 取，不手填；
 - 各区在主轴旁的形状标签在 `tag_tpl` 里按 key 取字段拼（≤12 字），换卷名或改说法只动这里；
 - 03 六个能力维度、04 命题方星级都是 `<details>`，默认收起，靠 CSS 的 `.fold .op:before` 出「＋ 展开 / － 收起」，不加 JS。
+嘉定配分：原卷未印逐小问分值，由 `2027-mock/_analysis/jiading/assign_points.py` 按上海一模标准
+（填空 4/5、选择 4/5、解答 14 与 18，按实有小问数取 6+8 或 4+6+8）补齐并断言总分 150，写回
+`run/评分明细.json` 与 `input.json`；写完再 `build_dx.py --inject jiading-first.html`，
+`build_compare.py build --inject 2027-mock/index.html`。普陀仍无分值，不推算。
