@@ -678,9 +678,32 @@
 <p><strong>【思路点评】</strong> 新定义题的通法只有一句：<strong>把定义翻译成「能不能在某段区间上稳定地排出上下次序」</strong>．第（1）问只需两式求交，发现交集退化成一点——「区间」必须真的是一段，这是本题设的第一个坑．第（2）问不必求 <span class="math inline">M</span> 的表达式，只要盯住三个差函数 <span class="math inline">D_{1},D_{2},D_{3}</span> 的零点：<span class="math inline">D_{1}</span> 增、<span class="math inline">D_{2}</span> 减、<span class="math inline">D_{3}</span> 的两个零点恰是 <span class="math inline">x=2,3</span>（因为 <span class="math inline">h_{2}(2)=h_{3}(2)=2</span>、<span class="math inline">h_{2}(3)=h_{3}(3)=2e</span> 是命题人埋好的「漂亮点」），于是次序只在 <span class="math inline">x_{1},x_{3},2,3</span> 四个位置翻转，临界 <span class="math inline">t</span> 也就是这四个翻转点重合时对应的值：<span class="math inline">\frac{21}{4}-e</span>、<span class="math inline">\frac32+\frac{2}{\sqrt e}</span>、<span class="math inline">4</span>、<span class="math inline">3+2e</span>．第（3）问是全卷的思想核心：②「割线斜率随位置严格递增」等价于 <span class="math inline">f</span> 严格凸，而 <span class="math inline">\frac{f(x)}{x}=K(0,x)</span> 正好是一族从原点出发的割线斜率，自然严格增；(ii) 则把「<span class="math inline">f</span> 与 <span class="math inline">x</span>、<span class="math inline">\sqrt x</span> 的大小关系」化成「<span class="math inline">g(x)</span> 与 <span class="math inline">1</span>、<span class="math inline">\frac{1}{\sqrt x}</span> 的大小关系」，用一增一减两条曲线<strong>至多一个交点</strong>，把 <span class="math inline">x_{0}</span> 与 <span class="math inline">1</span> 的大小分三种情形数清楚——数出的个数是 <span class="math inline">2</span> 还是 <span class="math inline">4</span>，就成了 <span class="math inline">x_{0}=1</span> 的判据．</p>
 </blockquote>
   </div></article>
-  <h2>附：全卷结构与难度分布</h2>
   </div>
 </main>
+<section class="wrap directory appendix" aria-labelledby="appendix">
+  <h2 id="appendix">附：全卷结构与难度分布</h2>
+  <table>
+    <thead><tr><th>题型</th><th>题号</th><th>题数</th><th>分值</th><th>小计</th></tr></thead>
+    <tbody>
+      <tr><td>填空题</td><td><a href="#q1">1</a>–<a href="#q6">6</a>　·　<a href="#q7">7</a>–<a href="#q12">12</a></td><td>12</td><td>4 分 ×6、5 分 ×6</td><td>54</td></tr>
+      <tr><td>选择题</td><td><a href="#q13">13</a>–<a href="#q16">16</a></td><td>4</td><td>4 分 ×2、5 分 ×2</td><td>18</td></tr>
+      <tr><td>解答题</td><td><a href="#q17">17</a>–<a href="#q21">21</a></td><td>5</td><td>共 78 分（原卷未标逐题分值）</td><td>78</td></tr>
+      <tr><td><strong>全卷</strong></td><td>1–21</td><td>21</td><td>—</td><td><strong>150</strong></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:22px">按题面标注的难度星级统计（本卷原卷未标注逐题分值，故只列题数与题号）：</p>
+  <table>
+    <thead><tr><th>难度</th><th>题数</th><th>题号</th></tr></thead>
+    <tbody>
+      <tr><td>★</td><td>4</td><td><a href="#q1">1</a>、<a href="#q2">2</a>、<a href="#q3">3</a>、<a href="#q5">5</a></td></tr>
+      <tr><td>★★</td><td>5</td><td><a href="#q4">4</a>、<a href="#q6">6</a>、<a href="#q7">7</a>、<a href="#q13">13</a>、<a href="#q14">14</a></td></tr>
+      <tr><td>★★★</td><td>3</td><td><a href="#q8">8</a>、<a href="#q9">9</a>、<a href="#q17">17</a></td></tr>
+      <tr><td>★★★★</td><td>6</td><td><a href="#q10">10</a>、<a href="#q11">11</a>、<a href="#q15">15</a>、<a href="#q16">16</a>、<a href="#q18">18</a>、<a href="#q19">19</a></td></tr>
+      <tr><td>★★★★★</td><td>3</td><td><a href="#q12">12</a>、<a href="#q20">20</a>、<a href="#q21">21</a></td></tr>
+    </tbody>
+  </table>
+  <p>★★★★★ 3 题（12、20、21）；★★★★ 6 题（10、11、15、16、18、19）；★★ 及以下 9 题。逐题分值原卷未标注，未做分值加权。</p>
+</section>
 <footer class="wrap footer">
   <a href="#top">回到顶部</a>
 </footer>
