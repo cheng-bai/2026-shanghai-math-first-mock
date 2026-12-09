@@ -126,3 +126,7 @@ python3 2027-mock/_analysis/_dx/build_compare.py build --inject 2027-mock/index.
 口径：主轴只用六卷齐全的等权规则均值；分值加权仅四卷有，只作右侧旁注，不与主轴同刻度；
 嘉定、普陀未标逐题分值，档位分值维度留空并注明；星级只从四卷题面解析，崇明、嘉定排除并说明。
 数据源固定为 `_analysis/huangpu/评分明细.json` 与 `_analysis/<卷>/run/`（普陀 `run2/`），**不要手填数字**。
+改文案的位置（全部在 `block()` 里）：
+- 开头结论 `verdict`、读图三步 `howto`、结尾 `reads` 都写成 f-string，数字从 `facts` 取，不手填；
+- 各区在主轴旁的形状标签在 `tag_tpl` 里按 key 取字段拼（≤12 字），换卷名或改说法只动这里；
+- 03 六个能力维度、04 命题方星级都是 `<details>`，默认收起，靠 CSS 的 `.fold .op:before` 出「＋ 展开 / － 收起」，不加 JS。

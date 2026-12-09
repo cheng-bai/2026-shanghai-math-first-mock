@@ -108,8 +108,16 @@ CSS = """<style>.cx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;-
 .cx .kicker{font-size:12px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
 .cx h2.t{font-size:33px;line-height:1.26;margin:12px 0 8px;font-weight:600;letter-spacing:.02em}
 .cx h2.t em{font-style:normal;color:var(--acc)}
-.cx .lede{font-size:15px;color:var(--mut);max-width:720px;margin:0}
-.cx .kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:30px}
+.cx .verdict{font-size:19px;line-height:1.9;margin:16px 0 0;max-width:820px}
+.cx .verdict em{font-style:normal;color:var(--acc);font-weight:600}
+.cx .howto{border:1px solid var(--rule);background:#F6F1E7;padding:16px 22px 18px;margin-top:26px}
+.cx .howto .h{font-size:11.5px;letter-spacing:.2em;color:var(--mut);margin-bottom:8px}
+.cx .howto ol{margin:0;padding-left:18px}
+.cx .howto li{font-size:13.5px;line-height:1.8;color:var(--ink);margin:2px 0}
+.cx .howto b{font-weight:600;border-bottom:1px solid var(--rule)}
+.cx .howto li b.acc{color:var(--acc);border-bottom:0}
+.cx .lead-in{font-size:13px;color:var(--mut);margin:22px 0 -6px}
+.cx .kpi{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:30px}
 .cx .kpi div{padding:20px 18px 18px;border-left:1px solid var(--rule)}
 .cx .kpi div:first-child{border-left:0;padding-left:0}
 .cx .kpi b{display:block;font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;font-size:32px;line-height:1.12;letter-spacing:-.01em}
@@ -120,10 +128,22 @@ CSS = """<style>.cx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;-
 .cx .sh h3{font-size:18px;margin:0;letter-spacing:.06em;font-weight:600}
 .cx .sh .no{font-family:Georgia,serif;font-size:12px;color:var(--acc);letter-spacing:.1em}
 .cx .sh .sub{font-size:12px;color:var(--mut);justify-self:end;text-align:right;letter-spacing:.03em}
+.cx .fold{margin-top:52px}
+.cx .fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto 1fr auto;
+ gap:14px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:9px}
+.cx .fold>summary::-webkit-details-marker{display:none}
+.cx .fold>summary h3{font-size:18px;margin:0;letter-spacing:.06em;font-weight:600}
+.cx .fold>summary .no{font-family:Georgia,serif;font-size:12px;color:var(--acc);letter-spacing:.1em}
+.cx .fold>summary .sub{font-size:12px;color:var(--mut);justify-self:end;letter-spacing:.03em}
+.cx .fold>summary .op{font-size:11.5px;color:var(--acc);letter-spacing:.12em;white-space:nowrap}
+.cx .fold .op:before{content:"＋ 展开"}
+.cx .fold[open] .op:before{content:"－ 收起"}
+.cx .fold .body{padding-top:22px}
 .cx .cap{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.75}
 .cx svg{display:block;width:100%;height:auto}
 .cx svg .nm{font-size:14.5px;fill:var(--ink)}
 .cx svg .nms{font-size:10.5px;fill:#9A9184;letter-spacing:.04em}
+.cx svg .tag{font-size:9.8px;fill:#5C5549;letter-spacing:.03em}
 .cx svg .vh{fill:var(--mut);font-size:11px;letter-spacing:.08em}
 .cx svg .ax{font-family:Georgia,serif;font-size:10.5px;fill:#9A9184}
 .cx svg .val{font-family:"Iowan Old Style",Georgia,serif;font-size:21px;fill:var(--ink)}
@@ -142,17 +162,17 @@ CSS = """<style>.cx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;-
 .cx .track.empty{position:relative;height:12px;margin-top:4px;border:1px dashed #CFC7B7;background:transparent}
 .cx .track.empty span{font-size:9.5px;color:#8C8375;letter-spacing:.05em;line-height:12px;padding-left:6px}
 .cx .lolli-mob{display:none}
-.cx .mrow{display:grid;grid-template-columns:86px 1fr 78px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EFEAE0}
+.cx .mrow{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EFEAE0}
 .cx .mrow:last-of-type{border-bottom:0}
 .cx .mname b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
-.cx .mname small{display:block;font-size:9.5px;color:#9A9184;letter-spacing:.03em}
+.cx .mname small{display:block;font-size:9px;color:#9A9184;letter-spacing:0;line-height:1.45}
 .cx .mtrack{position:relative;height:1px;background:#D9D2C4}
 .cx .mtrack i{position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateX(-4.5px)}
 .cx .mtrack i.acc{background:var(--acc)}
 .cx .mval{font-family:"Iowan Old Style",Georgia,serif;font-size:17px;text-align:right}
 .cx .mval.acc{color:var(--acc)}
 .cx .mval small{display:block;white-space:normal;font-family:"Songti SC",serif;font-size:9px;color:#9A9184;letter-spacing:.02em;line-height:1.5}
-.cx .mobax{display:grid;grid-template-columns:86px 1fr 78px;gap:10px;align-items:center;font-size:9px;color:#9A9184;padding-bottom:5px}
+.cx .mobax{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;font-size:9px;color:#9A9184;padding-bottom:5px}
 .cx .mobax .mline{position:relative;height:1px;background:#EFEAE0}
 .cx .mobax .mline b{position:absolute;left:68.75%;top:-7px;transform:translateX(-50%);font-weight:400;font-size:9px}
 .cx .track span{display:block;font-size:10px;color:#4A443A;line-height:15px;padding-left:6px;overflow:hidden;white-space:nowrap}
@@ -175,13 +195,20 @@ CSS = """<style>.cx{--ink:#14120F;--mut:#6E675C;--rule:#D9D2C4;--paper:#FBF9F5;-
 .cx .reads li:before{content:"";position:absolute;left:0;top:19px;width:6px;height:6px;background:var(--acc)}
 .cx .reads li:last-child{border-bottom:0}
 .cx .foot{font-size:11.5px;color:var(--mut);line-height:1.8;margin-top:34px;border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:1000px){
+ .cx .fold>summary .sub{display:none}
+}
 @media (max-width:760px){
  .cx{padding:32px 20px 40px;margin-top:20px}
  .cx h2.t{font-size:25px}
  .cx .kpi{grid-template-columns:1fr 1fr}
  .cx .kpi div{border-left:0;padding:14px 0 12px;border-bottom:1px solid var(--rule)}
- .cx .kpi div:nth-child(3){border-bottom:0}
- .cx .kpi div:nth-child(4){border-bottom:0}
+ .cx .kpi div:nth-child(3){grid-column:1/-1;border-bottom:0}
+ .cx .verdict{font-size:15.5px;line-height:1.85}
+ .cx .howto{padding:14px 16px 16px}
+ .cx .howto li{font-size:12.5px}
+ .cx .fold>summary{grid-template-columns:auto 1fr auto;gap:10px}
+ .cx .fold>summary .sub{display:none}
  .cx .brow{grid-template-columns:64px 1fr;row-gap:4px}
  .cx .tracks{grid-template-columns:22px 1fr;gap:3px 6px}
  .cx .tl{font-size:9px}
@@ -213,10 +240,23 @@ def block():
     L, R = 150, 756
     DOM0, DOM1 = 24.0, 40.0
     x = lambda v: L + (v - DOM0) / (DOM1 - DOM0) * (R - L)
-    svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="六卷等权规则均值点线图">']
-    svg.append('<text x="112" y="66" text-anchor="end" class="vh">卷别</text>')
-    svg.append('<text x="740" y="66" class="vh">等权均值</text>')
-    svg.append('<text x="800" y="66" class="vh">档位 / 另一口径</text>')
+
+    hp0 = [p for p in ps if p["key"] == "huangpu"][0]
+    cm0 = [p for p in ps if p["key"] == "chongming"][0]
+    dw_hp = abs(round(hp0["mean"], 1) - round(cm0["mean"], 1))
+    tag_tpl = {
+        "putuo":     lambda d: f'难题 {d["band_n"]["难题"]} 问，尾部最重',
+        "huangpu":   lambda d: f'{d["band_n"]["难题"]} 问压轴，排第二',
+        "chongming": lambda d: f'难题 {d["band_n"]["难题"]} 问，差黄浦 {dw_hp}',
+        "pudong":    lambda d: f'难题 {d["band_n"]["难题"]} 问，中档 {d["band_n"]["中档"]}',
+        "changning": lambda d: f'难题 {d["band_n"]["难题"]} 问，基础 {d["band_n"]["基础"]}',
+        "jiading":   lambda d: f'{d["band_n"]["基础"]} 问基础，零难题',
+    }
+
+    svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="六卷平均难度分点线图">']
+    svg.append('<text x="8" y="66" class="vh">卷别</text>')
+    svg.append('<text x="772" y="66" text-anchor="end" class="vh">平均难度分</text>')
+    svg.append('<text x="800" y="66" class="vh">难题问数 / 另一口径</text>')
     svg.append(f'<line x1="{L}" y1="74" x2="{L}" y2="446" stroke="#D9D2C4"/>')
     svg.append(f'<line x1="{L}" y1="446" x2="{R}" y2="446" stroke="#D9D2C4"/>')
     svg.append(f'<line x1="{x(35):.0f}" y1="78" x2="{x(35):.0f}" y2="446" stroke="#C9C2B4" stroke-dasharray="3 5"/>')
@@ -226,17 +266,17 @@ def block():
     for i, p in enumerate(by_mean):
         y = 108 + i * 56
         hi = " val hi" if p is top else " val"
-        svg.append(f'<text x="112" y="{y + 4}" text-anchor="end" class="nm">{p["name"]}</text>')
-        svg.append(f'<text x="112" y="{y + 21}" text-anchor="end" class="nms">{p["n"]} 个给分单元 · {p["steps"]} 步</text>')
+        svg.append(f'<text x="8" y="{y - 2}" class="nm">{p["name"]}</text>')
+        svg.append(f'<text x="8" y="{y + 18}" class="tag">{tag_tpl[p["key"]](p)}</text>')
         svg.append(f'<line x1="{L}" y1="{y + 4}" x2="{x(p["mean"]):.1f}" y2="{y + 4}" stroke="#D9D2C4"/>')
         svg.append(f'<circle cx="{x(p["mean"]):.1f}" cy="{y + 4}" r="5" fill="{"#9E3B2E" if p is top else "#14120F"}"/>')
-        svg.append(f'<text x="740" y="{y + 10}" class="{hi}">{fmt1(p["mean"])}</text>')
+        svg.append(f'<text x="772" y="{y + 10}" text-anchor="end" class="{hi}">{fmt1(p["mean"])}</text>')
         hard = p["band_n"]["难题"]
-        svg.append(f'<text x="800" y="{y + 2}" class="note">难题档 {hard} 问</text>')
+        svg.append(f'<text x="800" y="{y + 2}" class="note">难题 {hard} 问</text>')
         if p["weighted"]:
-            svg.append(f'<text x="800" y="{y + 18}" class="note">分值加权 {fmt1(p["weighted"])}（另一口径）</text>')
+            svg.append(f'<text x="800" y="{y + 18}" class="note">加权 {fmt1(p["weighted"])}（另一口径）</text>')
         else:
-            svg.append(f'<text x="800" y="{y + 18}" class="note">原卷未标逐题分值</text>')
+            svg.append(f'<text x="800" y="{y + 18}" class="note">原卷未标分值</text>')
     svg.append('</svg>')
 
     def pct(v):
@@ -249,7 +289,7 @@ def block():
         cls = "mval acc" if p is top else "mval"
         dot = " acc" if p is top else ""
         mob.append(f'''<div class="mrow">
- <div class="mname"><b>{p["name"]}</b><small>{p["n"]} 单元 · {p["steps"]} 步</small></div>
+ <div class="mname"><b>{p["name"]}</b><small>{tag_tpl[p["key"]](p)}</small></div>
  <div class="mtrack"><i class="{dot.strip()}" style="left:{pct(p["mean"]):.1f}%"></i></div>
  <div class="{cls}">{fmt1(p["mean"])}<small>{sub}</small></div>
 </div>''')
@@ -257,9 +297,9 @@ def block():
 
     # ---- 02 bands ----
     colors = {"基础": "#DAD3C4", "中档": "#9A9184", "难题": "#9E3B2E"}
-    legend = ('<div class="legend"><span><i style="background:#DAD3C4"></i>基础（D≤34）</span>'
-              '<span><i style="background:#9A9184"></i>中档（35–64）</span>'
-              '<span><i style="background:#9E3B2E"></i>难题（≥65）</span>'
+    legend = ('<div class="legend"><span><i style="background:#DAD3C4"></i>基础 · 难度分 ≤34</span>'
+              '<span><i style="background:#9A9184"></i>中档 · 35–64</span>'
+              '<span><i style="background:#9E3B2E"></i>难题 · ≥65</span>'
               '</div>')
 
     def tracks(p, mode):
@@ -357,23 +397,32 @@ def block():
     v_min = sum(1 for p in ps if min(p["peaks"], key=p["peaks"].get) == "V")
     i_min = sum(1 for p in ps if min(p["peaks"], key=p["peaks"].get) == "I")
     reads = [
-        f'{top["name"]}的等权均值 {fmt1(top["mean"])}，比最轻的{low["name"]}（{fmt1(low["mean"])}）高 {fmt1(spread)} 分；'
-        f'它的 {top["n"]} 个单元里有 {top["band_n"]["难题"]} 个落在难题档，六卷中最多。',
-        f'{low["name"]}难题档 {low["band_n"]["难题"]} 问、基础档占 {low["band_n"]["基础"] / low["n"] * 100:.1f}%，六卷里形状最平'
-        + ('，基础档占比也是六卷最高。' if base_max is low else
-           f'；基础档占比最高的是{base_max["name"]}（{base_max["band_n"]["基础"]} 问，'
-           f'{base_max["band_n"]["基础"] / base_max["n"] * 100:.1f}%）。'),
-        f'均值接近、形状不同：黄浦 {fmt1(hp["mean"])} 对崇明 {fmt1(cm["mean"])} 只差 {fmt1(abs(round(hp["mean"], 1) - round(cm["mean"], 1)))}，'
-        f'难题档却是 {hp["band_n"]["难题"]} 问 {hp["band_s"]["难题"]} 分对 {cm["band_n"]["难题"]} 问 {cm["band_s"]["难题"]} 分，'
-        f'单步峰值 {hp["hmax"]} 对 {cm["hmax"]}。',
-        f'四卷的分值加权落在 {fmt1(wmin)}–{fmt1(wmax)}，比各自等权均值高 {wgap:.1f}–{wgapmax:.1f} 分：'
-        '分值向填空尾段与解答后问倾斜，等权均值会把这一层压平。',
-        f'六维里 R（条件推理）有 {r_ok}/{len(ps)} 卷排第一或第二；最轻的一维全部落在 V（表征转换）或 I（知识交汇）'
-        f'（{v_min} 卷是 V、{i_min} 卷是 I）：六套卷的难度来自翻译与链条，而不是模块耦合。',
-        '口径提醒：权重与阈值未实测校准，规则指数不是失分率；星级是命题方的主观标注，与规则分不同源、不互相替代；'
-        f'六卷单元数 {unit_list} 不齐，占比已按各自单元数归一，跨卷比较只认比例不认题数。',
+        f'高低：{top["name"]} {fmt1(top["mean"])} 最重，{low["name"]} {fmt1(low["mean"])} 最轻，六卷极差 {fmt1(spread)}。',
+        f'形状：{low["name"]} {low["band_n"]["基础"]} 问基础、{low["band_n"]["难题"]} 问难题，六卷最平'
+        + (f'，基础占比 {low["band_n"]["基础"] / low["n"] * 100:.1f}% 也是最高。' if base_max is low else
+           f'；基础占比最高的是{base_max["name"]}（{base_max["band_n"]["基础"]} 问，'
+           f'{base_max["band_n"]["基础"] / base_max["n"] * 100:.1f}%）。')
+        + f'{top["name"]} {top["band_n"]["难题"]} 问难题，尾部最重。',
+        f'均值相近不同难：{hp["name"]} {fmt1(hp["mean"])} 对 {cm["name"]} {fmt1(cm["mean"])} 只差 '
+        f'{fmt1(abs(round(hp["mean"], 1) - round(cm["mean"], 1)))}，难题却是 {hp["band_n"]["难题"]} 问 '
+        f'{hp["band_s"]["难题"]} 分对 {cm["band_n"]["难题"]} 问 {cm["band_s"]["难题"]} 分，单步峰值 {hp["hmax"]} 对 {cm["hmax"]}。',
+        f'另一口径：四卷分值加权 {fmt1(wmin)}–{fmt1(wmax)}，比各自等权平均高 {wgap:.1f}–{wgapmax:.1f} 分，'
+        '分值压在填空尾段与解答后问上。',
+        f'能力维度（点开 03）：R 条件推理有 {r_ok}/{len(ps)} 卷排第一或第二；最轻的一维全落在 V 表征或 I 交汇'
+        f'（{v_min} 卷 V、{i_min} 卷 I）——难在翻译和链条，不在模块耦合。',
+        '口径：权重与阈值未实测校准，难度分不是失分率；星级是命题方标注，与难度分不是一把尺；'
+        f'六卷单元数 {unit_list} 不齐，占比已按各自单元数归一，跨卷只认比例。',
     ]
     reads_html = "<li>" + "</li><li>".join(reads) + "</li>"
+
+    # ---- 开场结论与读法 ----
+    mid4 = by_mean[1:-1]
+    mid_hi, mid_lo = mid4[0], mid4[-1]
+    mid_gap = mid_hi["mean"] - mid_lo["mean"]
+    verdict = (f'{top["name"]}最难（<em>{fmt1(top["mean"])}</em>），{low["name"]}最浅（<em>{fmt1(low["mean"])}</em>），'
+               f'六卷极差 {fmt1(spread)}；'
+               f'{"、".join(p["name"] for p in mid4)}挤在 {fmt1(mid_lo["mean"])}–{fmt1(mid_hi["mean"])} 之间，'
+               f'只差 {fmt1(mid_gap)} 分。')
 
     foot = (f'数据：六卷评分明细（HCT-rules-v1.1），{tot_units} 个给分单元 / {tot_steps} 步；'
             f'星级解析自各卷题面标注。嘉定、普陀原卷未标逐题分值，分值维度留空；'
@@ -383,49 +432,62 @@ def block():
  <div class="mast">
   <div class="kicker">六区 · 2027 一模 · 横向比较</div>
   <h2 class="t">六份卷子，<em>一把尺</em></h2>
-  <p class="lede">主轴只放一个六卷齐全的指标：每个小问 1 票的等权规则指数。分值加权只有四卷算得出，
-  只在旁注里出现，不跟主轴同刻度排序。</p>
+  <p class="verdict">{verdict}</p>
  </div>
+
+ <div class="howto">
+  <div class="h">怎么读</div>
+  <ol>
+   <li>横轴是<b>平均难度分</b>（0–100），<b>越靠右越难</b>；一行一卷。</li>
+   <li>行的上下只是按分数从高到低排，<b>要比的是点的左右</b>；卷名下面一行是这卷的形状特征。</li>
+   <li>灰虚线 35 是「中档」的分界；<b class="acc">朱砂</b>是全卷最高的一卷；右侧两行小字是难题问数、分值加权（另一口径）。</li>
+  </ol>
+ </div>
+
  <div class="kpi">
-  <div><b>{fmt1(low["mean"])}<small>→</small>{fmt1(top["mean"])}</b><i>等权均值区间，极差 {fmt1(spread)}</i></div>
   <div><b>{tot_units}<small>单元</small></b><i>六卷合计 · {tot_steps} 步</i></div>
-  <div><b>{tot_hard}<small>问</small></b><i>六卷难题档合计（≥65 分）</i></div>
-  <div><b>{base_max["band_n"]["基础"] / base_max["n"] * 100:.1f}<small>%</small></b><i>基础档占比最高：{base_max["name"]}</i></div>
+  <div><b>{tot_hard}<small>问</small></b><i>六卷难题合计（难度分 ≥65）</i></div>
+  <div><b>{base_max["band_n"]["基础"] / base_max["n"] * 100:.1f}<small>%</small></b><i>基础占比最高：{base_max["name"]}（{base_max["band_n"]["基础"]} 问）</i></div>
  </div>
 
  <section>
-  <div class="sh"><span class="no">01</span><h3>主轴：等权规则均值</h3><span class="sub">六卷齐全 · 每小问 1 票 · 0–100</span></div>
+  <div class="sh"><span class="no">01</span><h3>平均难度分（0–100）</h3><span class="sub">每个可给分的小问算一票，分值不参与</span></div>
   <div class="lolli-desk">{"".join(svg)}</div>
   <div class="lolli-mob">{"".join(mob)}</div>
-  <p class="cap">点线右端为均值；灰虚线是基础／中档的分界 35。分值加权（四卷）写在右侧小字里，是另一套口径，
-  不参与这里的排序。嘉定、普陀原卷未标逐题分值，右侧只标「原卷未标逐题分值」。</p>
+  <p class="cap">这一列数字是把每个小问按规则折算到 0–100 再取平均，也就是「等权规则均值」：
+  每个可给分的小问算 1 票，原卷给多少分不参与，所以六卷都算得出。四卷的分值加权写在右侧小字里，
+  是另一套算法，不参与这里的排序；嘉定、普陀原卷未标逐题分值，小字直接注明。</p>
  </section>
 
  <section>
-  <div class="sh"><span class="no">02</span><h3>形状：档位分布</h3><span class="sub">上条＝题数占比 · 下条＝分值占比</span></div>
+  <div class="sh"><span class="no">02</span><h3>难易三档：每题落在哪一档</h3><span class="sub">上条＝题数占比 · 下条＝分值占比</span></div>
   {legend}
   {"".join(rows)}
-  <p class="cap">题数占比按各卷单元数归一（{unit_list}），只看比例不看题数。分值占比只有四卷能算：
-  嘉定、普陀原卷未标逐题分值，下条留空并注明，不推算、不摊派。</p>
+  <p class="cap">把每个小问按难度分切成三档：≤34 基础、35–64 中档、≥65 难题。题数占比按各卷自己的单元数归一
+  （{unit_list}，按上表顺序），只看比例不看题数；分值占比只有四卷能算，嘉定、普陀那条留空并注明，不推算。</p>
  </section>
 
- <section>
-  <div class="sh"><span class="no">03</span><h3>六维画像</h3><span class="sub">各小问取步骤峰值后平均 · 0–2</span></div>
-  <div class="matrix">{"".join(head)}{"".join(mrows)}</div>
-  <p class="cap">每列六卷在同一刻度上；底色越深表示该维越重，朱砂数字为该列最高值。各卷给分单元数不同（{unit_list}，按左列自上而下），
-  维度峰值是「卷内画像」，用来比较形状，不换算成总分。</p>
- </section>
+ <details class="fold">
+  <summary><span class="no">03</span><h3>六个能力维度</h3><span class="sub">K 知识识别 · R 条件推理 · A 运算负荷 · V 表征转换 · P 参数边界 · I 知识交汇</span><span class="op"></span></summary>
+  <div class="body">
+   <div class="matrix">{"".join(head)}{"".join(mrows)}</div>
+   <p class="cap">数值越高，说明这一步越吃这种能力。每列六卷在同一刻度上；底色越深表示该维越重，
+   朱砂数字为该列最高值。各卷给分单元数不同（{unit_list}，按左列自上而下），这一列是用来比较形状的，不换算成总分。</p>
+  </div>
+ </details>
+
+ <details class="fold">
+  <summary><span class="no">04</span><h3>命题方星级（仅四卷）</h3><span class="sub">按题数 · 崇明、嘉定无题面星级</span><span class="op"></span></summary>
+  <div class="body">
+   {star_legend}
+   {"".join(srows)}
+   <p class="cap">{"、".join(p["name"] for p in unstarry)}原卷题面没标星级，不参加本节。星级是命题方自己的标注，
+   与 01 的难度分不是同一把尺，只能看分布形状。</p>
+  </div>
+ </details>
 
  <section>
-  <div class="sh"><span class="no">04</span><h3>星级分布</h3><span class="sub">仅四卷有题面星级 · 按题数</span></div>
-  {star_legend}
-  {"".join(srows)}
-  <p class="cap">{"、".join(p["name"] for p in unstarry)}原卷无题面星级，不参加本节；星级是命题方标注，
-  与 01 的规则分不是同一把尺，只能看分布形状。</p>
- </section>
-
- <section>
-  <div class="sh"><span class="no">05</span><h3>读法</h3><span class="sub">从上面四张图直接读出的差异</span></div>
+  <div class="sh"><span class="no">05</span><h3>读法</h3><span class="sub">从上面几张图直接读出的差异</span></div>
   <ul class="reads">{reads_html}</ul>
   <p class="foot">{foot}</p>
  </section>

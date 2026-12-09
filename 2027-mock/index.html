@@ -48,8 +48,16 @@
 #cmp .kicker{font-size:12px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
 #cmp h2.t{font-size:33px;line-height:1.26;margin:12px 0 8px;font-weight:600;letter-spacing:.02em}
 #cmp h2.t em{font-style:normal;color:var(--acc)}
-#cmp .lede{font-size:15px;color:var(--mut);max-width:720px;margin:0}
-#cmp .kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:30px}
+#cmp .verdict{font-size:19px;line-height:1.9;margin:16px 0 0;max-width:820px}
+#cmp .verdict em{font-style:normal;color:var(--acc);font-weight:600}
+#cmp .howto{border:1px solid var(--rule);background:#F6F1E7;padding:16px 22px 18px;margin-top:26px}
+#cmp .howto .h{font-size:11.5px;letter-spacing:.2em;color:var(--mut);margin-bottom:8px}
+#cmp .howto ol{margin:0;padding-left:18px}
+#cmp .howto li{font-size:13.5px;line-height:1.8;color:var(--ink);margin:2px 0}
+#cmp .howto b{font-weight:600;border-bottom:1px solid var(--rule)}
+#cmp .howto li b.acc{color:var(--acc);border-bottom:0}
+#cmp .lead-in{font-size:13px;color:var(--mut);margin:22px 0 -6px}
+#cmp .kpi{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:30px}
 #cmp .kpi div{padding:20px 18px 18px;border-left:1px solid var(--rule)}
 #cmp .kpi div:first-child{border-left:0;padding-left:0}
 #cmp .kpi b{display:block;font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;font-size:32px;line-height:1.12;letter-spacing:-.01em}
@@ -60,10 +68,22 @@
 #cmp .sh h3{font-size:18px;margin:0;letter-spacing:.06em;font-weight:600}
 #cmp .sh .no{font-family:Georgia,serif;font-size:12px;color:var(--acc);letter-spacing:.1em}
 #cmp .sh .sub{font-size:12px;color:var(--mut);justify-self:end;text-align:right;letter-spacing:.03em}
+#cmp .fold{margin-top:52px}
+#cmp .fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto 1fr auto;
+ gap:14px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:9px}
+#cmp .fold>summary::-webkit-details-marker{display:none}
+#cmp .fold>summary h3{font-size:18px;margin:0;letter-spacing:.06em;font-weight:600}
+#cmp .fold>summary .no{font-family:Georgia,serif;font-size:12px;color:var(--acc);letter-spacing:.1em}
+#cmp .fold>summary .sub{font-size:12px;color:var(--mut);justify-self:end;letter-spacing:.03em}
+#cmp .fold>summary .op{font-size:11.5px;color:var(--acc);letter-spacing:.12em;white-space:nowrap}
+#cmp .fold .op:before{content:"＋ 展开"}
+#cmp .fold[open] .op:before{content:"－ 收起"}
+#cmp .fold .body{padding-top:22px}
 #cmp .cap{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.75}
 #cmp svg{display:block;width:100%;height:auto}
 #cmp svg .nm{font-size:14.5px;fill:var(--ink)}
 #cmp svg .nms{font-size:10.5px;fill:#9A9184;letter-spacing:.04em}
+#cmp svg .tag{font-size:9.8px;fill:#5C5549;letter-spacing:.03em}
 #cmp svg .vh{fill:var(--mut);font-size:11px;letter-spacing:.08em}
 #cmp svg .ax{font-family:Georgia,serif;font-size:10.5px;fill:#9A9184}
 #cmp svg .val{font-family:"Iowan Old Style",Georgia,serif;font-size:21px;fill:var(--ink)}
@@ -82,17 +102,17 @@
 #cmp .track.empty{position:relative;height:12px;margin-top:4px;border:1px dashed #CFC7B7;background:transparent}
 #cmp .track.empty span{font-size:9.5px;color:#8C8375;letter-spacing:.05em;line-height:12px;padding-left:6px}
 #cmp .lolli-mob{display:none}
-#cmp .mrow{display:grid;grid-template-columns:86px 1fr 78px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EFEAE0}
+#cmp .mrow{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EFEAE0}
 #cmp .mrow:last-of-type{border-bottom:0}
 #cmp .mname b{display:block;font-size:13.5px;font-weight:600;line-height:1.45}
-#cmp .mname small{display:block;font-size:9.5px;color:#9A9184;letter-spacing:.03em}
+#cmp .mname small{display:block;font-size:9px;color:#9A9184;letter-spacing:0;line-height:1.45}
 #cmp .mtrack{position:relative;height:1px;background:#D9D2C4}
 #cmp .mtrack i{position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateX(-4.5px)}
 #cmp .mtrack i.acc{background:var(--acc)}
 #cmp .mval{font-family:"Iowan Old Style",Georgia,serif;font-size:17px;text-align:right}
 #cmp .mval.acc{color:var(--acc)}
 #cmp .mval small{display:block;white-space:normal;font-family:"Songti SC",serif;font-size:9px;color:#9A9184;letter-spacing:.02em;line-height:1.5}
-#cmp .mobax{display:grid;grid-template-columns:86px 1fr 78px;gap:10px;align-items:center;font-size:9px;color:#9A9184;padding-bottom:5px}
+#cmp .mobax{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;font-size:9px;color:#9A9184;padding-bottom:5px}
 #cmp .mobax .mline{position:relative;height:1px;background:#EFEAE0}
 #cmp .mobax .mline b{position:absolute;left:68.75%;top:-7px;transform:translateX(-50%);font-weight:400;font-size:9px}
 #cmp .track span{display:block;font-size:10px;color:#4A443A;line-height:15px;padding-left:6px;overflow:hidden;white-space:nowrap}
@@ -115,13 +135,20 @@
 #cmp .reads li:before{content:"";position:absolute;left:0;top:19px;width:6px;height:6px;background:var(--acc)}
 #cmp .reads li:last-child{border-bottom:0}
 #cmp .foot{font-size:11.5px;color:var(--mut);line-height:1.8;margin-top:34px;border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:1000px){
+ #cmp .fold>summary .sub{display:none}
+}
 @media (max-width:760px){
  #cmp{padding:32px 20px 40px;margin-top:20px}
  #cmp h2.t{font-size:25px}
  #cmp .kpi{grid-template-columns:1fr 1fr}
  #cmp .kpi div{border-left:0;padding:14px 0 12px;border-bottom:1px solid var(--rule)}
- #cmp .kpi div:nth-child(3){border-bottom:0}
- #cmp .kpi div:nth-child(4){border-bottom:0}
+ #cmp .kpi div:nth-child(3){grid-column:1/-1;border-bottom:0}
+ #cmp .verdict{font-size:15.5px;line-height:1.85}
+ #cmp .howto{padding:14px 16px 16px}
+ #cmp .howto li{font-size:12.5px}
+ #cmp .fold>summary{grid-template-columns:auto 1fr auto;gap:10px}
+ #cmp .fold>summary .sub{display:none}
  #cmp .brow{grid-template-columns:64px 1fr;row-gap:4px}
  #cmp .tracks{grid-template-columns:22px 1fr;gap:3px 6px}
  #cmp .tl{font-size:9px}
@@ -138,51 +165,60 @@
  <div class="mast">
   <div class="kicker">六区 · 2027 一模 · 横向比较</div>
   <h2 class="t">六份卷子，<em>一把尺</em></h2>
-  <p class="lede">主轴只放一个六卷齐全的指标：每个小问 1 票的等权规则指数。分值加权只有四卷算得出，
-  只在旁注里出现，不跟主轴同刻度排序。</p>
+  <p class="verdict">普陀区最难（<em>39.0</em>），嘉定区最浅（<em>26.0</em>），六卷极差 13.0；黄浦区、崇明区、浦东新区、长宁区挤在 30.0–32.0 之间，只差 2.0 分。</p>
  </div>
+
+ <div class="howto">
+  <div class="h">怎么读</div>
+  <ol>
+   <li>横轴是<b>平均难度分</b>（0–100），<b>越靠右越难</b>；一行一卷。</li>
+   <li>行的上下只是按分数从高到低排，<b>要比的是点的左右</b>；卷名下面一行是这卷的形状特征。</li>
+   <li>灰虚线 35 是「中档」的分界；<b class="acc">朱砂</b>是全卷最高的一卷；右侧两行小字是难题问数、分值加权（另一口径）。</li>
+  </ol>
+ </div>
+
  <div class="kpi">
-  <div><b>26.0<small>→</small>39.0</b><i>等权均值区间，极差 13.0</i></div>
   <div><b>172<small>单元</small></b><i>六卷合计 · 325 步</i></div>
-  <div><b>18<small>问</small></b><i>六卷难题档合计（≥65 分）</i></div>
-  <div><b>71.4<small>%</small></b><i>基础档占比最高：嘉定区</i></div>
+  <div><b>18<small>问</small></b><i>六卷难题合计（难度分 ≥65）</i></div>
+  <div><b>71.4<small>%</small></b><i>基础占比最高：嘉定区（20 问）</i></div>
  </div>
 
  <section>
-  <div class="sh"><span class="no">01</span><h3>主轴：等权规则均值</h3><span class="sub">六卷齐全 · 每小问 1 票 · 0–100</span></div>
-  <div class="lolli-desk"><svg viewBox="0 0 980 486" role="img" aria-label="六卷等权规则均值点线图"><text x="112" y="66" text-anchor="end" class="vh">卷别</text><text x="740" y="66" class="vh">等权均值</text><text x="800" y="66" class="vh">档位 / 另一口径</text><line x1="150" y1="74" x2="150" y2="446" stroke="#D9D2C4"/><line x1="150" y1="446" x2="756" y2="446" stroke="#D9D2C4"/><line x1="567" y1="78" x2="567" y2="446" stroke="#C9C2B4" stroke-dasharray="3 5"/><text x="567" y="72" text-anchor="middle" class="note">中档 35 起</text><text x="150" y="464" text-anchor="middle" class="ax">24</text><text x="302" y="464" text-anchor="middle" class="ax">28</text><text x="453" y="464" text-anchor="middle" class="ax">32</text><text x="604" y="464" text-anchor="middle" class="ax">36</text><text x="756" y="464" text-anchor="middle" class="ax">40</text><text x="112" y="112" text-anchor="end" class="nm">普陀区</text><text x="112" y="129" text-anchor="end" class="nms">28 个给分单元 · 65 步</text><line x1="150" y1="112" x2="718.1" y2="112" stroke="#D9D2C4"/><circle cx="718.1" cy="112" r="5" fill="#9E3B2E"/><text x="740" y="118" class=" val hi">39.0</text><text x="800" y="110" class="note">难题档 7 问</text><text x="800" y="126" class="note">原卷未标逐题分值</text><text x="112" y="168" text-anchor="end" class="nm">黄浦区</text><text x="112" y="185" text-anchor="end" class="nms">29 个给分单元 · 47 步</text><line x1="150" y1="168" x2="451.7" y2="168" stroke="#D9D2C4"/><circle cx="451.7" cy="168" r="5" fill="#14120F"/><text x="740" y="174" class=" val">32.0</text><text x="800" y="166" class="note">难题档 3 问</text><text x="800" y="182" class="note">分值加权 35.3（另一口径）</text><text x="112" y="224" text-anchor="end" class="nm">崇明区</text><text x="112" y="241" text-anchor="end" class="nms">29 个给分单元 · 47 步</text><line x1="150" y1="224" x2="434.7" y2="224" stroke="#D9D2C4"/><circle cx="434.7" cy="224" r="5" fill="#14120F"/><text x="740" y="230" class=" val">31.5</text><text x="800" y="222" class="note">难题档 4 问</text><text x="800" y="238" class="note">分值加权 35.4（另一口径）</text><text x="112" y="280" text-anchor="end" class="nm">浦东新区</text><text x="112" y="297" text-anchor="end" class="nms">29 个给分单元 · 54 步</text><line x1="150" y1="280" x2="419.0" y2="280" stroke="#D9D2C4"/><circle cx="419.0" cy="280" r="5" fill="#14120F"/><text x="740" y="286" class=" val">31.1</text><text x="800" y="278" class="note">难题档 3 问</text><text x="800" y="294" class="note">分值加权 34.7（另一口径）</text><text x="112" y="336" text-anchor="end" class="nm">长宁区</text><text x="112" y="353" text-anchor="end" class="nms">29 个给分单元 · 62 步</text><line x1="150" y1="336" x2="375.9" y2="336" stroke="#D9D2C4"/><circle cx="375.9" cy="336" r="5" fill="#14120F"/><text x="740" y="342" class=" val">30.0</text><text x="800" y="334" class="note">难题档 1 问</text><text x="800" y="350" class="note">分值加权 33.1（另一口径）</text><text x="112" y="392" text-anchor="end" class="nm">嘉定区</text><text x="112" y="409" text-anchor="end" class="nms">28 个给分单元 · 50 步</text><line x1="150" y1="392" x2="224.4" y2="392" stroke="#D9D2C4"/><circle cx="224.4" cy="392" r="5" fill="#14120F"/><text x="740" y="398" class=" val">26.0</text><text x="800" y="390" class="note">难题档 0 问</text><text x="800" y="406" class="note">原卷未标逐题分值</text></svg></div>
+  <div class="sh"><span class="no">01</span><h3>平均难度分（0–100）</h3><span class="sub">每个可给分的小问算一票，分值不参与</span></div>
+  <div class="lolli-desk"><svg viewBox="0 0 980 486" role="img" aria-label="六卷平均难度分点线图"><text x="8" y="66" class="vh">卷别</text><text x="772" y="66" text-anchor="end" class="vh">平均难度分</text><text x="800" y="66" class="vh">难题问数 / 另一口径</text><line x1="150" y1="74" x2="150" y2="446" stroke="#D9D2C4"/><line x1="150" y1="446" x2="756" y2="446" stroke="#D9D2C4"/><line x1="567" y1="78" x2="567" y2="446" stroke="#C9C2B4" stroke-dasharray="3 5"/><text x="567" y="72" text-anchor="middle" class="note">中档 35 起</text><text x="150" y="464" text-anchor="middle" class="ax">24</text><text x="302" y="464" text-anchor="middle" class="ax">28</text><text x="453" y="464" text-anchor="middle" class="ax">32</text><text x="604" y="464" text-anchor="middle" class="ax">36</text><text x="756" y="464" text-anchor="middle" class="ax">40</text><text x="8" y="106" class="nm">普陀区</text><text x="8" y="126" class="tag">难题 7 问，尾部最重</text><line x1="150" y1="112" x2="718.1" y2="112" stroke="#D9D2C4"/><circle cx="718.1" cy="112" r="5" fill="#9E3B2E"/><text x="772" y="118" text-anchor="end" class=" val hi">39.0</text><text x="800" y="110" class="note">难题 7 问</text><text x="800" y="126" class="note">原卷未标分值</text><text x="8" y="162" class="nm">黄浦区</text><text x="8" y="182" class="tag">3 问压轴，排第二</text><line x1="150" y1="168" x2="451.7" y2="168" stroke="#D9D2C4"/><circle cx="451.7" cy="168" r="5" fill="#14120F"/><text x="772" y="174" text-anchor="end" class=" val">32.0</text><text x="800" y="166" class="note">难题 3 问</text><text x="800" y="182" class="note">加权 35.3（另一口径）</text><text x="8" y="218" class="nm">崇明区</text><text x="8" y="238" class="tag">难题 4 问，差黄浦 0.5</text><line x1="150" y1="224" x2="434.7" y2="224" stroke="#D9D2C4"/><circle cx="434.7" cy="224" r="5" fill="#14120F"/><text x="772" y="230" text-anchor="end" class=" val">31.5</text><text x="800" y="222" class="note">难题 4 问</text><text x="800" y="238" class="note">加权 35.4（另一口径）</text><text x="8" y="274" class="nm">浦东新区</text><text x="8" y="294" class="tag">难题 3 问，中档 10</text><line x1="150" y1="280" x2="419.0" y2="280" stroke="#D9D2C4"/><circle cx="419.0" cy="280" r="5" fill="#14120F"/><text x="772" y="286" text-anchor="end" class=" val">31.1</text><text x="800" y="278" class="note">难题 3 问</text><text x="800" y="294" class="note">加权 34.7（另一口径）</text><text x="8" y="330" class="nm">长宁区</text><text x="8" y="350" class="tag">难题 1 问，基础 18</text><line x1="150" y1="336" x2="375.9" y2="336" stroke="#D9D2C4"/><circle cx="375.9" cy="336" r="5" fill="#14120F"/><text x="772" y="342" text-anchor="end" class=" val">30.0</text><text x="800" y="334" class="note">难题 1 问</text><text x="800" y="350" class="note">加权 33.1（另一口径）</text><text x="8" y="386" class="nm">嘉定区</text><text x="8" y="406" class="tag">20 问基础，零难题</text><line x1="150" y1="392" x2="224.4" y2="392" stroke="#D9D2C4"/><circle cx="224.4" cy="392" r="5" fill="#14120F"/><text x="772" y="398" text-anchor="end" class=" val">26.0</text><text x="800" y="390" class="note">难题 0 问</text><text x="800" y="406" class="note">原卷未标分值</text></svg></div>
   <div class="lolli-mob"><div class="mobax"><span></span><div class="mline"><b>中档 35</b></div><span style="text-align:right">轴 24–40</span></div><div class="mrow">
- <div class="mname"><b>普陀区</b><small>28 单元 · 65 步</small></div>
+ <div class="mname"><b>普陀区</b><small>难题 7 问，尾部最重</small></div>
  <div class="mtrack"><i class="acc" style="left:93.8%"></i></div>
  <div class="mval acc">39.0<small>难题 7 问<br>未标分值</small></div>
 </div><div class="mrow">
- <div class="mname"><b>黄浦区</b><small>29 单元 · 47 步</small></div>
+ <div class="mname"><b>黄浦区</b><small>3 问压轴，排第二</small></div>
  <div class="mtrack"><i class="" style="left:49.8%"></i></div>
  <div class="mval">32.0<small>难题 3 问<br>加权 35.3</small></div>
 </div><div class="mrow">
- <div class="mname"><b>崇明区</b><small>29 单元 · 47 步</small></div>
+ <div class="mname"><b>崇明区</b><small>难题 4 问，差黄浦 0.5</small></div>
  <div class="mtrack"><i class="" style="left:47.0%"></i></div>
  <div class="mval">31.5<small>难题 4 问<br>加权 35.4</small></div>
 </div><div class="mrow">
- <div class="mname"><b>浦东新区</b><small>29 单元 · 54 步</small></div>
+ <div class="mname"><b>浦东新区</b><small>难题 3 问，中档 10</small></div>
  <div class="mtrack"><i class="" style="left:44.4%"></i></div>
  <div class="mval">31.1<small>难题 3 问<br>加权 34.7</small></div>
 </div><div class="mrow">
- <div class="mname"><b>长宁区</b><small>29 单元 · 62 步</small></div>
+ <div class="mname"><b>长宁区</b><small>难题 1 问，基础 18</small></div>
  <div class="mtrack"><i class="" style="left:37.3%"></i></div>
  <div class="mval">30.0<small>难题 1 问<br>加权 33.1</small></div>
 </div><div class="mrow">
- <div class="mname"><b>嘉定区</b><small>28 单元 · 50 步</small></div>
+ <div class="mname"><b>嘉定区</b><small>20 问基础，零难题</small></div>
  <div class="mtrack"><i class="" style="left:12.3%"></i></div>
  <div class="mval">26.0<small>难题 0 问<br>未标分值</small></div>
 </div></div>
-  <p class="cap">点线右端为均值；灰虚线是基础／中档的分界 35。分值加权（四卷）写在右侧小字里，是另一套口径，
-  不参与这里的排序。嘉定、普陀原卷未标逐题分值，右侧只标「原卷未标逐题分值」。</p>
+  <p class="cap">这一列数字是把每个小问按规则折算到 0–100 再取平均，也就是「等权规则均值」：
+  每个可给分的小问算 1 票，原卷给多少分不参与，所以六卷都算得出。四卷的分值加权写在右侧小字里，
+  是另一套算法，不参与这里的排序；嘉定、普陀原卷未标逐题分值，小字直接注明。</p>
  </section>
 
  <section>
-  <div class="sh"><span class="no">02</span><h3>形状：档位分布</h3><span class="sub">上条＝题数占比 · 下条＝分值占比</span></div>
-  <div class="legend"><span><i style="background:#DAD3C4"></i>基础（D≤34）</span><span><i style="background:#9A9184"></i>中档（35–64）</span><span><i style="background:#9E3B2E"></i>难题（≥65）</span></div>
+  <div class="sh"><span class="no">02</span><h3>难易三档：每题落在哪一档</h3><span class="sub">上条＝题数占比 · 下条＝分值占比</span></div>
+  <div class="legend"><span><i style="background:#DAD3C4"></i>基础 · 难度分 ≤34</span><span><i style="background:#9A9184"></i>中档 · 35–64</span><span><i style="background:#9E3B2E"></i>难题 · ≥65</span></div>
   <div class="brow">
  <div class="bname"><b>黄浦区</b><small>29 单元 · 均值 32.0</small></div>
  <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:65.52%;background:#DAD3C4">66%</span><span style="width:24.14%;background:#9A9184">24%</span><span style="width:10.34%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:60.00%;background:#DAD3C4">60%</span><span style="width:26.00%;background:#9A9184">26%</span><span style="width:14.00%;background:#9E3B2E">14%</span></div></div>
@@ -208,21 +244,24 @@
  <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:42.86%;background:#DAD3C4">43%</span><span style="width:32.14%;background:#9A9184">32%</span><span style="width:25.00%;background:#9E3B2E">25%</span></div><span class="tl">分值</span><div class="track empty"><span>未标逐题分值</span></div></div>
  <div class="bnum">题数 <i>12</i> / 9 / <em>7</em> 问<br>分值 —（未标逐题分值）</div>
 </div>
-  <p class="cap">题数占比按各卷单元数归一（29/29/28/29/29/28），只看比例不看题数。分值占比只有四卷能算：
-  嘉定、普陀原卷未标逐题分值，下条留空并注明，不推算、不摊派。</p>
+  <p class="cap">把每个小问按难度分切成三档：≤34 基础、35–64 中档、≥65 难题。题数占比按各卷自己的单元数归一
+  （29/29/28/29/29/28，按上表顺序），只看比例不看题数；分值占比只有四卷能算，嘉定、普陀那条留空并注明，不推算。</p>
  </section>
 
- <section>
-  <div class="sh"><span class="no">03</span><h3>六维画像</h3><span class="sub">各小问取步骤峰值后平均 · 0–2</span></div>
-  <div class="matrix"><div class="h">卷别</div><div class="h"><span>K</span>知识识别</div><div class="h"><span>R</span>条件推理</div><div class="h"><span>A</span>运算负荷</div><div class="h"><span>V</span>表征转换</div><div class="h"><span>P</span>参数边界</div><div class="h"><span>I</span>知识交汇</div><div class="h">最强维</div><div class="n">黄浦区</div><div class="v" style="background:rgba(20,18,15,0.075)">0.93</div><div class="v" style="background:rgba(20,18,15,0.154)">1.31</div><div class="v" style="background:rgba(20,18,15,0.104)">0.69</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.93</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.69</div><div class="tp">R 1.31</div><div class="n">崇明区</div><div class="v" style="background:rgba(20,18,15,0.114)">1.03</div><div class="v" style="background:rgba(20,18,15,0.076)">1.21</div><div class="v" style="background:rgba(20,18,15,0.088)">0.66</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.135)">0.76</div><div class="v" style="background:rgba(20,18,15,0.091)">0.41</div><div class="tp">R 1.21</div><div class="n">嘉定区</div><div class="v" style="background:rgba(20,18,15,0.061)">0.89</div><div class="v" style="background:rgba(20,18,15,0.082)">1.21</div><div class="v" style="background:rgba(20,18,15,0.050)">0.57</div><div class="v" style="background:rgba(20,18,15,0.050)">0.32</div><div class="v" style="background:rgba(20,18,15,0.050)">0.43</div><div class="v" style="background:rgba(20,18,15,0.050)">0.29</div><div class="tp">R 1.21</div><div class="n">长宁区</div><div class="v" style="background:rgba(20,18,15,0.050)">0.86</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.34</div><div class="v" style="background:rgba(20,18,15,0.151)">0.79</div><div class="v" style="background:rgba(20,18,15,0.058)">0.34</div><div class="v" style="background:rgba(20,18,15,0.100)">0.62</div><div class="v" style="background:rgba(20,18,15,0.080)">0.38</div><div class="tp">R 1.34</div><div class="n">浦东新区</div><div class="v" style="background:rgba(20,18,15,0.063)">0.90</div><div class="v" style="background:rgba(20,18,15,0.050)">1.17</div><div class="v" style="background:rgba(20,18,15,0.151)">0.79</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.126)">0.72</div><div class="v" style="background:rgba(20,18,15,0.069)">0.34</div><div class="tp">R 1.17</div><div class="n">普陀区</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.21</div><div class="v" style="background:rgba(20,18,15,0.055)">1.18</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.86</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.71</div><div class="v" style="background:rgba(20,18,15,0.161)">0.86</div><div class="v" style="background:rgba(20,18,15,0.142)">0.57</div><div class="tp">K 1.21</div><div class="avg">六卷均值</div><div class="avg v">0.97</div><div class="avg v">1.24</div><div class="avg v">0.73</div><div class="avg v">0.51</div><div class="avg v">0.72</div><div class="avg v">0.45</div><div class="avg"></div></div>
-  <p class="cap">每列六卷在同一刻度上；底色越深表示该维越重，朱砂数字为该列最高值。各卷给分单元数不同（29/29/28/29/29/28，按左列自上而下），
-  维度峰值是「卷内画像」，用来比较形状，不换算成总分。</p>
- </section>
+ <details class="fold">
+  <summary><span class="no">03</span><h3>六个能力维度</h3><span class="sub">K 知识识别 · R 条件推理 · A 运算负荷 · V 表征转换 · P 参数边界 · I 知识交汇</span><span class="op"></span></summary>
+  <div class="body">
+   <div class="matrix"><div class="h">卷别</div><div class="h"><span>K</span>知识识别</div><div class="h"><span>R</span>条件推理</div><div class="h"><span>A</span>运算负荷</div><div class="h"><span>V</span>表征转换</div><div class="h"><span>P</span>参数边界</div><div class="h"><span>I</span>知识交汇</div><div class="h">最强维</div><div class="n">黄浦区</div><div class="v" style="background:rgba(20,18,15,0.075)">0.93</div><div class="v" style="background:rgba(20,18,15,0.154)">1.31</div><div class="v" style="background:rgba(20,18,15,0.104)">0.69</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.93</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.69</div><div class="tp">R 1.31</div><div class="n">崇明区</div><div class="v" style="background:rgba(20,18,15,0.114)">1.03</div><div class="v" style="background:rgba(20,18,15,0.076)">1.21</div><div class="v" style="background:rgba(20,18,15,0.088)">0.66</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.135)">0.76</div><div class="v" style="background:rgba(20,18,15,0.091)">0.41</div><div class="tp">R 1.21</div><div class="n">嘉定区</div><div class="v" style="background:rgba(20,18,15,0.061)">0.89</div><div class="v" style="background:rgba(20,18,15,0.082)">1.21</div><div class="v" style="background:rgba(20,18,15,0.050)">0.57</div><div class="v" style="background:rgba(20,18,15,0.050)">0.32</div><div class="v" style="background:rgba(20,18,15,0.050)">0.43</div><div class="v" style="background:rgba(20,18,15,0.050)">0.29</div><div class="tp">R 1.21</div><div class="n">长宁区</div><div class="v" style="background:rgba(20,18,15,0.050)">0.86</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.34</div><div class="v" style="background:rgba(20,18,15,0.151)">0.79</div><div class="v" style="background:rgba(20,18,15,0.058)">0.34</div><div class="v" style="background:rgba(20,18,15,0.100)">0.62</div><div class="v" style="background:rgba(20,18,15,0.080)">0.38</div><div class="tp">R 1.34</div><div class="n">浦东新区</div><div class="v" style="background:rgba(20,18,15,0.063)">0.90</div><div class="v" style="background:rgba(20,18,15,0.050)">1.17</div><div class="v" style="background:rgba(20,18,15,0.151)">0.79</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.126)">0.72</div><div class="v" style="background:rgba(20,18,15,0.069)">0.34</div><div class="tp">R 1.17</div><div class="n">普陀区</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.21</div><div class="v" style="background:rgba(20,18,15,0.055)">1.18</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.86</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.71</div><div class="v" style="background:rgba(20,18,15,0.161)">0.86</div><div class="v" style="background:rgba(20,18,15,0.142)">0.57</div><div class="tp">K 1.21</div><div class="avg">六卷均值</div><div class="avg v">0.97</div><div class="avg v">1.24</div><div class="avg v">0.73</div><div class="avg v">0.51</div><div class="avg v">0.72</div><div class="avg v">0.45</div><div class="avg"></div></div>
+   <p class="cap">数值越高，说明这一步越吃这种能力。每列六卷在同一刻度上；底色越深表示该维越重，
+   朱砂数字为该列最高值。各卷给分单元数不同（29/29/28/29/29/28，按左列自上而下），这一列是用来比较形状的，不换算成总分。</p>
+  </div>
+ </details>
 
- <section>
-  <div class="sh"><span class="no">04</span><h3>星级分布</h3><span class="sub">仅四卷有题面星级 · 按题数</span></div>
-  <div class="legend"><span><i style="background:#E4DED0"></i>★1</span><span><i style="background:#C6BDA9"></i>★2</span><span><i style="background:#9A9184"></i>★3</span><span><i style="background:#5C5549"></i>★4</span><span><i style="background:#9E3B2E"></i>★5</span><span style="color:#9A9184">按题数，各卷 21 题</span></div>
-  <div class="brow">
+ <details class="fold">
+  <summary><span class="no">04</span><h3>命题方星级（仅四卷）</h3><span class="sub">按题数 · 崇明、嘉定无题面星级</span><span class="op"></span></summary>
+  <div class="body">
+   <div class="legend"><span><i style="background:#E4DED0"></i>★1</span><span><i style="background:#C6BDA9"></i>★2</span><span><i style="background:#9A9184"></i>★3</span><span><i style="background:#5C5549"></i>★4</span><span><i style="background:#9E3B2E"></i>★5</span><span style="color:#9A9184">按题数，各卷 21 题</span></div>
+   <div class="brow">
  <div class="bname"><b>黄浦区</b><small>21 题 · 题面标注</small></div>
  <div><div class="track"><span style="width:28.57%;background:#E4DED0"></span><span style="width:19.05%;background:#C6BDA9"></span><span style="width:28.57%;background:#9A9184"></span><span style="width:14.29%;background:#5C5549"></span><span style="width:9.52%;background:#9E3B2E"></span></div></div>
  <div class="bnum">1★6 · 2★4 · 3★6 · 4★3 · 5★2</div>
@@ -239,13 +278,14 @@
  <div><div class="track"><span style="width:19.05%;background:#E4DED0"></span><span style="width:23.81%;background:#C6BDA9"></span><span style="width:14.29%;background:#9A9184"></span><span style="width:28.57%;background:#5C5549"></span><span style="width:14.29%;background:#9E3B2E"></span></div></div>
  <div class="bnum">1★4 · 2★5 · 3★3 · 4★6 · 5★3</div>
 </div>
-  <p class="cap">崇明区、嘉定区原卷无题面星级，不参加本节；星级是命题方标注，
-  与 01 的规则分不是同一把尺，只能看分布形状。</p>
- </section>
+   <p class="cap">崇明区、嘉定区原卷题面没标星级，不参加本节。星级是命题方自己的标注，
+   与 01 的难度分不是同一把尺，只能看分布形状。</p>
+  </div>
+ </details>
 
  <section>
-  <div class="sh"><span class="no">05</span><h3>读法</h3><span class="sub">从上面四张图直接读出的差异</span></div>
-  <ul class="reads"><li>普陀区的等权均值 39.0，比最轻的嘉定区（26.0）高 13.0 分；它的 28 个单元里有 7 个落在难题档，六卷中最多。</li><li>嘉定区难题档 0 问、基础档占 71.4%，六卷里形状最平，基础档占比也是六卷最高。</li><li>均值接近、形状不同：黄浦 32.0 对崇明 31.5 只差 0.5，难题档却是 3 问 21 分对 4 问 26 分，单步峰值 88 对 80。</li><li>四卷的分值加权落在 33.1–35.4，比各自等权均值高 3.1–3.9 分：分值向填空尾段与解答后问倾斜，等权均值会把这一层压平。</li><li>六维里 R（条件推理）有 6/6 卷排第一或第二；最轻的一维全部落在 V（表征转换）或 I（知识交汇）（2 卷是 V、4 卷是 I）：六套卷的难度来自翻译与链条，而不是模块耦合。</li><li>口径提醒：权重与阈值未实测校准，规则指数不是失分率；星级是命题方的主观标注，与规则分不同源、不互相替代；六卷单元数 29/29/28/29/29/28 不齐，占比已按各自单元数归一，跨卷比较只认比例不认题数。</li></ul>
+  <div class="sh"><span class="no">05</span><h3>读法</h3><span class="sub">从上面几张图直接读出的差异</span></div>
+  <ul class="reads"><li>高低：普陀区 39.0 最重，嘉定区 26.0 最轻，六卷极差 13.0。</li><li>形状：嘉定区 20 问基础、0 问难题，六卷最平，基础占比 71.4% 也是最高。普陀区 7 问难题，尾部最重。</li><li>均值相近不同难：黄浦区 32.0 对 崇明区 31.5 只差 0.5，难题却是 3 问 21 分对 4 问 26 分，单步峰值 88 对 80。</li><li>另一口径：四卷分值加权 33.1–35.4，比各自等权平均高 3.1–3.9 分，分值压在填空尾段与解答后问上。</li><li>能力维度（点开 03）：R 条件推理有 6/6 卷排第一或第二；最轻的一维全落在 V 表征或 I 交汇（2 卷 V、4 卷 I）——难在翻译和链条，不在模块耦合。</li><li>口径：权重与阈值未实测校准，难度分不是失分率；星级是命题方标注，与难度分不是一把尺；六卷单元数 29/29/28/29/29/28 不齐，占比已按各自单元数归一，跨卷只认比例。</li></ul>
   <p class="foot">数据：六卷评分明细（HCT-rules-v1.1），172 个给分单元 / 325 步；星级解析自各卷题面标注。嘉定、普陀原卷未标逐题分值，分值维度留空；崇明区、嘉定区无题面星级，不参加星级对比。</p>
  </section>
 <!--cx:end--></div>
