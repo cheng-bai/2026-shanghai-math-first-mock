@@ -112,3 +112,17 @@ python3 2027-mock/_analysis/_dx/build_dx.py build \
 - 不改 `2027-mock/huangpu-first.html` 与 `_dx/` 下的工具（有 bug 就在回报里说明，不要自行改版式）。
 - 不动 `git`（不 commit、不 push），由主控统一提交。
 - 不覆盖已存在的 `run/` 目录。
+
+## 6. 六区横向比较（index.html 的 cx 区块）
+
+`2027-mock/index.html` 的「难度透视」板块里另有一块 `#cmp`（标记 `<!--cx:begin-->` / `<!--cx:end-->`），
+由 `build_compare.py` 从六卷评分明细复算后注入，幂等：
+
+```sh
+python3 2027-mock/_analysis/_dx/build_compare.py facts                      # 六卷事实表
+python3 2027-mock/_analysis/_dx/build_compare.py build --inject 2027-mock/index.html
+```
+
+口径：主轴只用六卷齐全的等权规则均值；分值加权仅四卷有，只作右侧旁注，不与主轴同刻度；
+嘉定、普陀未标逐题分值，档位分值维度留空并注明；星级只从四卷题面解析，崇明、嘉定排除并说明。
+数据源固定为 `_analysis/huangpu/评分明细.json` 与 `_analysis/<卷>/run/`（普陀 `run2/`），**不要手填数字**。
