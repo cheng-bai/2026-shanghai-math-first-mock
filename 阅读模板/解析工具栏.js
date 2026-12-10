@@ -3,14 +3,42 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
 
 (() => {
   const script = document.currentScript;
-  if (!script) return;
-  const panels = [...document.querySelectorAll(script.dataset.answerPanels || '')];
-  if (!panels.length) return;
+  if (!script || document.querySelector('.site-answer-bar')) return;
 
+  const THEME_KEY = 'shmath_site_theme_v1';
+  const COLLAPSE_KEY = 'shmath_dock_collapsed_v1';
   const STORAGE_KEY = 'shmath_paper_basket_v1';
+  const VALID_THEMES = ['paper', 'night', 'board'];
+
+  const readStore = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const writeStore = (key, val) => { try { localStorage.setItem(key, val); } catch {} };
+
+  const applyTheme = theme => {
+    const next = VALID_THEMES.includes(theme) ? theme : 'paper';
+    if (next === 'paper') document.documentElement.removeAttribute('data-site-theme');
+    else document.documentElement.setAttribute('data-site-theme', next);
+    writeStore(THEME_KEY, next);
+    return next;
+  };
+
+  let currentTheme = applyTheme(readStore(THEME_KEY) || 'paper');
+
+  const rawSelector = (script.dataset.answerPanels || '').trim();
+  const panels = rawSelector ? [...document.querySelectorAll(rawSelector)] : [];
   const rootUrl = new URL('../', script.src);
   const builderUrl = new URL('paper-builder/index.html', rootUrl).href;
+  const homeUrl = new URL('index.html#papers', rootUrl).href;
+  const onHome = new URL(location.href).pathname === new URL('index.html', rootUrl).pathname
+    || new URL(location.href).pathname === rootUrl.pathname;
+  const onBuilder = new URL(location.href).pathname === new URL('paper-builder/index.html', rootUrl).pathname;
   const isDisclosure = panel => panel.localName === 'details';
+
+  const bar = document.createElement('div');
+  bar.className = 'site-answer-bar';
+  const status = document.createElement('span');
+  status.className = 'site-answer-status';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
 
   /* ---------- Basket storage (local-only, zero backend) ---------- */
   function readBasket() {
@@ -20,11 +48,38 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
       return Array.isArray(data) ? data : [];
     } catch { return []; }
   }
+  const pickButtons = new Map();
+  let badgeEl = null;
+  function syncBasketBadges(items = readBasket()) {
+    const pickedIds = new Set(items.map(x => x.id));
+    if (badgeEl) {
+      badgeEl.textContent = String(items.length);
+      badgeEl.dataset.empty = String(items.length === 0);
+    }
+    pickButtons.forEach((btn, id) => {
+      const picked = pickedIds.has(id);
+      btn.dataset.picked = String(picked);
+      btn.textContent = picked ? '✓ 已选组卷' : '+ 组卷';
+    });
+  }
   function writeBasket(items) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch {}
     syncBasketBadges(items);
   }
   function hasInBasket(id) { return readBasket().some(x => x.id === id); }
+
+  if (!onHome) {
+    const home = document.createElement('a');
+    home.href = homeUrl;
+    home.textContent = '总目录';
+    home.title = '返回全站总试卷目录';
+    bar.append(home);
+  }
+
+  let openBoard = () => {};
+  let syncBoardTheme = () => {};
+
+  if (panels.length) {
 
   /* ---------- Universal question & answer extraction across 235 pages ---------- */
   function absolutizeAssetUrls(html, toAbsoluteUrl = false) {
@@ -156,8 +211,6 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
   const questions = groupPanels(panels).map((group, idx) => resolveQuestion(group, idx));
 
   /* ---------- Per-question inline tools (+ 组卷 / 投屏) ---------- */
-  const pickButtons = new Map();
-
   function togglePick(q) {
     const items = readBasket();
     const exists = items.findIndex(x => x.id === q.id);
@@ -221,7 +274,15 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
         <button type="button" data-act="step" title="空格 / ↓ 逐步揭示下一段">逐步揭示 (Space)</button>
         <button type="button" data-act="reveal-all">展开本题解析</button>
         <button type="button" data-act="pick">+ 加入挑题篮</button>
+        <button type="button" data-act="font-down" title="缩小字号">A-</button>
+        <button type="button" data-act="font-up" title="放大字号">A+</button>
         <button type="button" data-act="ink" aria-pressed="false" title="开启手写批注">画笔</button>
+        <span class="sh-ink-palette" role="group" aria-label="画笔颜色">
+          <button type="button" class="sh-ink-swatch" data-ink-preset="red" aria-pressed="true" title="朱砂红笔" style="background:#c83e2b"></button>
+          <button type="button" class="sh-ink-swatch" data-ink-preset="blue" aria-pressed="false" title="墨蓝笔" style="background:#1d5fa7"></button>
+          <button type="button" class="sh-ink-swatch" data-ink-preset="hl" aria-pressed="false" title="荧光笔高亮" style="background:#f4ca3a"></button>
+        </span>
+        <button type="button" data-act="undo-ink" title="撤销上一笔 (Z)">撤销</button>
         <button type="button" data-act="clear-ink" title="清空批注 (C)">清屏</button>
         <button type="button" data-act="theme" aria-pressed="false">深色护眼</button>
         <button type="button" data-act="close" title="退出 (Esc)">退出</button>
@@ -285,8 +346,14 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
     context.restore();
   }
 
-  function inkColor() {
-    return board.dataset.theme === 'dark' ? '#ff7b5c' : '#c83e2b';
+  let inkPreset = 'red';
+  let boardScale = 1;
+
+  function inkSpec() {
+    const dark = board.dataset.theme === 'dark';
+    if (inkPreset === 'blue') return { color: dark ? '#6db8ff' : '#1d5fa7', size: 5.4 };
+    if (inkPreset === 'hl') return { color: dark ? 'rgba(250,204,21,0.34)' : 'rgba(250,204,21,0.42)', size: 18 };
+    return { color: dark ? '#ff7b5c' : '#c83e2b', size: 5.4 };
   }
 
   function pointFromEvent(e) {
@@ -321,17 +388,18 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
     return max - min > 0.04;
   }
 
-  function strokeOutline(points, last) {
+  function strokeOutline(points, last, size = 5.4) {
     const getStroke = globalThis.PerfectFreehand && globalThis.PerfectFreehand.getStroke;
     if (!getStroke || !points.length) return [];
+    const isHl = size > 12;
     return getStroke(points, {
-      size: 5.4,
-      thinning: 0.62,
+      size,
+      thinning: isHl ? 0.08 : 0.62,
       smoothing: 0.58,
       streamline: 0.42,
-      simulatePressure: !pressureVaries(points),
-      start: { taper: 6, cap: true },
-      end: { taper: 14, cap: true },
+      simulatePressure: !isHl && !pressureVaries(points),
+      start: { taper: isHl ? 0 : 6, cap: true },
+      end: { taper: isHl ? 0 : 14, cap: true },
       last,
     });
   }
@@ -351,7 +419,7 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
   }
 
   function paintStroke(context, stroke, last) {
-    fillOutline(context, strokeOutline(stroke.points, last), stroke.color);
+    fillOutline(context, strokeOutline(stroke.points, last, stroke.size || 5.4), stroke.color);
   }
 
   function redrawDry() {
@@ -366,7 +434,7 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
     const preview = currentStroke.predicted.length
       ? currentStroke.points.concat(currentStroke.predicted)
       : currentStroke.points;
-    paintStroke(wetCtx, { points: preview, color: currentStroke.color }, false);
+    paintStroke(wetCtx, { points: preview, color: currentStroke.color, size: currentStroke.size }, false);
   }
 
   function scheduleWet() {
@@ -408,7 +476,7 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
       return;
     }
     if (currentStroke.points.length) {
-      strokes.push({ points: currentStroke.points, color: currentStroke.color });
+      strokes.push({ points: currentStroke.points, color: currentStroke.color, size: currentStroke.size });
     }
     currentStroke = null;
     drawing = false;
@@ -456,12 +524,21 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
     clearInk();
   }
 
-  function openBoard(idx = 0) {
+  syncBoardTheme = () => {
+    const dark = currentTheme === 'night';
+    board.dataset.theme = dark ? 'dark' : 'light';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.textContent = dark ? '宣纸日间' : '深色护眼';
+  };
+  syncBoardTheme();
+
+  openBoard = (idx = 0) => {
+    syncBoardTheme();
     board.dataset.open = 'true';
     document.body.style.overflow = 'hidden';
     resizeCanvas();
     renderBoard(idx);
-  }
+  };
   function closeBoard() {
     board.dataset.open = 'false';
     document.body.style.overflow = '';
@@ -498,6 +575,26 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
     boardBody.dataset.ink = String(inkOn);
     inkBtn.setAttribute('aria-pressed', String(inkOn));
   });
+  board.querySelector('[data-act="font-down"]').addEventListener('click', () => {
+    boardScale = Math.max(0.85, Number((boardScale - 0.1).toFixed(2)));
+    board.style.setProperty('--board-scale', String(boardScale));
+  });
+  board.querySelector('[data-act="font-up"]').addEventListener('click', () => {
+    boardScale = Math.min(1.45, Number((boardScale + 0.1).toFixed(2)));
+    board.style.setProperty('--board-scale', String(boardScale));
+  });
+  board.querySelectorAll('.sh-ink-swatch').forEach(btn => {
+    btn.addEventListener('click', () => {
+      inkPreset = btn.dataset.inkPreset || 'red';
+      board.querySelectorAll('.sh-ink-swatch').forEach(s => s.setAttribute('aria-pressed', String(s === btn)));
+      if (!inkOn) inkBtn.click();
+    });
+  });
+  board.querySelector('[data-act="undo-ink"]').addEventListener('click', () => {
+    if (!strokes.length) return;
+    strokes.pop();
+    redrawDry();
+  });
   board.querySelector('[data-act="clear-ink"]').addEventListener('click', clearInk);
   themeBtn.addEventListener('click', () => {
     const dark = board.dataset.theme !== 'dark';
@@ -513,7 +610,8 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
     e.preventDefault();
     syncCanvasRect();
     drawing = true;
-    currentStroke = { points: [], predicted: [], color: inkColor(), pointerId: e.pointerId };
+    const spec = inkSpec();
+    currentStroke = { points: [], predicted: [], color: spec.color, size: spec.size, pointerId: e.pointerId };
     appendSamples(currentStroke.points, e);
     try { boardBody.setPointerCapture(e.pointerId); } catch {}
     scheduleWet();
@@ -545,23 +643,25 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
         updateRevealView();
         answerBlocks[revealedCount - 1]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
+    } else if (e.key.toLowerCase() === 'z') {
+      if (strokes.length) { strokes.pop(); redrawDry(); }
     } else if (e.key.toLowerCase() === 'c') {
       clearInk();
     }
   });
 
-  /* ---------- Existing bottom-right floating toolbar (preserved + upgraded) ---------- */
-  const bar = document.createElement('div');
-  bar.className = 'site-answer-bar';
-  const home = document.createElement('a');
-  home.href = new URL('index.html#papers', rootUrl).href;
-  home.textContent = '总目录';
+  /* ---------- Solution controls inside the unified dock ---------- */
+  if (!onHome) {
+    const sep = document.createElement('span');
+    sep.className = 'sh-dock-sep';
+    bar.append(sep);
+  }
   const actions = document.createElement('div');
   actions.setAttribute('role', 'group');
   actions.setAttribute('aria-label', '本页答案与解析');
-  const status = document.createElement('span');
-  status.className = 'site-answer-status';
-  status.setAttribute('role', 'status');
+
+  const ansBadge = document.createElement('span');
+  ansBadge.className = 'sh-ans-badge';
 
   const legacySelectors = [
     ['[data-answer-action="expand"]', '[data-answer-action="collapse"]'],
@@ -572,54 +672,178 @@ const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*
   const legacy = legacySelectors.map(pair => pair.map(selector => document.querySelector(selector)))
     .find(pair => pair.every(node => node?.localName === 'button'));
 
+  const mountLazy = panel => {
+    const lazy = panel.querySelector(':scope > noscript[data-lazy-answer], :scope > noscript[data-lazy-topic-answer]');
+    if (!lazy) return;
+    if (lazy.hasAttribute('data-lazy-topic-answer')) {
+      if (!panel.querySelector(':scope > .answer-body')) lazy.insertAdjacentHTML('afterend', lazy.textContent);
+    } else {
+      lazy.insertAdjacentHTML('beforebegin', lazy.textContent);
+      lazy.remove();
+    }
+  };
+
+  const countOpen = () => panels.reduce((n, panel) =>
+    n + ((isDisclosure(panel) ? panel.open : !panel.hasAttribute('data-answer-screen-hidden')) ? 1 : 0), 0);
+
+  const ansSeg = document.createElement('div');
+  ansSeg.className = 'sh-dock-seg';
+  const ansBtns = [];
+
+  const syncAnsBadge = () => {
+    const opened = countOpen();
+    ansBadge.textContent = `解析 ${opened}/${panels.length}`;
+    ansBadge.dataset.state = opened === panels.length ? 'all' : opened === 0 ? 'none' : 'partial';
+    ansBtns[0].dataset.active = String(opened === panels.length);
+    ansBtns[1].dataset.active = String(opened === 0);
+  };
+
+  const setAllAnswers = open => {
+    legacy?.[open ? 0 : 1].click();
+    const mode = [...document.querySelectorAll('#paper-controls button[role="radio"]')]
+      .find(node => node.textContent.trim() === (open ? '讲评' : '做题'));
+    if (mode?.getAttribute('aria-checked') === 'false') mode.click();
+    for (const panel of panels) {
+      if (isDisclosure(panel)) {
+        if (open) mountLazy(panel);
+        panel.open = open;
+      } else {
+        panel.toggleAttribute('data-answer-screen-hidden', !open);
+      }
+    }
+    syncAnsBadge();
+    status.textContent = open ? `已展开本页全部 ${panels.length} 处解析` : '已收起本页全部解析';
+  };
+
   for (const open of [true, false]) {
     const button = document.createElement('button');
     button.type = 'button';
+    button.className = 'sh-dock-ctrl';
     button.textContent = open ? '展开全部解析' : '收起全部解析';
-    button.addEventListener('click', () => {
-      legacy?.[open ? 0 : 1].click();
-      const mode = [...document.querySelectorAll('#paper-controls button[role="radio"]')]
-        .find(node => node.textContent.trim() === (open ? '讲评' : '做题'));
-      if (mode?.getAttribute('aria-checked') === 'false') mode.click();
-      for (const panel of panels) {
-        if (isDisclosure(panel)) panel.open = open;
-        else panel.toggleAttribute('data-answer-screen-hidden', !open);
-      }
-      status.textContent = open ? '已展开本页全部解析' : '已收起本页全部解析';
-    });
-    actions.append(button);
+    button.title = '一键切换本页全部解析（快捷键 Alt+A）';
+    button.addEventListener('click', () => setAllAnswers(open));
+    ansBtns.push(button);
+    ansSeg.append(button);
   }
 
   const boardTrigger = document.createElement('button');
   boardTrigger.type = 'button';
-  boardTrigger.className = 'sh-board-trigger';
+  boardTrigger.className = 'sh-board-trigger sh-dock-ctrl';
   boardTrigger.textContent = '讲评投屏';
   boardTrigger.addEventListener('click', () => openBoard(0));
 
-  const basketLink = document.createElement('a');
-  basketLink.className = 'sh-basket-link';
-  basketLink.href = builderUrl;
-  basketLink.innerHTML = '挑题篮 <span class="sh-badge" data-empty="true">0</span>';
-  const badgeEl = basketLink.querySelector('.sh-badge');
-
-  actions.append(boardTrigger, basketLink);
-  bar.append(home, actions, status);
-  document.body.append(bar);
+  actions.append(ansBadge, ansSeg, boardTrigger);
+  bar.append(actions);
   legacy?.forEach(node => node.setAttribute('data-answer-legacy-control', ''));
-
-  function syncBasketBadges(items = readBasket()) {
-    const pickedIds = new Set(items.map(x => x.id));
-    badgeEl.textContent = String(items.length);
-    badgeEl.dataset.empty = String(items.length === 0);
-    pickButtons.forEach((btn, id) => {
-      const picked = pickedIds.has(id);
-      btn.dataset.picked = String(picked);
-      btn.textContent = picked ? '✓ 已选组卷' : '+ 组卷';
-    });
+  document.addEventListener('toggle', () => requestAnimationFrame(syncAnsBadge), true);
+  document.addEventListener('keydown', e => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.key.toLowerCase() !== 'a') return;
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+    e.preventDefault();
+    setAllAnswers(countOpen() < panels.length);
+  });
+  syncAnsBadge();
   }
+
+  /* ---------- Universal site controls (3-mode paper theme + basket + print + top + collapse) ---------- */
+  if (bar.childElementCount) {
+    const sepTheme = document.createElement('span');
+    sepTheme.className = 'sh-dock-sep';
+    bar.append(sepTheme);
+  }
+  const themeSeg = document.createElement('div');
+  themeSeg.className = 'sh-dock-seg';
+  themeSeg.setAttribute('role', 'group');
+  themeSeg.setAttribute('aria-label', '阅读纸张配色');
+  const themeBtns = [];
+  const refreshThemeBtns = () => {
+    themeBtns.forEach(([id, btn]) => {
+      btn.dataset.active = String(currentTheme === id);
+      btn.setAttribute('aria-pressed', String(currentTheme === id));
+    });
+  };
+  for (const [id, label, tip] of [['paper', '宣纸', '日间宣纸模式'], ['night', '夜间', '低眩光夜间护眼'], ['board', '投屏', '教室大屏高对比放大']]) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sh-dock-ctrl';
+    btn.textContent = label;
+    btn.title = tip;
+    btn.addEventListener('click', () => {
+      currentTheme = applyTheme(id);
+      refreshThemeBtns();
+      syncBoardTheme();
+      status.textContent = `已切换至${label}模式`;
+    });
+    themeBtns.push([id, btn]);
+    themeSeg.append(btn);
+  }
+  refreshThemeBtns();
+  bar.append(themeSeg);
+
+  if (!onBuilder) {
+    const basketLink = document.createElement('a');
+    basketLink.className = 'sh-basket-link';
+    basketLink.href = builderUrl;
+    basketLink.innerHTML = '挑题篮 <span class="sh-badge" data-empty="true">0</span>';
+    badgeEl = basketLink.querySelector('.sh-badge');
+    bar.append(basketLink);
+  }
+
+  const utilGroup = document.createElement('div');
+  utilGroup.setAttribute('role', 'group');
+  utilGroup.setAttribute('aria-label', '页面快捷操作');
+  if (!onHome && !onBuilder) {
+    const printBtn = document.createElement('button');
+    printBtn.type = 'button';
+    printBtn.className = 'sh-dock-ctrl is-icon';
+    printBtn.title = '打印或另存 PDF';
+    printBtn.setAttribute('aria-label', '打印或另存 PDF');
+    printBtn.textContent = '印';
+    printBtn.addEventListener('click', () => window.print());
+    utilGroup.append(printBtn);
+  }
+  const topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'sh-dock-ctrl is-icon';
+  topBtn.title = '回到顶部';
+  topBtn.setAttribute('aria-label', '回到顶部');
+  topBtn.textContent = '↑';
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  utilGroup.append(topBtn);
+
+  const minBtn = document.createElement('button');
+  minBtn.type = 'button';
+  minBtn.className = 'sh-dock-ctrl is-icon';
+  minBtn.title = '收起阅读控制台';
+  minBtn.setAttribute('aria-label', '收起阅读控制台');
+  minBtn.textContent = '−';
+  minBtn.addEventListener('click', () => {
+    bar.dataset.collapsed = 'true';
+    writeStore(COLLAPSE_KEY, '1');
+  });
+  utilGroup.append(minBtn);
+
+  const restoreBtn = document.createElement('button');
+  restoreBtn.type = 'button';
+  restoreBtn.className = 'sh-dock-ctrl sh-dock-restore';
+  restoreBtn.title = '展开阅读控制台';
+  restoreBtn.textContent = panels.length ? '解析 / 投屏 / 配色' : '阅读台';
+  restoreBtn.addEventListener('click', () => {
+    bar.dataset.collapsed = 'false';
+    writeStore(COLLAPSE_KEY, '0');
+  });
+
+  if (readStore(COLLAPSE_KEY) === '1') bar.dataset.collapsed = 'true';
+  bar.append(utilGroup, restoreBtn, status);
+  document.body.append(bar);
 
   syncBasketBadges();
   window.addEventListener('storage', e => {
     if (e.key === STORAGE_KEY) syncBasketBadges();
+    if (e.key === THEME_KEY && e.newValue) {
+      currentTheme = applyTheme(e.newValue);
+      refreshThemeBtns();
+      syncBoardTheme();
+    }
   });
 })();

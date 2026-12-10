@@ -137,6 +137,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Songti SC",S
     render();
   }
 
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
   function fixRelativeImgs(html) {
     const tpl = document.createElement('template');
     tpl.innerHTML = html || '';
@@ -180,7 +184,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Songti SC",S
         <div class="q-ctrl">
           <span class="q-num-badge">
             <span>第 ${idx + 1} 题</span>
-            ${edition === 'teacher' ? `<span class="q-src">（来源：<a href="../${item.pageHref || ''}" target="_blank" rel="noopener">${item.source || ''} · ${item.label || ''}</a>）</span>` : ''}
+            ${edition === 'teacher' ? `<span class="q-src">（来源：<a href="../${encodeURI(item.pageHref || '')}" target="_blank" rel="noopener">${escHtml(item.source)} · ${escHtml(item.label)}</a>）</span>` : ''}
           </span>
           <div class="q-ctrl-btns">
             <button type="button" data-act="up" ${idx === 0 ? 'disabled' : ''}>上移</button>
@@ -226,7 +230,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Songti SC",S
     const clone = document.getElementById('paper-sheet').cloneNode(true);
     clone.querySelectorAll('.q-ctrl-btns').forEach(n => n.remove());
     const safeTitle = (titleInput.value.trim() || '上海高三数学练习卷') + (edition === 'student' ? '-学生版' : '-教师版');
-    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="author" content="chengbai"><title>${safeTitle}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>body{max-width:860px;margin:24px auto;padding:0 18px;font:16px/1.75 "Songti SC",SimSun,serif;color:#111}.sheet-head{text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px}.q-item{padding:12px 0;border-bottom:1px dashed #ccc;break-inside:avoid}.q-ans{margin-top:10px;padding:10px 14px;border-left:3px solid #1f6b52;background:#f5f9f6}.q-workspace{margin-top:10px;border:1px dashed #bbb;min-height:90px}.q-workspace[data-size="large"]{min-height:190px}@page{size:A4;margin:14mm}</style></head><body>${clone.outerHTML}</body></html>`;
+    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="author" content="chengbai"><title>${escHtml(safeTitle)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>body{max-width:860px;margin:24px auto;padding:0 18px;font:16px/1.75 "Songti SC",SimSun,serif;color:#111}.sheet-head{text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px}.q-item{padding:12px 0;border-bottom:1px dashed #ccc;break-inside:avoid}.q-ans{margin-top:10px;padding:10px 14px;border-left:3px solid #1f6b52;background:#f5f9f6}.q-workspace{margin-top:10px;border:1px dashed #bbb;min-height:90px}.q-workspace[data-size="large"]{min-height:190px}@page{size:A4;margin:14mm}</style></head><body>${clone.outerHTML}</body></html>`;
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

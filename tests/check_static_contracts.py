@@ -158,6 +158,12 @@ def main():
             check_paper_blanks(html, paper.name)
     for required in ('paper-builder/index.html', 'answer-check/review.js', '阅读模板/解析工具栏.js', '阅读模板/解析工具栏.css'):
         require((ROOT / required).is_file(), f'Missing workbench asset: {required}')
+    dock_css = (ROOT / '阅读模板/解析工具栏.css').read_text(encoding='utf-8')
+    dock_js = (ROOT / '阅读模板/解析工具栏.js').read_text(encoding='utf-8')
+    require('@media print' in dock_css and '[data-answer-screen-hidden]{display:revert !important}' in dock_css,
+            '阅读模板/解析工具栏.css must restore collapsed screen answers in print media')
+    require("querySelectorAll(script.dataset.answerPanels || '')" not in dock_js,
+            '阅读模板/解析工具栏.js must guard empty answerPanels selector so student/index pages never throw')
     check_2027_published_review_pages(ROOT)
     check_no_temp_artifacts(ROOT)
     print('Checked 32 OCR student pages, PDF release manifest, 20-paper no-JS catalog contract, workbench assets, and clean root.')
