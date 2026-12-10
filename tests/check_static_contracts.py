@@ -116,12 +116,28 @@ def check_2027_published_review_pages(root):
         '2027-mock/index.html is no longer the district directory',
     )
     require('教师讲评版' in index, '2027-mock/index.html no longer labels teacher review pages')
-    for slug in ('huangpu', 'putuo', 'pudong'):
+    cmp_match = re.search(r'<!--cx:begin-->(.*?)<!--cx:end-->', index, re.S)
+    require(cmp_match is not None, '2027-mock/index.html missing <!--cx:begin-->...<!--cx:end--> comparison board')
+    cmp_html = cmp_match.group(1)
+    first_pages = sorted(mock.glob('*-first.html'))
+    require(len(first_pages) >= 9, f'Expected at least 9 2027-mock/*-first.html pages, found {len(first_pages)}')
+    for page_path in first_pages:
+        slug = page_path.stem.removesuffix('-first')
         require(
             f'href="{slug}-first.html"' in index,
-            f'2027-mock/index.html no longer links {slug}-first.html',
+            f'2027-mock/index.html missing paper link for {slug}-first.html',
         )
-        page = (mock / f'{slug}-first.html').read_text(encoding='utf-8')
+        require(
+            f'href="{slug}-first.html#tx"' in index,
+            f'2027-mock/index.html missing #difficulty link for {slug}-first.html#tx (re-run build_compare.py build --inject 2027-mock/index.html)',
+        )
+        m_name = re.search(rf'href="{re.escape(slug)}-first\.html"><span><strong>([^<]+)</strong>', index)
+        require(m_name is not None, f'2027-mock/index.html missing district label for {slug}')
+        require(
+            m_name.group(1) in cmp_html,
+            f'2027-mock/index.html comparison board missing {m_name.group(1)} (re-run build_compare.py build --inject 2027-mock/index.html)',
+        )
+        page = page_path.read_text(encoding='utf-8')
         require(
             '· 教师讲评版</title>' in page,
             f'2027-mock/{slug}-first.html is no longer a teacher review page',

@@ -41,6 +41,7 @@
       <li><a href="huangpu-first.html#tx"><span><strong>黄浦区</strong><small>附于原卷 · 29 个给分单元 · 六维规则分</small></span><span>跳到难度透视 <span aria-hidden="true">›</span></span></a></li>
       <li><a href="putuo-first.html#tx"><span><strong>普陀区</strong><small>附于原卷 · 28 个给分单元 · 六维规则分</small></span><span>跳到难度透视 <span aria-hidden="true">›</span></span></a></li>
       <li><a href="pudong-first.html#tx"><span><strong>浦东新区</strong><small>附于原卷 · 29 个给分单元 · 六维规则分</small></span><span>跳到难度透视 <span aria-hidden="true">›</span></span></a></li>
+      <li><a href="xuhui-first.html#tx"><span><strong>徐汇区</strong><small>附于原卷 · 28 个给分单元 · 六维规则分</small></span><span>跳到难度透视 <span aria-hidden="true">›</span></span></a></li>
       <li><a href="jingan-first.html#tx"><span><strong>静安区</strong><small>附于原卷 · 29 个给分单元 · 六维规则分</small></span><span>跳到难度透视 <span aria-hidden="true">›</span></span></a></li>
       <li><a href="baoshan-first.html#tx"><span><strong>宝山区</strong><small>附于原卷 · 29 个给分单元 · 六维规则分</small></span><span>跳到难度透视 <span aria-hidden="true">›</span></span></a></li>
     </ul>
@@ -123,7 +124,7 @@
 #cmp .mval small{display:block;white-space:normal;font-family:"Songti SC",serif;font-size:9px;color:#9A9184;letter-spacing:.02em;line-height:1.5}
 #cmp .mobax{display:grid;grid-template-columns:110px 1fr 72px;gap:10px;align-items:center;font-size:9px;color:#9A9184;padding-bottom:5px}
 #cmp .mobax .mline{position:relative;height:1px;background:#EFEAE0}
-#cmp .mobax .mline b{position:absolute;left:68.75%;top:-7px;transform:translateX(-50%);font-weight:400;font-size:9px}
+#cmp .mobax .mline b{position:absolute;top:-7px;transform:translateX(-50%);font-weight:400;font-size:9px}
 #cmp .track span{display:block;font-size:10px;color:#4A443A;line-height:15px;padding-left:6px;overflow:hidden;white-space:nowrap}
 #cmp .track.thin span{line-height:9px;font-size:9px;color:#8C8375}
 #cmp .bnum{font-size:11px;color:var(--mut);line-height:1.7;letter-spacing:.02em}
@@ -136,6 +137,7 @@
 #cmp .matrix>div.n{text-align:left;font-size:14px;font-weight:600;padding-left:0}
 #cmp .matrix>div.v{font-family:"Iowan Old Style",Georgia,serif;font-size:15px;letter-spacing:-.01em}
 #cmp .matrix>div.v.max{color:var(--acc);font-weight:600}
+#cmp .matrix>div.v.na{color:#9A9184;font-family:"Songti SC",serif;font-size:12px}
 #cmp .matrix>div.avg{border-bottom:0;border-top:1px solid var(--rule);color:var(--mut);font-size:12px;text-align:left}
 #cmp .matrix>div.avg.v{text-align:center;font-size:13px}
 #cmp .matrix>div.tp{font-size:11px;color:var(--mut);border-bottom:1px solid #EFEAE0}
@@ -175,63 +177,79 @@
  #cmp .reads li{font-size:13.5px}
 }</style>
  <div class="mast">
-  <div class="kicker">六区 · 2027 一模 · 横向比较</div>
-  <h2 class="t">六份卷子，<em>一把尺</em></h2>
-  <p class="verdict">普陀区最难（<em>39.0</em>），嘉定区最浅（<em>26.0</em>），六卷极差 13.0；黄浦区、崇明区、浦东新区、长宁区挤在 30.0–32.0 之间，只差 2.0 分。换成分值加权，最低仍是嘉定区（28.4），排序不变。</p>
+  <div class="kicker">九区 · 2027 一模 · 横向比较</div>
+  <h2 class="t">九份卷子，<em>一把尺</em></h2>
+  <p class="verdict">普陀区最难（<em>39.0</em>），嘉定区最浅（<em>26.0</em>），九卷极差 13.0；中间 7 卷（黄浦区、崇明区、浦东新区、长宁区、徐汇区、静安区、宝山区）落在 28.3–32.0 之间，相差 3.7 分。换成分值加权，最低仍是嘉定区（28.4）。</p>
  </div>
 
  <div class="howto">
   <div class="h">怎么读</div>
   <ol>
-   <li>横轴是<b>平均难度分</b>（0–100），<b>越靠右越难</b>；一行一卷。</li>
+   <li>横轴是<b>平均难度分</b>（0–100），<b>越靠右越难</b>；一行一卷，按当前已入库的全部 9 卷实时重算。</li>
    <li>行的上下只是按分数从高到低排，<b>要比的是点的左右</b>；卷名下面一行是这卷的形状特征。</li>
    <li>灰虚线 35 是「中档」的分界；<b class="acc">朱砂</b>是全卷最高的一卷；每行右侧是「等权 xx.x」横轴坐标，下面一行小字「加权 xx.x」是另一把尺，只作旁注。</li>
   </ol>
  </div>
 
  <div class="kpi">
-  <div><b>172<small>单元</small></b><i>六卷合计 · 325 步</i></div>
-  <div><b>18<small>问</small></b><i>六卷难题合计（难度分 ≥65）</i></div>
+  <div><b>258<small>单元</small></b><i>九卷合计 · 其中 8 卷合计 382 步</i></div>
+  <div><b>20<small>问</small></b><i>九卷难题合计（难度分 ≥65）</i></div>
   <div><b>71.4<small>%</small></b><i>基础占比最高：嘉定区（20 问）</i></div>
  </div>
 
  <section>
   <div class="sh"><span class="no">01</span><h3>横轴＝等权平均难度分（每个小问算一票）</h3><span class="sub">0–100 · 加权指数另标，不参与横轴排序</span></div>
-  <div class="lolli-desk"><svg viewBox="0 0 980 486" role="img" aria-label="六卷等权平均难度分点线图，右侧另标加权指数"><text x="8" y="66" class="vh">卷别</text><text x="810" y="66" text-anchor="end" class="vh">等权 · 加权（另标）</text><line x1="150" y1="74" x2="150" y2="446" stroke="#D9D2C4"/><line x1="150" y1="446" x2="756" y2="446" stroke="#D9D2C4"/><line x1="567" y1="78" x2="567" y2="446" stroke="#C9C2B4" stroke-dasharray="3 5"/><text x="567" y="72" text-anchor="middle" class="note">中档 35 起</text><text x="150" y="464" text-anchor="middle" class="ax">24</text><text x="302" y="464" text-anchor="middle" class="ax">28</text><text x="453" y="464" text-anchor="middle" class="ax">32</text><text x="604" y="464" text-anchor="middle" class="ax">36</text><text x="756" y="464" text-anchor="middle" class="ax">40</text><text x="8" y="106" class="nm">普陀区</text><text x="8" y="126" class="tag">难题 7 问，尾部最重</text><line x1="150" y1="112" x2="718.1" y2="112" stroke="#D9D2C4"/><circle cx="718.1" cy="112" r="5" fill="#9E3B2E"/><text x="810" y="118" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val hi">39.0</tspan></text><text x="810" y="132" text-anchor="end" class="srow">原卷未标分值，无加权值</text><text x="8" y="162" class="nm">黄浦区</text><text x="8" y="182" class="tag">3 问压轴，排第二</text><line x1="150" y1="168" x2="451.7" y2="168" stroke="#D9D2C4"/><circle cx="451.7" cy="168" r="5" fill="#14120F"/><text x="810" y="174" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">32.0</tspan></text><text x="810" y="188" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>35.3</text><text x="8" y="218" class="nm">崇明区</text><text x="8" y="238" class="tag">难题 4 问，差黄浦 0.5</text><line x1="150" y1="224" x2="434.7" y2="224" stroke="#D9D2C4"/><circle cx="434.7" cy="224" r="5" fill="#14120F"/><text x="810" y="230" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">31.5</tspan></text><text x="810" y="244" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>35.4</text><text x="8" y="274" class="nm">浦东新区</text><text x="8" y="294" class="tag">难题 3 问，中档 10</text><line x1="150" y1="280" x2="419.0" y2="280" stroke="#D9D2C4"/><circle cx="419.0" cy="280" r="5" fill="#14120F"/><text x="810" y="286" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">31.1</tspan></text><text x="810" y="300" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>34.7</text><text x="8" y="330" class="nm">长宁区</text><text x="8" y="350" class="tag">难题 1 问，基础 18</text><line x1="150" y1="336" x2="375.9" y2="336" stroke="#D9D2C4"/><circle cx="375.9" cy="336" r="5" fill="#14120F"/><text x="810" y="342" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">30.0</tspan></text><text x="810" y="356" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>33.1</text><text x="8" y="386" class="nm">嘉定区</text><text x="8" y="406" class="tag">20 问基础，零难题</text><line x1="150" y1="392" x2="224.4" y2="392" stroke="#D9D2C4"/><circle cx="224.4" cy="392" r="5" fill="#14120F"/><text x="810" y="398" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">26.0</tspan></text><text x="810" y="412" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>28.4</text></svg></div>
-  <div class="lolli-mob"><div class="mobax"><span></span><div class="mline"><b>中档 35</b></div><span style="text-align:right">轴 24–40</span></div><div class="mrow">
+  <div class="lolli-desk"><svg viewBox="0 0 980 654" role="img" aria-label="九卷等权平均难度分点线图，右侧另标加权指数"><text x="8" y="66" class="vh">卷别</text><text x="810" y="66" text-anchor="end" class="vh">等权 · 加权（另标）</text><line x1="150" y1="74" x2="150" y2="614" stroke="#D9D2C4"/><line x1="150" y1="614" x2="756" y2="614" stroke="#D9D2C4"/><line x1="567" y1="78" x2="567" y2="614" stroke="#C9C2B4" stroke-dasharray="3 5"/><text x="567" y="72" text-anchor="middle" class="note">中档 35 起</text><text x="150" y="632" text-anchor="middle" class="ax">24</text><text x="302" y="632" text-anchor="middle" class="ax">28</text><text x="453" y="632" text-anchor="middle" class="ax">32</text><text x="604" y="632" text-anchor="middle" class="ax">36</text><text x="756" y="632" text-anchor="middle" class="ax">40</text><text x="8" y="106" class="nm">普陀区</text><text x="8" y="126" class="tag">难题 7 问，尾部最重</text><line x1="150" y1="112" x2="718.1" y2="112" stroke="#D9D2C4"/><circle cx="718.1" cy="112" r="5" fill="#9E3B2E"/><text x="810" y="118" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val hi">39.0</tspan></text><text x="810" y="132" text-anchor="end" class="srow">原卷未标分值，无加权值</text><text x="8" y="162" class="nm">黄浦区</text><text x="8" y="182" class="tag">难题 3 问，中档 7 / 基础 19</text><line x1="150" y1="168" x2="451.7" y2="168" stroke="#D9D2C4"/><circle cx="451.7" cy="168" r="5" fill="#14120F"/><text x="810" y="174" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">32.0</tspan></text><text x="810" y="188" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>35.3</text><text x="8" y="218" class="nm">崇明区</text><text x="8" y="238" class="tag">难题 4 问，中档 9 / 基础 16</text><line x1="150" y1="224" x2="434.7" y2="224" stroke="#D9D2C4"/><circle cx="434.7" cy="224" r="5" fill="#14120F"/><text x="810" y="230" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">31.5</tspan></text><text x="810" y="244" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>35.4</text><text x="8" y="274" class="nm">浦东新区</text><text x="8" y="294" class="tag">难题 3 问，中档 10 / 基础 16</text><line x1="150" y1="280" x2="419.0" y2="280" stroke="#D9D2C4"/><circle cx="419.0" cy="280" r="5" fill="#14120F"/><text x="810" y="286" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">31.1</tspan></text><text x="810" y="300" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>34.7</text><text x="8" y="330" class="nm">长宁区</text><text x="8" y="350" class="tag">难题 1 问，中档 10 / 基础 18</text><line x1="150" y1="336" x2="375.9" y2="336" stroke="#D9D2C4"/><circle cx="375.9" cy="336" r="5" fill="#14120F"/><text x="810" y="342" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">30.0</tspan></text><text x="810" y="356" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>33.1</text><text x="8" y="386" class="nm">徐汇区</text><text x="8" y="406" class="tag">15 问基础，零难题</text><line x1="150" y1="392" x2="355.6" y2="392" stroke="#D9D2C4"/><circle cx="355.6" cy="392" r="5" fill="#14120F"/><text x="810" y="398" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">29.4</tspan></text><text x="810" y="412" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>32.6</text><text x="8" y="442" class="nm">静安区</text><text x="8" y="462" class="tag">难题 1 问，中档 10 / 基础 18</text><line x1="150" y1="448" x2="344.6" y2="448" stroke="#D9D2C4"/><circle cx="344.6" cy="448" r="5" fill="#14120F"/><text x="810" y="454" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">29.1</tspan></text><text x="810" y="468" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>32.3</text><text x="8" y="498" class="nm">宝山区</text><text x="8" y="518" class="tag">难题 1 问，中档 9 / 基础 19</text><line x1="150" y1="504" x2="311.9" y2="504" stroke="#D9D2C4"/><circle cx="311.9" cy="504" r="5" fill="#14120F"/><text x="810" y="510" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">28.3</tspan></text><text x="810" y="524" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>30.3</text><text x="8" y="554" class="nm">嘉定区</text><text x="8" y="574" class="tag">20 问基础，零难题</text><line x1="150" y1="560" x2="224.4" y2="560" stroke="#D9D2C4"/><circle cx="224.4" cy="560" r="5" fill="#14120F"/><text x="810" y="566" text-anchor="end"><tspan class="pref">等权&#8201;</tspan><tspan class=" val">26.0</tspan></text><text x="810" y="580" text-anchor="end" class="srow"><tspan class="pref">加权&#8201;</tspan>28.4</text></svg></div>
+  <div class="lolli-mob"><div class="mobax"><span></span><div class="mline"><b style="left:68.75%">中档 35</b></div><span style="text-align:right">轴 24–40</span></div><div class="mrow">
  <div class="mname"><b>普陀区</b><small>难题 7 问，尾部最重</small></div>
  <div class="mtrack"><i class="acc" style="left:93.8%"></i></div>
  <div class="mval acc"><span class="pref">等权</span>39.0<small>原卷未标分值，无加权值</small></div>
 </div><div class="mrow">
- <div class="mname"><b>黄浦区</b><small>3 问压轴，排第二</small></div>
+ <div class="mname"><b>黄浦区</b><small>难题 3 问，中档 7 / 基础 19</small></div>
  <div class="mtrack"><i class="" style="left:49.8%"></i></div>
  <div class="mval"><span class="pref">等权</span>32.0<small><span class="pref">加权</span>35.3</small></div>
 </div><div class="mrow">
- <div class="mname"><b>崇明区</b><small>难题 4 问，差黄浦 0.5</small></div>
+ <div class="mname"><b>崇明区</b><small>难题 4 问，中档 9 / 基础 16</small></div>
  <div class="mtrack"><i class="" style="left:47.0%"></i></div>
  <div class="mval"><span class="pref">等权</span>31.5<small><span class="pref">加权</span>35.4</small></div>
 </div><div class="mrow">
- <div class="mname"><b>浦东新区</b><small>难题 3 问，中档 10</small></div>
+ <div class="mname"><b>浦东新区</b><small>难题 3 问，中档 10 / 基础 16</small></div>
  <div class="mtrack"><i class="" style="left:44.4%"></i></div>
  <div class="mval"><span class="pref">等权</span>31.1<small><span class="pref">加权</span>34.7</small></div>
 </div><div class="mrow">
- <div class="mname"><b>长宁区</b><small>难题 1 问，基础 18</small></div>
+ <div class="mname"><b>长宁区</b><small>难题 1 问，中档 10 / 基础 18</small></div>
  <div class="mtrack"><i class="" style="left:37.3%"></i></div>
  <div class="mval"><span class="pref">等权</span>30.0<small><span class="pref">加权</span>33.1</small></div>
+</div><div class="mrow">
+ <div class="mname"><b>徐汇区</b><small>15 问基础，零难题</small></div>
+ <div class="mtrack"><i class="" style="left:33.9%"></i></div>
+ <div class="mval"><span class="pref">等权</span>29.4<small><span class="pref">加权</span>32.6</small></div>
+</div><div class="mrow">
+ <div class="mname"><b>静安区</b><small>难题 1 问，中档 10 / 基础 18</small></div>
+ <div class="mtrack"><i class="" style="left:32.1%"></i></div>
+ <div class="mval"><span class="pref">等权</span>29.1<small><span class="pref">加权</span>32.3</small></div>
+</div><div class="mrow">
+ <div class="mname"><b>宝山区</b><small>难题 1 问，中档 9 / 基础 19</small></div>
+ <div class="mtrack"><i class="" style="left:26.7%"></i></div>
+ <div class="mval"><span class="pref">等权</span>28.3<small><span class="pref">加权</span>30.3</small></div>
 </div><div class="mrow">
  <div class="mname"><b>嘉定区</b><small>20 问基础，零难题</small></div>
  <div class="mtrack"><i class="" style="left:12.3%"></i></div>
  <div class="mval"><span class="pref">等权</span>26.0<small><span class="pref">加权</span>28.4</small></div>
 </div></div>
   <p class="cap">每个点旁边的「等权 xx.x」就是横轴坐标：每个可给分的小问算 1 票、按规则折算到 0–100 再取平均，
-  原卷给多少分不参与，所以六卷都算得出（俗称等权规则均值）。下面一行的「加权 xx.x」是另一把尺：
-  按每题分值加权，只作旁注、不参与横轴排序。普陀原卷未标分值，没有加权值；嘉定按上海一模标准赋分。</p>
+  原卷给多少分不参与，所以九卷都算得出（俗称等权规则均值）。下面一行的「加权 xx.x」是另一把尺：
+  按每题分值加权，只作旁注、不参与横轴排序。普陀区原卷未标分值，没有加权值。</p>
  </section>
 
  <section>
-  <div class="sh"><span class="no">02</span><h3>难易三档：每题落在哪一档</h3><span class="sub">上条＝题数占比 · 下条＝分值占比</span></div>
+  <div class="sh"><span class="no">02</span><h3>难易三档：每题落在哪一档</h3><span class="sub">上条＝题数占比 · 下条＝分值占比（按等权均值降序）</span></div>
   <div class="legend"><span><i style="background:#DAD3C4"></i>基础 · 难度分 ≤34</span><span><i style="background:#9A9184"></i>中档 · 35–64</span><span><i style="background:#9E3B2E"></i>难题 · ≥65</span></div>
   <div class="brow">
+ <div class="bname"><b>普陀区</b><small>28 单元 · 均值 39.0</small></div>
+ <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:42.86%;background:#DAD3C4">43%</span><span style="width:32.14%;background:#9A9184">32%</span><span style="width:25.00%;background:#9E3B2E">25%</span></div><span class="tl">分值</span><div class="track empty"><span>未标逐题分值</span></div></div>
+ <div class="bnum">题数 <i>12</i> / 9 / <em>7</em> 问<br>分值 —（未标逐题分值）</div>
+</div><div class="brow">
  <div class="bname"><b>黄浦区</b><small>29 单元 · 均值 32.0</small></div>
  <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:65.52%;background:#DAD3C4">66%</span><span style="width:24.14%;background:#9A9184">24%</span><span style="width:10.34%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:60.00%;background:#DAD3C4">60%</span><span style="width:26.00%;background:#9A9184">26%</span><span style="width:14.00%;background:#9E3B2E">14%</span></div></div>
  <div class="bnum">题数 <i>19</i> / 7 / <em>3</em> 问<br>分值 <i>90</i> / 39 / <em>21</em> 分</div>
@@ -240,55 +258,75 @@
  <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:55.17%;background:#DAD3C4">55%</span><span style="width:31.03%;background:#9A9184">31%</span><span style="width:13.79%;background:#9E3B2E">14%</span></div><span class="tl">分值</span><div class="track thin"><span style="width:46.00%;background:#DAD3C4">46%</span><span style="width:36.67%;background:#9A9184">37%</span><span style="width:17.33%;background:#9E3B2E">17%</span></div></div>
  <div class="bnum">题数 <i>16</i> / 9 / <em>4</em> 问<br>分值 <i>69</i> / 55 / <em>26</em> 分</div>
 </div><div class="brow">
- <div class="bname"><b>嘉定区</b><small>28 单元 · 均值 26.0</small></div>
- <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:71.43%;background:#DAD3C4">71%</span><span style="width:28.57%;background:#9A9184">29%</span><span style="width:0.00%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:66.67%;background:#DAD3C4">67%</span><span style="width:33.33%;background:#9A9184">33%</span><span style="width:0.00%;background:#9E3B2E"></span></div></div>
- <div class="bnum">题数 <i>20</i> / 8 / <em>0</em> 问<br>分值 <i>100</i> / 50 / <em>0</em> 分</div>
+ <div class="bname"><b>浦东新区</b><small>29 单元 · 均值 31.1</small></div>
+ <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:55.17%;background:#DAD3C4">55%</span><span style="width:34.48%;background:#9A9184">34%</span><span style="width:10.34%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:47.33%;background:#DAD3C4">47%</span><span style="width:38.67%;background:#9A9184">39%</span><span style="width:14.00%;background:#9E3B2E">14%</span></div></div>
+ <div class="bnum">题数 <i>16</i> / 10 / <em>3</em> 问<br>分值 <i>71</i> / 58 / <em>21</em> 分</div>
 </div><div class="brow">
  <div class="bname"><b>长宁区</b><small>29 单元 · 均值 30.0</small></div>
  <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:62.07%;background:#DAD3C4">62%</span><span style="width:34.48%;background:#9A9184">34%</span><span style="width:3.45%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:54.67%;background:#DAD3C4">55%</span><span style="width:40.00%;background:#9A9184">40%</span><span style="width:5.33%;background:#9E3B2E"></span></div></div>
  <div class="bnum">题数 <i>18</i> / 10 / <em>1</em> 问<br>分值 <i>82</i> / 60 / <em>8</em> 分</div>
 </div><div class="brow">
- <div class="bname"><b>浦东新区</b><small>29 单元 · 均值 31.1</small></div>
- <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:55.17%;background:#DAD3C4">55%</span><span style="width:34.48%;background:#9A9184">34%</span><span style="width:10.34%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:47.33%;background:#DAD3C4">47%</span><span style="width:38.67%;background:#9A9184">39%</span><span style="width:14.00%;background:#9E3B2E">14%</span></div></div>
- <div class="bnum">题数 <i>16</i> / 10 / <em>3</em> 问<br>分值 <i>71</i> / 58 / <em>21</em> 分</div>
+ <div class="bname"><b>徐汇区</b><small>28 单元 · 均值 29.4</small></div>
+ <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:53.57%;background:#DAD3C4">54%</span><span style="width:46.43%;background:#9A9184">46%</span><span style="width:0.00%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:45.33%;background:#DAD3C4">45%</span><span style="width:54.67%;background:#9A9184">55%</span><span style="width:0.00%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">题数 <i>15</i> / 13 / <em>0</em> 问<br>分值 <i>68</i> / 82 / <em>0</em> 分</div>
 </div><div class="brow">
- <div class="bname"><b>普陀区</b><small>28 单元 · 均值 39.0</small></div>
- <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:42.86%;background:#DAD3C4">43%</span><span style="width:32.14%;background:#9A9184">32%</span><span style="width:25.00%;background:#9E3B2E">25%</span></div><span class="tl">分值</span><div class="track empty"><span>未标逐题分值</span></div></div>
- <div class="bnum">题数 <i>12</i> / 9 / <em>7</em> 问<br>分值 —（未标逐题分值）</div>
+ <div class="bname"><b>静安区</b><small>29 单元 · 均值 29.1</small></div>
+ <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:62.07%;background:#DAD3C4">62%</span><span style="width:34.48%;background:#9A9184">34%</span><span style="width:3.45%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:54.00%;background:#DAD3C4">54%</span><span style="width:40.67%;background:#9A9184">41%</span><span style="width:5.33%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">题数 <i>18</i> / 10 / <em>1</em> 问<br>分值 <i>81</i> / 61 / <em>8</em> 分</div>
+</div><div class="brow">
+ <div class="bname"><b>宝山区</b><small>29 单元 · 均值 28.3</small></div>
+ <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:65.52%;background:#DAD3C4">66%</span><span style="width:31.03%;background:#9A9184">31%</span><span style="width:3.45%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:61.33%;background:#DAD3C4">61%</span><span style="width:33.33%;background:#9A9184">33%</span><span style="width:5.33%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">题数 <i>19</i> / 9 / <em>1</em> 问<br>分值 <i>92</i> / 50 / <em>8</em> 分</div>
+</div><div class="brow">
+ <div class="bname"><b>嘉定区</b><small>28 单元 · 均值 26.0</small></div>
+ <div class="tracks"><span class="tl">题数</span><div class="track"><span style="width:71.43%;background:#DAD3C4">71%</span><span style="width:28.57%;background:#9A9184">29%</span><span style="width:0.00%;background:#9E3B2E"></span></div><span class="tl">分值</span><div class="track thin"><span style="width:66.67%;background:#DAD3C4">67%</span><span style="width:33.33%;background:#9A9184">33%</span><span style="width:0.00%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">题数 <i>20</i> / 8 / <em>0</em> 问<br>分值 <i>100</i> / 50 / <em>0</em> 分</div>
 </div>
   <p class="cap">把每个小问按难度分切成三档：≤34 基础、35–64 中档、≥65 难题。题数占比按各卷自己的单元数归一
-  （29/29/28/29/29/28，按上表顺序），只看比例不看题数；分值占比五卷能算（嘉定按上海一模标准赋分），普陀那条留空并注明，不推算。</p>
+  （28/29/29/29/29/28/29/29/28，按上表顺序），只看比例不看题数；分值占比 8 卷能算，普陀区留空并注明，不推算。</p>
  </section>
 
  <details class="fold">
   <summary><span class="no">03</span><h3>六个能力维度</h3><span class="sub">K 知识识别 · R 条件推理 · A 运算负荷 · V 表征转换 · P 参数边界 · I 知识交汇</span><span class="op"></span></summary>
   <div class="body">
-   <div class="matrix"><div class="h">卷别</div><div class="h"><span>K</span>知识识别</div><div class="h"><span>R</span>条件推理</div><div class="h"><span>A</span>运算负荷</div><div class="h"><span>V</span>表征转换</div><div class="h"><span>P</span>参数边界</div><div class="h"><span>I</span>知识交汇</div><div class="h">最强维</div><div class="n">黄浦区</div><div class="v" style="background:rgba(20,18,15,0.075)">0.93</div><div class="v" style="background:rgba(20,18,15,0.154)">1.31</div><div class="v" style="background:rgba(20,18,15,0.104)">0.69</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.93</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.69</div><div class="tp">R 1.31</div><div class="n">崇明区</div><div class="v" style="background:rgba(20,18,15,0.114)">1.03</div><div class="v" style="background:rgba(20,18,15,0.076)">1.21</div><div class="v" style="background:rgba(20,18,15,0.088)">0.66</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.135)">0.76</div><div class="v" style="background:rgba(20,18,15,0.091)">0.41</div><div class="tp">R 1.21</div><div class="n">嘉定区</div><div class="v" style="background:rgba(20,18,15,0.061)">0.89</div><div class="v" style="background:rgba(20,18,15,0.082)">1.21</div><div class="v" style="background:rgba(20,18,15,0.050)">0.57</div><div class="v" style="background:rgba(20,18,15,0.050)">0.32</div><div class="v" style="background:rgba(20,18,15,0.050)">0.43</div><div class="v" style="background:rgba(20,18,15,0.050)">0.29</div><div class="tp">R 1.21</div><div class="n">长宁区</div><div class="v" style="background:rgba(20,18,15,0.050)">0.86</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.34</div><div class="v" style="background:rgba(20,18,15,0.151)">0.79</div><div class="v" style="background:rgba(20,18,15,0.058)">0.34</div><div class="v" style="background:rgba(20,18,15,0.100)">0.62</div><div class="v" style="background:rgba(20,18,15,0.080)">0.38</div><div class="tp">R 1.34</div><div class="n">浦东新区</div><div class="v" style="background:rgba(20,18,15,0.063)">0.90</div><div class="v" style="background:rgba(20,18,15,0.050)">1.17</div><div class="v" style="background:rgba(20,18,15,0.151)">0.79</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.126)">0.72</div><div class="v" style="background:rgba(20,18,15,0.069)">0.34</div><div class="tp">R 1.17</div><div class="n">普陀区</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.21</div><div class="v" style="background:rgba(20,18,15,0.055)">1.18</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.86</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.71</div><div class="v" style="background:rgba(20,18,15,0.161)">0.86</div><div class="v" style="background:rgba(20,18,15,0.142)">0.57</div><div class="tp">K 1.21</div><div class="avg">六卷均值</div><div class="avg v">0.97</div><div class="avg v">1.24</div><div class="avg v">0.73</div><div class="avg v">0.51</div><div class="avg v">0.72</div><div class="avg v">0.45</div><div class="avg"></div></div>
-   <p class="cap">数值越高，说明这一步越吃这种能力。每列六卷在同一刻度上；底色越深表示该维越重，
-   朱砂数字为该列最高值。各卷给分单元数不同（29/29/28/29/29/28，按左列自上而下），这一列是用来比较形状的，不换算成总分。</p>
+   <div class="matrix"><div class="h">卷别</div><div class="h"><span>K</span>知识识别</div><div class="h"><span>R</span>条件推理</div><div class="h"><span>A</span>运算负荷</div><div class="h"><span>V</span>表征转换</div><div class="h"><span>P</span>参数边界</div><div class="h"><span>I</span>知识交汇</div><div class="h">最强维</div><div class="n">普陀区</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.21</div><div class="v" style="background:rgba(20,18,15,0.052)">1.18</div><div class="v" style="background:rgba(20,18,15,0.163)">0.86</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.71</div><div class="v" style="background:rgba(20,18,15,0.161)">0.86</div><div class="v" style="background:rgba(20,18,15,0.142)">0.57</div><div class="tp">K 1.21</div><div class="n">黄浦区</div><div class="v" style="background:rgba(20,18,15,0.094)">0.93</div><div class="v" style="background:rgba(20,18,15,0.099)">1.31</div><div class="v" style="background:rgba(20,18,15,0.097)">0.69</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.93</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.69</div><div class="tp">R 1.31</div><div class="n">崇明区</div><div class="v" style="background:rgba(20,18,15,0.125)">1.03</div><div class="v" style="background:rgba(20,18,15,0.062)">1.21</div><div class="v" style="background:rgba(20,18,15,0.083)">0.66</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.135)">0.76</div><div class="v" style="background:rgba(20,18,15,0.091)">0.41</div><div class="tp">R 1.21</div><div class="n">浦东新区</div><div class="v" style="background:rgba(20,18,15,0.084)">0.90</div><div class="v" style="background:rgba(20,18,15,0.050)">1.17</div><div class="v" style="background:rgba(20,18,15,0.138)">0.79</div><div class="v" style="background:rgba(20,18,15,0.126)">0.55</div><div class="v" style="background:rgba(20,18,15,0.126)">0.72</div><div class="v" style="background:rgba(20,18,15,0.069)">0.34</div><div class="tp">R 1.17</div><div class="n">长宁区</div><div class="v" style="background:rgba(20,18,15,0.073)">0.86</div><div class="v" style="background:rgba(20,18,15,0.112)">1.34</div><div class="v" style="background:rgba(20,18,15,0.138)">0.79</div><div class="v" style="background:rgba(20,18,15,0.058)">0.34</div><div class="v" style="background:rgba(20,18,15,0.100)">0.62</div><div class="v" style="background:rgba(20,18,15,0.080)">0.38</div><div class="tp">R 1.34</div><div class="n">徐汇区</div><div class="v" style="background:rgba(20,18,15,0.050)">0.79</div><div class="v max" style="background:rgba(20,18,15,0.180)">1.54</div><div class="v" style="background:rgba(20,18,15,0.149)">0.82</div><div class="v" style="background:rgba(20,18,15,0.156)">0.64</div><div class="v" style="background:rgba(20,18,15,0.078)">0.54</div><div class="v" style="background:rgba(20,18,15,0.061)">0.32</div><div class="tp">R 1.54</div><div class="n">静安区</div><div class="v" style="background:rgba(20,18,15,0.145)">1.10</div><div class="v" style="background:rgba(20,18,15,0.096)">1.30</div><div class="v max" style="background:rgba(20,18,15,0.180)">0.90</div><div class="v" style="background:rgba(20,18,15,0.142)">0.60</div><div class="v" style="background:rgba(20,18,15,0.120)">0.70</div><div class="v" style="background:rgba(20,18,15,0.151)">0.60</div><div class="tp">R 1.30</div><div class="n">宝山区</div><div class="v na">—</div><div class="v na">—</div><div class="v na">—</div><div class="v na">—</div><div class="v na">—</div><div class="v na">—</div><div class="tp">待补六维</div><div class="n">嘉定区</div><div class="v" style="background:rgba(20,18,15,0.083)">0.89</div><div class="v" style="background:rgba(20,18,15,0.065)">1.21</div><div class="v" style="background:rgba(20,18,15,0.050)">0.57</div><div class="v" style="background:rgba(20,18,15,0.050)">0.32</div><div class="v" style="background:rgba(20,18,15,0.050)">0.43</div><div class="v" style="background:rgba(20,18,15,0.050)">0.29</div><div class="tp">R 1.21</div><div class="avg">八卷均值</div><div class="avg v">0.96</div><div class="avg v">1.28</div><div class="avg v">0.76</div><div class="avg v">0.53</div><div class="avg v">0.69</div><div class="avg v">0.45</div><div class="avg"></div></div>
+   <p class="cap">数值越高，说明这一步越吃这种能力。每列在相同刻度上；底色越深表示该维越重，
+   朱砂数字为该列最高值。各卷给分单元数不同（28/29/29/29/29/28/29/29/28，按左列自上而下），这一列是用来比较形状的，不换算成总分；宝山区待补六维步骤明细，对应行留空不推算。</p>
   </div>
  </details>
 
  <details class="fold">
-  <summary><span class="no">04</span><h3>命题方星级（仅四卷）</h3><span class="sub">按题数 · 崇明、嘉定无题面星级</span><span class="op"></span></summary>
+  <summary><span class="no">04</span><h3>命题方星级（仅七卷）</h3><span class="sub">按题数 · 崇明区、嘉定区无题面星级</span><span class="op"></span></summary>
   <div class="body">
    <div class="legend"><span><i style="background:#E4DED0"></i>★1</span><span><i style="background:#C6BDA9"></i>★2</span><span><i style="background:#9A9184"></i>★3</span><span><i style="background:#5C5549"></i>★4</span><span><i style="background:#9E3B2E"></i>★5</span><span style="color:#9A9184">按题数，各卷 21 题</span></div>
    <div class="brow">
+ <div class="bname"><b>普陀区</b><small>21 题 · 题面标注</small></div>
+ <div><div class="track"><span style="width:19.05%;background:#E4DED0"></span><span style="width:23.81%;background:#C6BDA9"></span><span style="width:14.29%;background:#9A9184"></span><span style="width:28.57%;background:#5C5549"></span><span style="width:14.29%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">1★4 · 2★5 · 3★3 · 4★6 · 5★3</div>
+</div><div class="brow">
  <div class="bname"><b>黄浦区</b><small>21 题 · 题面标注</small></div>
  <div><div class="track"><span style="width:28.57%;background:#E4DED0"></span><span style="width:19.05%;background:#C6BDA9"></span><span style="width:28.57%;background:#9A9184"></span><span style="width:14.29%;background:#5C5549"></span><span style="width:9.52%;background:#9E3B2E"></span></div></div>
  <div class="bnum">1★6 · 2★4 · 3★6 · 4★3 · 5★2</div>
-</div><div class="brow">
- <div class="bname"><b>长宁区</b><small>21 题 · 题面标注</small></div>
- <div><div class="track"><span style="width:38.10%;background:#E4DED0"></span><span style="width:14.29%;background:#C6BDA9"></span><span style="width:28.57%;background:#9A9184"></span><span style="width:14.29%;background:#5C5549"></span><span style="width:4.76%;background:#9E3B2E"></span></div></div>
- <div class="bnum">1★8 · 2★3 · 3★6 · 4★3 · 5★1</div>
 </div><div class="brow">
  <div class="bname"><b>浦东新区</b><small>21 题 · 题面标注</small></div>
  <div><div class="track"><span style="width:14.29%;background:#E4DED0"></span><span style="width:33.33%;background:#C6BDA9"></span><span style="width:19.05%;background:#9A9184"></span><span style="width:14.29%;background:#5C5549"></span><span style="width:19.05%;background:#9E3B2E"></span></div></div>
  <div class="bnum">1★3 · 2★7 · 3★4 · 4★3 · 5★4</div>
 </div><div class="brow">
- <div class="bname"><b>普陀区</b><small>21 题 · 题面标注</small></div>
- <div><div class="track"><span style="width:19.05%;background:#E4DED0"></span><span style="width:23.81%;background:#C6BDA9"></span><span style="width:14.29%;background:#9A9184"></span><span style="width:28.57%;background:#5C5549"></span><span style="width:14.29%;background:#9E3B2E"></span></div></div>
- <div class="bnum">1★4 · 2★5 · 3★3 · 4★6 · 5★3</div>
+ <div class="bname"><b>长宁区</b><small>21 题 · 题面标注</small></div>
+ <div><div class="track"><span style="width:38.10%;background:#E4DED0"></span><span style="width:14.29%;background:#C6BDA9"></span><span style="width:28.57%;background:#9A9184"></span><span style="width:14.29%;background:#5C5549"></span><span style="width:4.76%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">1★8 · 2★3 · 3★6 · 4★3 · 5★1</div>
+</div><div class="brow">
+ <div class="bname"><b>徐汇区</b><small>21 题 · 题面标注</small></div>
+ <div><div class="track"><span style="width:33.33%;background:#E4DED0"></span><span style="width:14.29%;background:#C6BDA9"></span><span style="width:28.57%;background:#9A9184"></span><span style="width:19.05%;background:#5C5549"></span><span style="width:4.76%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">1★7 · 2★3 · 3★6 · 4★4 · 5★1</div>
+</div><div class="brow">
+ <div class="bname"><b>静安区</b><small>21 题 · 题面标注</small></div>
+ <div><div class="track"><span style="width:28.57%;background:#E4DED0"></span><span style="width:28.57%;background:#C6BDA9"></span><span style="width:28.57%;background:#9A9184"></span><span style="width:9.52%;background:#5C5549"></span><span style="width:4.76%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">1★6 · 2★6 · 3★6 · 4★2 · 5★1</div>
+</div><div class="brow">
+ <div class="bname"><b>宝山区</b><small>21 题 · 题面标注</small></div>
+ <div><div class="track"><span style="width:33.33%;background:#E4DED0"></span><span style="width:28.57%;background:#C6BDA9"></span><span style="width:28.57%;background:#9A9184"></span><span style="width:4.76%;background:#5C5549"></span><span style="width:4.76%;background:#9E3B2E"></span></div></div>
+ <div class="bnum">1★7 · 2★6 · 3★6 · 4★1 · 5★1</div>
 </div>
    <p class="cap">崇明区、嘉定区原卷题面没标星级，不参加本节。星级是命题方自己的标注，
    与 01 的难度分不是同一把尺，只能看分布形状。</p>
@@ -297,8 +335,8 @@
 
  <section>
   <div class="sh"><span class="no">05</span><h3>读法</h3><span class="sub">从上面几张图直接读出的差异</span></div>
-  <ul class="reads"><li>高低：普陀区 39.0 最重，嘉定区 26.0 最轻，六卷极差 13.0。</li><li>形状：嘉定区 20 问基础、0 问难题，六卷最平，基础占比 71.4% 也是最高。普陀区 7 问难题，尾部最重。</li><li>均值相近不同难：黄浦区 32.0 对 崇明区 31.5 只差 0.5，难题却是 3 问 21 分对 4 问 26 分，单步峰值 88 对 80。</li><li>另一口径：5 卷分值加权 28.4–35.4，比各自等权平均高 2.4–3.9 分，分值压在填空尾段与解答后问上。</li><li>能力维度（点开 03）：R 条件推理有 6/6 卷排第一或第二；最轻的一维全落在 V 表征或 I 交汇（2 卷 V、4 卷 I）——难在翻译和链条，不在模块耦合。</li><li>口径：权重与阈值未实测校准，难度分不是失分率；星级是命题方标注，与难度分不是一把尺；六卷单元数 29/29/28/29/29/28 不齐，占比已按各自单元数归一，跨卷只认比例。</li></ul>
-  <p class="foot">数据：六卷评分明细（HCT-rules-v1.1），172 个给分单元 / 325 步；嘉定原卷未印逐小问分值，按上海一模标准赋分；普陀原卷未标分值，分值维度留空；星级解析自各卷题面标注，崇明区、嘉定区无题面星级，不参加星级对比。</p>
+  <ul class="reads"><li>高低：普陀区 39.0 最重，嘉定区 26.0 最轻，九卷极差 13.0。</li><li>形状：嘉定区 20 问基础、0 问难题，九卷最平，基础占比 71.4% 也是最高。普陀区 7 问难题，尾部最重。</li><li>均值相近不同难：徐汇区 29.4 对 静安区 29.1 只差 0.3，难题却是 0 问 0 分对 1 问 8 分，单步峰值 78 对 78。</li><li>另一口径：8 卷分值加权 28.4–35.4，比各自等权平均高 2.0–3.9 分，分值压在填空尾段与解答后问上。</li><li>能力维度（点开 03）：有六维明细的 8 卷中，R 条件推理有 8/8 卷排第一或第二；最轻的一维多落在 V 表征或 I 交汇（3 卷 V、5 卷 I）——难在翻译和链条，不在模块耦合。</li><li>口径：权重与阈值未实测校准，难度分不是失分率；星级是命题方标注，与难度分不是一把尺；九卷单元数 28/29/29/29/29/28/29/29/28 不齐，占比已按各自单元数归一，跨卷只认比例。</li></ul>
+  <p class="foot">数据：九卷难度透视（HCT-rules-v1.1），共 258 个给分单元（其中 8 卷合计 382 步）；普陀区原卷未标分值，分值维度留空；宝山区尚未补充六维步骤明细，03 维度矩阵对应行留空不推算；星级解析自各卷题面标注，崇明区、嘉定区无题面星级，不参加 04 对比。</p>
  </section>
 <!--cx:end--></div>
   </section>
