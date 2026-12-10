@@ -1,33 +1,213 @@
 .site-answer-bar,.sh-q-tools,.sh-board{display:none}
 @media screen{
-  /* ===== 全站三档学术纸张配色（日间宣纸 / 夜间护眼 / 投屏高对比） ===== */
+  /* ========================================================================
+     上海高三数学 · 全站统一视觉体系「宣纸墨韵 · 学术出版物母版」
+     色板：温润宣纸底 #F5F1E8 · 书页白 #FFFDF8 · 深墨 #1C1B18 · 墨绿 #18473C · 朱砂 #9E3B2E
+     仅作用于 @media screen，100% 不影响 @media print 的 A4 打印排版与题文结构
+     ======================================================================== */
+  :root{
+    --sh-ground:#f5f1e8;
+    --sh-paper:#fffdf8;
+    --sh-wash:#efeae0;
+    --sh-wash-hover:#e7e0d3;
+    --sh-ink:#1c1b18;
+    --sh-muted:#645e54;
+    --sh-rule:#ddd6c8;
+    --sh-rule-soft:#ebe5d9;
+    --sh-accent:#18473c;
+    --sh-accent-hover:#11362d;
+    --sh-accent-soft:#e8f0ec;
+    --sh-cinnabar:#9e3b2e;
+    --sh-cinnabar-soft:#f9ece9;
+    --sh-answer-bg:#f6f3ea;
+    --sh-serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,serif;
+    --sh-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --sh-shadow:0 2px 12px rgba(28,27,24,.045);
+    --sh-shadow-hover:0 6px 20px rgba(28,27,24,.075);
+
+    /* 统一映射全站各子站 CSS 变量，消除色板割裂 */
+    --ground:var(--sh-ground);
+    --wash:var(--sh-ground);
+    --canvas:var(--sh-ground);
+    --bg:var(--sh-ground);
+    --paper:var(--sh-paper);
+    --sheet:var(--sh-paper);
+    --ink:var(--sh-ink);
+    --deep:var(--sh-accent);
+    --muted:var(--sh-muted);
+    --line:var(--sh-rule);
+    --rule:var(--sh-rule);
+    --link:var(--sh-accent);
+    --accent:var(--sh-accent);
+    --accent-wash:var(--sh-accent-soft);
+    --highlight:var(--sh-wash);
+    --lg-fill:var(--sh-accent);
+    --answer:#fbf4e6;
+    --ochre:var(--sh-cinnabar);
+    --teal:var(--sh-accent);
+  }
+
+  html{background:var(--sh-ground);color:var(--sh-ink);scrollbar-color:#bfb7a8 var(--sh-ground)}
+  body{
+    background:var(--sh-ground) !important;
+    color:var(--sh-ink);
+    font-family:var(--sh-serif);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:#dce9e2;color:var(--sh-ink)}
+  a{color:var(--sh-accent);text-decoration-color:rgba(24,71,60,.38);text-underline-offset:.24em;transition:color .15s,background .15s,border-color .15s}
+  a:hover{color:var(--sh-cinnabar);text-decoration-color:currentColor}
+  :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--sh-cinnabar);outline-offset:2px}
+
+  /* ---- 统一顶栏书眉（温润宣纸毛玻璃 + 墨绿装帧眉线） ---- */
+  body > header,
+  header.masthead,
+  header.top,
+  header.bar,
+  .topbar{
+    background:rgba(251,248,241,.92) !important;
+    background-image:none !important;
+    color:var(--sh-ink) !important;
+    border-top:2.5px solid var(--sh-accent) !important;
+    border-bottom:1px solid var(--sh-rule) !important;
+    box-shadow:0 2px 14px rgba(28,27,24,.04) !important;
+    backdrop-filter:blur(14px) saturate(130%);
+    -webkit-backdrop-filter:blur(14px) saturate(130%);
+    font-family:var(--sh-sans);
+  }
+  .masthead-backdrop{
+    background:radial-gradient(ellipse at 86% 0%,rgba(24,71,60,.08),transparent 58%),
+               radial-gradient(ellipse at 10% 100%,rgba(158,59,46,.05),transparent 50%),
+               #fbf8f1 !important;
+  }
+  :is(body > header,header.masthead,header.top,header.bar,.topbar) :is(h1,strong,.identity,.brand){
+    color:var(--sh-ink) !important;
+    font-family:var(--sh-serif);
+    letter-spacing:.01em;
+  }
+  :is(body > header,header.masthead,header.top,header.bar,.topbar) a{
+    color:var(--sh-accent) !important;
+  }
+  :is(body > header,header.masthead,header.top,header.bar,.topbar) a:hover{
+    color:var(--sh-cinnabar) !important;
+  }
+  :is(body > header,header.masthead,header.top,header.bar,.topbar) a[aria-current="page"]{
+    color:var(--sh-cinnabar) !important;
+    border-bottom-color:var(--sh-cinnabar) !important;
+  }
+  .paper-tools{
+    background:rgba(245,241,232,.94) !important;
+    border-bottom:1px solid var(--sh-rule) !important;
+  }
+
+  /* ---- 统一书页卡片与目录层次 ---- */
+  :is(.exam,.paper,.card,.read>section,.catalog-grid,.catalog-group,.collection-link,.paper-list a,.district-jumps a,.district-panel,.answer-check,.sheet,.meta-bar,.review-panel,.question-nav){
+    background:var(--sh-paper) !important;
+    border-color:var(--sh-rule) !important;
+    border-radius:10px;
+    box-shadow:var(--sh-shadow);
+  }
+  :is(.collection-link,.paper-list a,.district-jumps a):hover{
+    background:var(--sh-wash) !important;
+    border-color:rgba(24,71,60,.36) !important;
+    box-shadow:var(--sh-shadow-hover);
+  }
+  :is(.hero,main>.top,.chapter-head,.paper-intro){
+    background:var(--sh-paper) !important;
+    border-color:var(--sh-rule) !important;
+    border-top:2px solid var(--sh-accent) !important;
+    border-radius:10px;
+  }
+  :is(.notice,.draft,blockquote){
+    background:#faf6ec !important;
+    border-inline-start-color:var(--sh-cinnabar) !important;
+    color:#4c463c !important;
+  }
+  /* 题面框温和学术化（保留蓝/绿语义但更契合宣纸） */
+  .stem{
+    background:#f4f7f5 !important;
+    border-color:#cddad3 !important;
+    border-inline-start-color:var(--sh-accent) !important;
+  }
+  .stem h3{color:var(--sh-accent) !important}
+
+  /* ---- 统一侧边导航与题号网格 ---- */
+  :is(aside,.sidebar,.side,.question-nav){font-family:var(--sh-sans)}
+  :is(aside,.sidebar,.side) a:hover,
+  .jump-group a:hover,.jump-grid a:hover{
+    background:var(--sh-accent-soft) !important;
+    color:var(--sh-accent) !important;
+  }
+  :is(aside,.sidebar,.side) a[aria-current="page"],
+  :is(aside,.sidebar,.side) a.is-current,
+  .jump-group a[aria-current],.jump-grid a[aria-current]{
+    background:var(--sh-accent) !important;
+    color:#fffdf8 !important;
+  }
+
+  /* ---- 统一答案与解析折叠块（暖竹宣纸 + 墨绿装帧竖线） ---- */
+  :is(details.answer,details.answer-disclosure,details.source-answer,details.answer-solution,details.solution,details.warmup-answer,details.answers,article.read details:not([class])){
+    background:var(--sh-answer-bg) !important;
+    border:1px solid var(--sh-rule) !important;
+    border-inline-start:3px solid var(--sh-accent) !important;
+    border-radius:8px !important;
+    transition:border-color .15s,background .15s;
+  }
+  :is(details.answer,details.answer-disclosure,details.source-answer,details.answer-solution,details.solution,details.warmup-answer,details.answers,article.read details:not([class]))[open]{
+    background:#faf7f0 !important;
+    border-inline-start-color:var(--sh-cinnabar) !important;
+  }
+  :is(details.answer,details.answer-disclosure,details.source-answer,details.answer-solution,details.solution,details.warmup-answer,details.answers,article.read details:not([class])) > summary{
+    color:var(--sh-accent) !important;
+    font-family:var(--sh-sans);
+    font-weight:600;
+  }
+  .answer{background:#fbf4e6 !important;border-inline-start:3px solid var(--sh-cinnabar);border-radius:6px}
+  .answer strong{color:var(--sh-cinnabar) !important}
+
+  /* ---- 统一常规按钮与表单控件（不干扰 Glisse .lg-* 组件） ---- */
+  :is(.edition-switch,.toolbar,.reader-tools,.controls,.pdf-downloads,.review-actions){font-family:var(--sh-sans)}
+  .edition-switch{background:var(--sh-wash) !important;border-color:var(--sh-rule) !important;border-radius:8px !important}
+  .edition-switch a[aria-current="page"]{background:var(--sh-accent) !important;color:#fffdf8 !important;border-radius:6px}
+  .pdf-downloads a{background:var(--sh-paper) !important;border-color:var(--sh-rule) !important;border-radius:8px !important;color:var(--sh-accent) !important}
+  .pdf-downloads a:hover{background:var(--sh-accent-soft) !important;border-color:var(--sh-accent) !important}
+  :is(input[type="search"],input[type="text"],select):not(.lg-input){
+    background:var(--sh-paper);border-color:var(--sh-rule);border-radius:8px;color:var(--sh-ink);font-family:var(--sh-sans)
+  }
+
+  /* ===== 全站三档学术纸张配色：夜间护眼 & 投屏高对比 ===== */
   html[data-site-theme="night"]{color-scheme:dark;scrollbar-color:#445952 #131817}
   html[data-site-theme="night"],
   html[data-site-theme="night"] body{background:#131817 !important;color:#e3eae6 !important}
   html[data-site-theme="night"] :is(main,.page,.wrap,.paper,.read,.catalog,.layout,.workspace){color:#e3eae6}
-  html[data-site-theme="night"] :is(.card,.read>section,.question,.hero,main>.top,.catalog-column,.catalog-group,.notice,.method,.chapter-head,.paper-intro,article.question,.sheet,.meta-bar,.review-panel,.review-stats>div){
+  html[data-site-theme="night"] :is(.exam,.paper,.card,.read>section,.question,.hero,main>.top,.catalog-grid,.catalog-column,.catalog-group,.collection-link,.paper-list a,.district-jumps a,.district-panel,.answer-check,.notice,.method,.chapter-head,.paper-intro,article.question,.sheet,.meta-bar,.review-panel,.review-stats>div,.question-nav,.stem){
     background:#1b2220 !important;border-color:#2e3d38 !important;color:#e3eae6 !important;box-shadow:none !important
   }
   html[data-site-theme="night"] :is(details.answer,details.answer-disclosure,details.source-answer,details.answer-solution,details.solution,details.warmup-answer,details.answers,article.read details:not([class]),.answer,.solution,.q-ans){
     background:#16201d !important;border-color:#2d453d !important;color:#dce6e1 !important
   }
-  html[data-site-theme="night"] :is(h1,h2,h3,h4,summary,strong,th){color:#eef5f1 !important;border-color:#2e3d38 !important}
+  html[data-site-theme="night"] :is(h1,h2,h3,h4,summary,strong,th,.identity,.brand){color:#eef5f1 !important;border-color:#2e3d38 !important}
   html[data-site-theme="night"] :is(h2,.card-heading h2,thead th){background:#1f2a27 !important}
   html[data-site-theme="night"] :is(p,li,td,small,.muted,.meta,.draft,.sheet-sub,.q-src){color:#c7d4ce !important}
   html[data-site-theme="night"] a{color:#7cd4b8 !important}
   html[data-site-theme="night"] a:hover{color:#f0b37e !important}
-  html[data-site-theme="night"] :is(header,.top,.masthead,.bar,.topbar){background:#0f2622 !important;border-color:#2c4f46 !important;color:#eef5f1 !important}
+  html[data-site-theme="night"] :is(body > header,header.masthead,header.top,header.bar,.topbar,.paper-tools){
+    background:rgba(15,30,27,.94) !important;border-color:#2c4f46 !important;color:#eef5f1 !important
+  }
+  html[data-site-theme="night"] .masthead-backdrop{background:#0f1e1b !important}
   html[data-site-theme="night"] :is(aside,.sidebar,.side){background:transparent !important;border-color:#2e3d38 !important}
   html[data-site-theme="night"] :is(aside,.sidebar,.side) a{background:#1b2220 !important;border-color:#2e3d38 !important;color:#cde0d8 !important}
   html[data-site-theme="night"] :is(input,select,button):not(.sh-dock-ctrl):not(.sh-q-btn):not(.sh-ink-swatch){background:#1f2926 !important;border-color:#354a43 !important;color:#e3eae6 !important}
   html[data-site-theme="night"] img:not(.no-night-dim){filter:brightness(.88) contrast(1.06);border-radius:6px;background:#e8ece9;padding:4px}
   html[data-site-theme="night"] .katex,
   html[data-site-theme="night"] .katex-display{color:#eef5f1 !important}
+  html[data-site-theme="night"] #cmp{background:#18201e !important;border-color:#2e3d38 !important;color:#e3eae6 !important}
 
   html[data-site-theme="board"]{color-scheme:light}
   html[data-site-theme="board"],
   html[data-site-theme="board"] body{background:#ffffff !important;color:#0b1a16 !important;font-size:18px !important;line-height:1.85 !important}
-  html[data-site-theme="board"] :is(.card,.read>section,.question,article.question,.sheet){
+  html[data-site-theme="board"] :is(.exam,.paper,.card,.read>section,.question,article.question,.sheet){
     background:#ffffff !important;border:2px solid #163f3a !important;box-shadow:0 4px 16px rgba(22,63,58,.08) !important
   }
   html[data-site-theme="board"] :is(details.answer,details.answer-disclosure,details.source-answer,details.answer-solution,details.solution,details.warmup-answer,details.answers,article.read details:not([class]),.q-ans){
@@ -39,17 +219,17 @@
 
   /* ===== 全站统一浮空学术阅读控制台 ===== */
   .site-answer-bar{
-    --toolbar-ink:#173f35;--toolbar-muted:#546b62;--toolbar-border:rgba(23,63,53,.2);
-    --toolbar-bg:rgba(255,253,245,.9);--toolbar-surface:rgba(23,63,53,.06);
-    --toolbar-surface-hover:rgba(23,63,53,.13);--toolbar-accent:#173f35;--toolbar-accent-ink:#fffdf5;
+    --toolbar-ink:#173f35;--toolbar-muted:#5c564c;--toolbar-border:rgba(28,27,24,.16);
+    --toolbar-bg:rgba(255,253,248,.92);--toolbar-surface:rgba(24,71,60,.06);
+    --toolbar-surface-hover:rgba(24,71,60,.13);--toolbar-accent:#18473c;--toolbar-accent-ink:#fffdf8;
     position:fixed;z-index:95;
     inset:auto max(.85rem,env(safe-area-inset-right)) max(.85rem,env(safe-area-inset-bottom)) auto;
     display:flex;align-items:center;flex-wrap:wrap;gap:.38rem;
     max-width:calc(100vw - 1.5rem);padding:.36rem .48rem;
     border:1px solid var(--toolbar-border);border-radius:999px;
     background:var(--toolbar-bg);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
-    color:var(--toolbar-ink);box-shadow:0 10px 28px rgba(15,43,36,.15),0 2px 6px rgba(15,43,36,.07);
-    font:500 .84rem/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    color:var(--toolbar-ink);box-shadow:0 10px 28px rgba(28,27,24,.13),0 2px 6px rgba(28,27,24,.06);
+    font:500 .84rem/1.2 var(--sh-sans);
     box-sizing:border-box;
   }
   html[data-site-theme="night"] .site-answer-bar{
@@ -66,7 +246,7 @@
   .sh-dock-sep{width:1px;height:1.1rem;background:var(--toolbar-border);flex:0 0 auto}
   .sh-dock-seg{display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:var(--toolbar-surface);border:1px solid var(--toolbar-border);gap:2px}
   .sh-ans-badge{display:inline-flex;align-items:center;padding:.2rem .48rem;border-radius:999px;background:var(--toolbar-surface);color:var(--toolbar-muted);font-size:.76rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .sh-ans-badge[data-state="all"]{background:rgba(22,91,81,.15);color:var(--toolbar-accent);font-weight:600}
+  .sh-ans-badge[data-state="all"]{background:rgba(24,71,60,.14);color:var(--toolbar-accent);font-weight:600}
   html[data-site-theme="night"] .sh-ans-badge[data-state="all"]{background:rgba(46,139,115,.28);color:#8ce0c5}
 
   .site-answer-bar :is(a,button){
@@ -84,9 +264,9 @@
   .site-answer-bar button[data-active="true"],
   .site-answer-bar button.sh-board-trigger{background:var(--toolbar-accent) !important;border-color:var(--toolbar-accent) !important;color:var(--toolbar-accent-ink) !important}
   .site-answer-bar button.sh-board-trigger:hover{filter:brightness(1.08)}
-  .site-answer-bar .sh-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.2rem;height:1.2rem;padding:0 .3rem;border-radius:999px;background:#b94a2c;color:#fff;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .site-answer-bar .sh-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.2rem;height:1.2rem;padding:0 .3rem;border-radius:999px;background:#9e3b2e;color:#fff;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
   .site-answer-bar .sh-badge[data-empty="true"]{background:#7c8f85}
-  .site-answer-bar :is(a,button):focus-visible{outline:2px solid #915028;outline-offset:2px}
+  .site-answer-bar :is(a,button):focus-visible{outline:2px solid #9e3b2e;outline-offset:2px}
   .site-answer-bar .is-icon{padding:.22rem .45rem;min-width:1.95rem}
   .site-answer-bar[data-collapsed="true"] > :not(.sh-dock-restore){display:none !important}
   .site-answer-bar:not([data-collapsed="true"]) > .sh-dock-restore{display:none !important}
@@ -95,35 +275,35 @@
   body:has(>.site-answer-bar){padding-bottom:max(4.5rem,env(safe-area-inset-bottom))}
 
   /* Per-question subtle action strip */
-  .sh-q-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .45rem;font:500 .78rem/1.2 system-ui,-apple-system,"PingFang SC",sans-serif}
-  .sh-q-btn{display:inline-flex;align-items:center;gap:.24rem;padding:.22rem .55rem;border:1px solid #cbd7cc;border-radius:999px;background:#f7faf5;color:#1d4b3f;font:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-  .sh-q-btn:hover{background:#e6f0e4;border-color:#9cb8a5}
-  .sh-q-btn[data-picked="true"]{background:#173f35;border-color:#173f35;color:#fffdf5}
+  .sh-q-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .45rem;font:500 .78rem/1.2 var(--sh-sans)}
+  .sh-q-btn{display:inline-flex;align-items:center;gap:.24rem;padding:.22rem .55rem;border:1px solid var(--sh-rule);border-radius:999px;background:var(--sh-paper);color:var(--sh-accent);font:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .sh-q-btn:hover{background:var(--sh-accent-soft);border-color:rgba(24,71,60,.4)}
+  .sh-q-btn[data-picked="true"]{background:var(--sh-accent);border-color:var(--sh-accent);color:#fffdf8}
   html[data-site-theme="night"] .sh-q-btn{background:#1f2c28;border-color:#354d45;color:#cde4da}
   html[data-site-theme="night"] .sh-q-btn[data-picked="true"]{background:#2e8b73;border-color:#2e8b73;color:#fff}
 
   /* Classroom 2-column Board Mode (课堂双栏讲评模式) */
-  .sh-board{--board-scale:1;position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:#f6f3ea;color:#1c2d27;font-family:"Songti SC",SimSun,serif}
+  .sh-board{--board-scale:1;position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:#f5f1e8;color:#1c1b18;font-family:var(--sh-serif)}
   .sh-board[data-open="true"]{display:flex}
   .sh-board[data-theme="dark"]{background:#121a18;color:#e6eee9}
-  .sh-board-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;padding:.5rem 1.05rem;border-bottom:1px solid rgba(23,63,53,.14);background:rgba(255,253,246,.94);font:500 .84rem/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;z-index:2}
+  .sh-board-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;padding:.5rem 1.05rem;border-bottom:1px solid rgba(28,27,24,.14);background:rgba(255,253,248,.95);font:500 .84rem/1.2 var(--sh-sans);z-index:2}
   .sh-board[data-theme="dark"] .sh-board-top{background:#182421;border-color:rgba(220,240,230,.12);color:#e6eee9}
   .sh-board-group{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}
-  .sh-board-title{font-weight:700;font-size:.92rem;color:#173f35;margin-right:.3rem}
+  .sh-board-title{font-weight:700;font-size:.92rem;color:#18473c;margin-right:.3rem}
   .sh-board[data-theme="dark"] .sh-board-title{color:#8ad2b7}
-  .sh-board-top button:not(.sh-ink-swatch),.sh-board-top select{min-height:1.95rem;padding:.22rem .55rem;border:1px solid #c4d1c3;border-radius:.42rem;background:#eef4ec;color:#173f35;font:inherit;cursor:pointer}
-  .sh-board-top button:not(.sh-ink-swatch):hover{background:#dfeadc}
-  .sh-board-top button:not(.sh-ink-swatch)[aria-pressed="true"]{background:#173f35;border-color:#173f35;color:#fffdf5}
+  .sh-board-top button:not(.sh-ink-swatch),.sh-board-top select{min-height:1.95rem;padding:.22rem .55rem;border:1px solid #d2cbbd;border-radius:.42rem;background:#f4f0e6;color:#18473c;font:inherit;cursor:pointer}
+  .sh-board-top button:not(.sh-ink-swatch):hover{background:#e7e1d4}
+  .sh-board-top button:not(.sh-ink-swatch)[aria-pressed="true"]{background:#18473c;border-color:#18473c;color:#fffdf8}
   .sh-board[data-theme="dark"] .sh-board-top button:not(.sh-ink-swatch),.sh-board[data-theme="dark"] .sh-board-top select{background:#22332e;border-color:#354d45;color:#e6eee9}
   .sh-board[data-theme="dark"] .sh-board-top button:not(.sh-ink-swatch)[aria-pressed="true"]{background:#2d7d63;border-color:#2d7d63;color:#fff}
   .sh-ink-palette{display:inline-flex;align-items:center;gap:.28rem;padding:0 .2rem}
   .sh-ink-swatch{width:1.35rem;height:1.35rem;padding:0;border-radius:999px;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:transform .12s,border-color .12s}
-  .sh-ink-swatch[aria-pressed="true"]{border-color:#173f35;transform:scale(1.16)}
+  .sh-ink-swatch[aria-pressed="true"]{border-color:#18473c;transform:scale(1.16)}
   .sh-board[data-theme="dark"] .sh-ink-swatch[aria-pressed="true"]{border-color:#ffffff}
   .sh-board-body{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);gap:1rem;padding:1rem 1.25rem;overflow:hidden}
-  .sh-board-pane{display:flex;flex-direction:column;min-height:0;border:1px solid rgba(23,63,53,.14);border-radius:.85rem;background:#fffef9;box-shadow:0 4px 18px rgba(18,45,35,.06);overflow:hidden}
+  .sh-board-pane{display:flex;flex-direction:column;min-height:0;border:1px solid rgba(28,27,24,.14);border-radius:.85rem;background:#fffdf8;box-shadow:0 4px 18px rgba(28,27,24,.06);overflow:hidden}
   .sh-board[data-theme="dark"] .sh-board-pane{background:#192522;border-color:rgba(220,240,230,.12)}
-  .sh-pane-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .95rem;border-bottom:1px solid rgba(23,63,53,.1);background:#f1f6ef;font:600 .84rem/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;color:#173f35}
+  .sh-pane-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .95rem;border-bottom:1px solid rgba(28,27,24,.1);background:#f3efe5;font:600 .84rem/1.2 var(--sh-sans);color:#18473c}
   .sh-board[data-theme="dark"] .sh-pane-head{background:#20302b;border-color:rgba(220,240,230,.1);color:#a6dec9}
   .sh-pane-scroll{flex:1;min-height:0;overflow:auto;padding:1.15rem 1.35rem 2.5rem;font-size:calc(1.16rem * var(--board-scale));line-height:1.85}
   .sh-pane-scroll img{max-width:100%;height:auto;display:block;margin:.85rem auto;border-radius:.35rem}
@@ -131,7 +311,7 @@
   .sh-pane-scroll .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
   .sh-step-hidden{opacity:0;max-height:0;overflow:hidden;margin:0 !important;padding:0 !important;pointer-events:none;transition:opacity .22s ease}
   .sh-step-current{background:rgba(232,188,82,.16);border-radius:.35rem;padding:.15rem .35rem;transition:background .3s ease}
-  .sh-step-hint{margin-top:.75rem;padding:.55rem .8rem;border:1px dashed #a8bfb0;border-radius:.5rem;background:#f4f8f3;color:#3b584d;font:500 .84rem/1.4 system-ui,sans-serif;text-align:center}
+  .sh-step-hint{margin-top:.75rem;padding:.55rem .8rem;border:1px dashed #bfb7a8;border-radius:.5rem;background:#f5f1e8;color:#4f493e;font:500 .84rem/1.4 var(--sh-sans);text-align:center}
   .sh-board[data-theme="dark"] .sh-step-hint{background:#21312c;border-color:#3a544b;color:#b4d6c8}
   .sh-ink-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;touch-action:none}
   .sh-ink-wet{z-index:11}
