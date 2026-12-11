@@ -1,0 +1,29 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % Stepwise propagation from (-inf, 0) across 0 to x1, x2
+  \draw[->, muted] (-3.2,0) -- (4.2,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,0) -- (0,3.2) node[above, ink] {$y$};
+  \fill[softfill, opacity=0.55] (-3.1,0) rectangle (0,3.0);
+  \node[above, accent, font=\footnotesize] at (-1.55,2.65) {已知 $x<0$ 严格增};
+  % Convex strictly increasing polyline with step t=1.2: x = -2.6, -1.4, -0.2, 1.0(x1), 2.2(x2)
+  \draw[very thick, accent] (-2.6,0.35) -- (-1.4,0.65) -- (-0.2,1.05) -- (1.0,1.65) -- (2.2,2.55);
+  \foreach \X/\Y/\L in {-2.6/0.35/{$x_1-3t$}, -1.4/0.65/{$x_1-2t$}, -0.2/1.05/{$x_1-t$}, 1.0/1.65/{$x_1$}, 2.2/2.55/{$x_2$}}{
+    \draw[dotted, muted] (\X,0) -- (\X,\Y);
+    \fill[cinnabar] (\X,\Y) circle (2.2pt);
+    \node[below, ink, font=\scriptsize] at (\X,0) {\L};
+  }
+  \node[above left, cinnabar, font=\scriptsize] at (-2.0,0.55) {$\Delta_0>0$};
+  \node[right, cinnabar, font=\scriptsize] at (0.18,2.78) {$f(x_2)-f(x_1)\ge\Delta_0>0$};
+\end{tikzpicture}
+\end{document}

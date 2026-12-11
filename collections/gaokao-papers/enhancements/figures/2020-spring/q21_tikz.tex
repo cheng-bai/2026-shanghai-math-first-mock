@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.98, >=Stealth, font=\small]
+  % Cycle diagram for m=3 (positive odd): x -> x+3 -> x+6 -> x+4 -> x+2 -> x
+  \node[above, accent, font=\footnotesize\bfseries] at (3.0,1.55) {闭环示例（$m=3$）：沿 $+3$ 走 2 步，再沿 $-2$ 走 3 步回到起点};
+  \draw[->, muted] (-0.5,0) -- (6.8,0) node[right, ink] {$\mathbb{Z}$};
+  \foreach \K/\L in {0/$x$, 1/$x+1$, 2/$x+2$, 3/$x+3$, 4/$x+4$, 5/$x+5$, 6/$x+6$}{
+    \fill[ink] (\K,0) circle (2pt);
+    \node[below, ink, font=\scriptsize] at (\K,-0.06) {\L};
+  }
+  \draw[->, very thick, cinnabar, bend left=38] (0,0.08) to node[above, cinnabar, font=\scriptsize] {$+m$} (3,0.08);
+  \draw[->, very thick, cinnabar, bend left=38] (3,0.08) to node[above, cinnabar, font=\scriptsize] {$+m$} (6,0.08);
+  \draw[->, very thick, accent, bend left=45] (6,-0.52) to node[below, accent, font=\scriptsize] {$-2$} (4,-0.52);
+  \draw[->, very thick, accent, bend left=45] (4,-0.52) to node[below, accent, font=\scriptsize] {$-2$} (2,-0.52);
+  \draw[->, very thick, accent, bend left=45] (2,-0.52) to node[below, accent, font=\scriptsize] {$-2$} (0,-0.52);
+\end{tikzpicture}
+\end{document}

@@ -148,6 +148,62 @@ def check_2027_published_review_pages(root):
         )
 
 
+def check_gaokao_enhancements(root):
+    papers_dir = root / 'collections/gaokao-papers'
+    enh_dir = papers_dir / 'enhancements'
+    require(enh_dir.is_dir(), 'gaokao enhancements: missing collections/gaokao-papers/enhancements directory')
+    expected_slots = ['q10', 'q11', 'q12', 'q15', 'q16', 'q19', 'q20', 'q21']
+    spec_paths = sorted(enh_dir.glob('*.json'))
+    expected_papers = sorted(f'{y}-{s}' for y in range(2017, 2027) for s in ('spring', 'autumn'))
+    require([p.stem for p in spec_paths] == expected_papers,
+            f'gaokao enhancements: expected all 20 papers, found {len(spec_paths)}')
+    for spec_path in spec_paths:
+        raw = spec_path.read_text(encoding='utf-8')
+        require('！' not in raw, f'{spec_path.name}: full-width exclamation mark forbidden in enhancement copy')
+        spec = json.loads(raw)
+        require(spec.get('paper') == spec_path.stem,
+                f'{spec_path.name}: paper field mismatch ({spec.get("paper")!r})')
+        paper_name = f"{spec['paper']}.html"
+        html = (papers_dir / paper_name).read_text(encoding='utf-8')
+        require('katex-error' not in html, f'{paper_name}: contains .katex-error')
+        require('<!--enh:begin:q18-->' not in html and '<!--enh:end:q18-->' not in html and 'q18' not in (spec.get('questions') or {}),
+                f'{paper_name}: q18 must be excluded from enhancements')
+        m_q18 = re.search(r'<article\b[^>]*\bid="q18"[^>]*>(.*?)</article>', html, re.DOTALL)
+        if m_q18 is not None:
+            q18_article = m_q18.group(1)
+            require('class="enh-topics"' not in q18_article and 'class="enh-idea"' not in q18_article,
+                    f'{paper_name}: q18 article must not contain enhancement blocks')
+        require(sorted((spec.get('questions') or {}).keys()) == sorted(expected_slots),
+                f'{paper_name}: expected slots {expected_slots}, found {sorted((spec.get("questions") or {}).keys())}')
+        for q_id, q_data in (spec.get('questions') or {}).items():
+            m = re.search(rf'<article\b[^>]*\bid="{re.escape(q_id)}"[^>]*>(.*?)</article>', html, re.DOTALL)
+            require(m is not None, f'{paper_name}: missing article #{q_id}')
+            article = m.group(1)
+            begin_tag = f'<!--enh:begin:{q_id}-->'
+            end_tag = f'<!--enh:end:{q_id}-->'
+            require(begin_tag in article and end_tag in article,
+                    f'{paper_name} #{q_id}: missing enhancement markers (run: node apply_gaokao_enhancements.mjs)')
+            require('class="enh-topics"' in article and 'class="enh-idea"' in article,
+                    f'{paper_name} #{q_id}: missing .enh-topics or .enh-idea')
+            if q_id in ('q19', 'q20', 'q21'):
+                require('class="enh-knowledge"' in article, f'{paper_name} #{q_id}: essay question missing .enh-knowledge')
+                require('class="enh-fig"' in article, f'{paper_name} #{q_id}: essay question missing .enh-fig')
+            enh_chunk = article.split(begin_tag, 1)[1].split(end_tag, 1)[0]
+            visible_chunk = re.sub(r'<annotation\b[^>]*>.*?</annotation>', '', enh_chunk, flags=re.DOTALL)
+            require(not re.search(r'(?:\\(?:frac|dfrac|sqrt|times|cdot|mapsto|le|ge|in|mathbb|mathrm)\b|\$)', visible_chunk),
+                    f'{paper_name} #{q_id}: unrendered LaTeX or raw $ in enhanced HTML')
+            for block in q_data.get('blocks') or []:
+                if block.get('type') == 'figure':
+                    fig = papers_dir / block['src']
+                    require(fig.is_file(), f'{paper_name} #{q_id}: missing figure {block["src"]}')
+                    require(f'src="{block["src"]}"' in article, f'{paper_name} #{q_id}: figure not linked {block["src"]}')
+    fig_src_dir = enh_dir / 'figures'
+    if fig_src_dir.is_dir():
+        for tex_path in sorted(fig_src_dir.glob('*/*_tikz.tex')):
+            require('！' not in tex_path.read_text(encoding='utf-8'),
+                    f'{tex_path.relative_to(root)}: full-width exclamation mark forbidden in TikZ source')
+
+
 def check_no_temp_artifacts(root):
     junk = [p.relative_to(root).as_posix() for p in root.glob('.tmp-*')]
     require(not junk, f'Unexpected temporary directories in repo root: {junk}')
@@ -181,6 +237,7 @@ def main():
     require("querySelectorAll(script.dataset.answerPanels || '')" not in dock_js,
             '阅读模板/解析工具栏.js must guard empty answerPanels selector so student/index pages never throw')
     check_2027_published_review_pages(ROOT)
+    check_gaokao_enhancements(ROOT)
     check_no_temp_artifacts(ROOT)
     print('Checked 32 OCR student pages, PDF release manifest, 20-paper no-JS catalog contract, workbench assets, and clean root.')
 

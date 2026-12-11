@@ -1,0 +1,29 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=2.2, >=Stealth, font=\small]
+  % Plot h(t) = t / ((1+at)(2+at)) on (0, 1.1] for a=1 (<=sqrt(2), increasing on (0,1]) vs a=2.5 (>sqrt(2), peak at t=sqrt(2)/2.5=0.566)
+  % Scale y by 4 so peak 1/(3+2sqrt(2)) = 0.1716 -> 0.686! Wait: at a=1, h(1)=1/6=0.1667 -> 0.667.
+  \draw[->, muted] (-0.1,0) -- (1.35,0) node[right, ink] {$t=2^x$};
+  \draw[->, muted] (0,-0.1) -- (0,0.92) node[above, ink] {$h(t)$};
+  \draw[dashed, muted] (1,0) -- (1,0.85);
+  \node[below, ink, font=\footnotesize] at (1,0) {$1$};
+  % a = 1 (valid: max on (0,1] is at t=1)
+  \draw[very thick, accent, samples=70, domain=0.01:1.08] plot (\x, {4*\x/((1+\x)*(2+\x))});
+  \node[right, accent, font=\scriptsize] at (1.14,0.72) {$a\le\sqrt{2}$：$t=1$ 最大};
+  % a = 2.5 (invalid: peak at t=0.566 inside (0,1), h(1)=1/(3.5*4.5)=0.0635 -> 0.254)
+  \draw[very thick, cinnabar, dashed, samples=70, domain=0.01:1.08] plot (\x, {4*\x/((1+2.5*\x)*(2+2.5*\x))});
+  \fill[cinnabar] (0.566,0.388) circle (1pt);
+  \fill[cinnabar] (1,0.254) circle (1pt);
+  \node[right, cinnabar, font=\scriptsize] at (1.14,0.35) {$a>\sqrt{2}$：峰在 $t=\frac{\sqrt{2}}{a}<1$};
+\end{tikzpicture}
+\end{document}

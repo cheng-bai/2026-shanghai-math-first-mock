@@ -1,0 +1,34 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.25, >=Stealth, font=\small]
+  \draw[->, muted] (-1.35,0) -- (2.35,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.35) -- (0,1.75) node[above, ink] {$y$};
+  % Unit circle
+  \draw[dashed, muted] (0,0) circle (1);
+  % Fourth quadrant open arc for a
+  \draw[line width=2.2pt, cinnabar] (0,-1) arc[start angle=-90, end angle=0, radius=1];
+  \draw[fill=white, cinnabar, thick] (0,-1) circle (2pt);
+  \draw[fill=white, cinnabar, thick] (1,0) circle (2pt);
+  % Vectors b, c, b+c
+  \draw[very thick, accent, ->] (0,0) -- (1,0) node[below right, xshift=2pt, yshift=-1pt, accent, font=\footnotesize] {$\boldsymbol{b}=(1,0)$};
+  \draw[very thick, accent, ->] (0,0) -- (0,1) node[above left, accent, font=\footnotesize] {$\boldsymbol{c}=(0,1)$};
+  \draw[thick, ink, ->] (0,0) -- (1,1) node[above, ink, font=\footnotesize] {$\boldsymbol{b}+\boldsymbol{c}=(1,1)$};
+  % Sample vector a at theta = -35 deg
+  \draw[thick, cinnabar, ->] (0,0) -- ({cos(-35)},{sin(-35)}) node[below right, cinnabar, font=\footnotesize] {$\boldsymbol{a}$};
+  % Shifted arc centered at (1,1) showing a+b+c locus
+  \draw[line width=1.8pt, accent] (1,0) arc[start angle=-90, end angle=0, radius=1];
+  \draw[fill=white, accent, thick] (2,1) circle (2pt) node[right, accent, font=\footnotesize] {$(2,1)$（模 $\sqrt{5}$）};
+  \draw[fill=white, accent, thick] (1,0) circle (2pt);
+  \node[below right, muted, font=\footnotesize] at (0.8,-0.85) {$\theta\in(\frac{3\pi}{2},2\pi)$};
+\end{tikzpicture}
+\end{document}

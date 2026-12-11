@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.21, >=Stealth, font=\small]
+  % Coordinates: O(0,0), A(-10,0), B(10,0), C(13, 5.196), D(-13, 5.196), M(0,14), P(7.85, 11.59), Q(-7.85, 11.59)
+  \draw[->, muted] (-16,0) -- (17,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2) -- (0,16.5) node[above, ink] {$y$};
+  % Circular arc CD radius 14 from angle 21.79 deg to 158.21 deg
+  \draw[very thick, accent] (13,5.196) arc[start angle=21.79, end angle=158.21, radius=14];
+  % Shaded pentagon CPMQD
+  \fill[softfill, opacity=0.75] (13,5.196) -- (7.85,11.59) -- (0,14) -- (-7.85,11.59) -- (-13,5.196) -- cycle;
+  \draw[very thick, cinnabar] (13,5.196) -- (7.85,11.59) -- (0,14) -- (-7.85,11.59) -- (-13,5.196) -- cycle;
+  % Legs AD, BC and radii
+  \draw[thick, ink] (-10,0) -- (-13,5.196);
+  \draw[thick, ink] (10,0) -- (13,5.196);
+  \draw[dashed, muted] (0,0) -- (13,5.196);
+  \draw[dashed, muted] (7.85,5.196) -- (7.85,11.59);
+  \fill[ink] (-10,0) circle (10pt) node[below, ink, font=\footnotesize] {$A(-10,0)$};
+  \fill[ink] (10,0) circle (10pt) node[below, ink, font=\footnotesize] {$B(10,0)$};
+  \fill[cinnabar] (13,5.196) circle (11pt) node[right, cinnabar, font=\footnotesize] {$C(13,3\sqrt{3})$};
+  \fill[cinnabar] (-13,5.196) circle (11pt) node[left, cinnabar, font=\footnotesize] {$D$};
+  \fill[cinnabar] (7.85,11.59) circle (11pt) node[above right, cinnabar, font=\footnotesize] {$P(x,y)$};
+  \fill[cinnabar] (-7.85,11.59) circle (11pt) node[above left, cinnabar, font=\footnotesize] {$Q(-x,y)$};
+  \fill[accent] (0,14) circle (11pt) node[above right, accent, font=\footnotesize] {$M(0,14)$};
+  \node[below left, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

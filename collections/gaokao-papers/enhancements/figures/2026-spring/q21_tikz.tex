@@ -1,0 +1,59 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+  % Left panel: piecewise function with b>0 fails P
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (0,2.92) {第(2)问：若 $b>0$ 则跨侧违反性质 $P$};
+    \draw[->, muted] (-2.1,0) -- (2.1,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-0.25) -- (0,2.4) node[above, ink] {$y$};
+    % ax for x<=0 (a=-1.1)
+    \draw[very thick, accent] (-1.8,1.98) -- (0,0);
+    % x+b for x>0 (b=0.8)
+    \draw[very thick, cinnabar] (0,0.8) -- (1.4,2.2);
+    \draw[fill=white, cinnabar, thick] (0,0.8) circle (2.2pt);
+    \fill[accent] (0,0) circle (2.2pt);
+    % Contradiction pair x2 = b/a = -0.73, x1 = 0.36
+    \draw[dashed, muted] (-0.73,0) -- (-0.73,0.8) -- (0,0.8);
+    \draw[dashed, cinnabar] (0.36,0) -- (0.36,1.16) -- (0,1.16);
+    \fill[accent] (-0.73,0.8) circle (2pt);
+    \fill[cinnabar] (0.36,1.16) circle (2pt);
+    \node[below, accent, font=\footnotesize] at (-0.73,0) {$x_2$};
+    \node[below, cinnabar, font=\footnotesize] at (0.36,0) {$x_1$};
+    \node[below right, yshift=-1pt, muted, font=\footnotesize] at (0,0.8) {$b$};
+    \node[right, cinnabar, font=\footnotesize] at (0.38,1.25) {$f(x_1)>f(x_2)$};
+  \end{scope}
+
+  % Right panel: range gap (m, M)
+  \begin{scope}[xshift=6.2cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (0,2.92) {第(3)问：若 $f(-x_0)<f(x_0)$ 则出现值域断层};
+    % Shaded forbidden band (m, M)
+    \fill[warmfill] (-2.0,0.85) rectangle (2.0,1.55);
+    \draw[->, muted] (-2.1,0) -- (2.1,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-0.25) -- (0,2.4) node[above, ink] {$y$};
+    \draw[dashed, muted] (-2.0,2.1) -- (2.0,2.1) node[right, muted, font=\footnotesize] {$y=1$};
+    \draw[dashed, accent] (-2.0,0.85) -- (2.0,0.85) node[right, accent, font=\footnotesize] {$m$};
+    \draw[dashed, cinnabar] (-2.0,1.55) -- (2.0,1.55) node[right, cinnabar, font=\footnotesize] {$M$};
+    % Vertical lines +-x0
+    \draw[dotted, muted] (-1.3,0) -- (-1.3,2.1);
+    \draw[dotted, muted] (1.3,0) -- (1.3,2.1);
+    \node[below, ink, font=\footnotesize] at (-1.3,0) {$-x_0$};
+    \node[below, ink, font=\footnotesize] at (1.3,0) {$x_0$};
+    \fill[accent] (-1.3,0.85) circle (2.3pt);
+    \fill[cinnabar] (1.3,1.55) circle (2.3pt);
+    \node[cinnabar, font=\scriptsize, fill=white, inner sep=1.5pt] at (0,1.2) {值域真空 $(m,M)$};
+    \node[accent, font=\scriptsize, fill=white, inner sep=1.5pt] at (0,0.42) {$|x|<x_0:\ f<m$};
+    \node[ink, font=\scriptsize] at (-1.68,1.82) {$f>M$};
+    \node[ink, font=\scriptsize] at (1.68,1.82) {$f>M$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

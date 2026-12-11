@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.88, >=Stealth, font=\small]
+  \draw[->, muted] (-1.5,0) -- (3.8,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.6) -- (0,1.6) node[above, ink] {$y$};
+  % f(x) = x^3 - 3x^2 scaled on y by 0.5 so local min (2,-4) -> (2,-2)
+  \draw[very thick, accent, samples=90, domain=-0.95:3.25] plot (\x, {0.5*(\x*\x*\x - 3*\x*\x)});
+  \fill[cinnabar] (0,0) circle (2.3pt) node[above left, cinnabar, font=\footnotesize] {极大 $(0,0)$};
+  \fill[cinnabar] (2,-2) circle (2.3pt) node[below, cinnabar, font=\footnotesize] {极小 $(2,-4)$};
+  \draw[dashed, muted] (0,-2) -- (2,-2);
+  \draw[dashed, muted] (2,0) -- (2,-2);
+  % Vertical drop arrow from y=0 to y=-4
+  \draw[very thick, cinnabar, <->] (1.15,-0.08) -- (1.15,-1.92) node[pos=0.78, left, xshift=-2pt, cinnabar, font=\footnotesize] {最大降幅 $4$};
+  \node[above, ink, font=\footnotesize] at (2,0) {$2$};
+  \node[below right, ink, font=\footnotesize] at (3,0) {$3$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+  \draw[->, muted] (-0.3,0) -- (2.55,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.3) -- (0,2.45) node[above, ink] {$y$};
+  \fill[softfill, opacity=0.6] (0,0) -- (2,0) -- (0,2) -- cycle;
+  \draw[very thick, accent] (0,0) -- (2,0) -- (0,2) -- cycle;
+  \coordinate (C) at (0,0);
+  \coordinate (M) at (1,0);
+  \coordinate (P) at (1.25,0.75);
+  \draw[thick, cinnabar, ->] (M) -- (P);
+  \draw[thick, ink, ->] (C) -- (P);
+  \fill[ink] (C) circle (1.8pt) node[below left, ink] {$C(0,0)$};
+  \fill[ink] (2,0) circle (1.8pt) node[below, ink] {$A(2,0)$};
+  \fill[ink] (0,2) circle (1.8pt) node[left, ink] {$B(0,2)$};
+  \fill[cinnabar] (M) circle (2pt) node[below, cinnabar] {$M(1,0)$};
+  \fill[cinnabar] (P) circle (2pt) node[above right, cinnabar, font=\footnotesize] {$P(\frac{5}{4},\frac{3}{4})$ 最优};
+\end{tikzpicture}
+\end{document}

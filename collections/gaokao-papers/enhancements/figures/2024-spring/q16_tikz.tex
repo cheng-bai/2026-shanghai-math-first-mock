@@ -1,0 +1,52 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % Left: g(x) = e^{x-n} on (n,n+1)
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (1.8,3.25) {左：$g(x)=\mathrm{e}^{x-n}$ 周期重复};
+    \draw[->, muted] (-0.2,0) -- (3.8,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-0.2) -- (0,2.8) node[above, ink] {$y$};
+    \draw[dashed, cinnabar] (0,1.8) -- (3.6,1.8) node[right, cinnabar, font=\scriptsize] {$y=2$};
+    \foreach \n in {0,1,2}{
+      \draw[very thick, accent, samples=30, domain=0:1] plot ({\n+\x}, {0.9*exp(\x)});
+      \draw[fill=white, accent] (\n,0.9) circle (1.8pt);
+      \draw[fill=white, accent] ({\n+1},{0.9*2.718}) circle (1.8pt);
+      \fill[cinnabar] ({\n+0.693},1.8) circle (2pt);
+    }
+    \node[below left, muted, font=\scriptsize] at (0,0) {$0$};
+    \node[below, muted, font=\scriptsize] at (1,0) {$1$};
+    \node[below, muted, font=\scriptsize] at (2,0) {$2$};
+    \node[below, muted, font=\scriptsize] at (3,0) {$3$};
+    \node[right, muted, font=\footnotesize] at (3.05,1.2) {$\cdots$};
+  \end{scope}
+
+  % Right: h(x) vanishes for n>=11
+  \begin{scope}[xshift=6.0cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (1.8,3.25) {右：$h(x)$ 在 $n\ge 11$ 后恒为 $0$};
+    \draw[->, muted] (-0.2,0) -- (3.8,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-0.2) -- (0,2.8) node[above, ink] {$y$};
+    \draw[very thick, accent] (0.1,2.2) -- (0.95,2.2);
+    \node[above, accent, font=\scriptsize] at (0.52,2.22) {$10!$};
+    \node[below right, xshift=1pt, muted, font=\scriptsize] at (0.1,0) {$10$};
+    \node[below, muted, font=\scriptsize] at (1.0,0) {$11$};
+    \node[below, muted, font=\scriptsize] at (2.0,0) {$12$};
+    \node[below, muted, font=\scriptsize] at (3.0,0) {$13$};
+    \foreach \n in {1,2}{
+      \draw[line width=2.4pt, cinnabar] (\n,0) -- ({\n+1},0);
+      \draw[fill=white, cinnabar] (\n,0) circle (2pt);
+      \draw[fill=white, cinnabar] ({\n+1},0) circle (2pt);
+    }
+    \node[above, cinnabar, font=\footnotesize] at (2.0,0.35) {与 $y=0$ 重合};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

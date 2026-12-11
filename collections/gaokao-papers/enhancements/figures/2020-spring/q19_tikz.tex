@@ -1,0 +1,29 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.055, >=Stealth, font=\small]
+  % x from 0 to 120, take t=40 (optimal in (20,60)): midpoint x0 = 80, peak height = 40
+  \fill[softfill] (0,0) -- (0,40) -- (40,0) -- cycle;
+  \fill[warmfill] (40,0) -- (80,40) -- (120,0) -- cycle;
+  \draw[->, muted] (-4,0) -- (130,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-3) -- (0,56) node[above, ink] {$f_t(x)$};
+  \draw[very thick, accent] (0,40) -- (40,0) -- (80,40) -- (120,0);
+  \draw[dashed, muted] (80,0) -- (80,8);
+  \draw[dashed, muted] (80,21) -- (80,40);
+  \fill[cinnabar] (40,0) circle (30pt) node[below, cinnabar, font=\footnotesize] {$\omega_2(t,0)$};
+  \fill[ink] (120,0) circle (30pt) node[below, ink, font=\footnotesize] {$\omega_1(120,0)$};
+  \node[below, muted, font=\footnotesize] at (80,-1) {$\frac{t+120}{2}$};
+  \node[left, ink, font=\footnotesize] at (0,40) {$t$};
+  \node[accent, font=\footnotesize] at (13,13) {$\frac{1}{2}t^2$};
+  \node[cinnabar, font=\footnotesize, fill=warmfill, inner sep=1.5pt] at (80,14) {$\frac{1}{4}(120-t)^2$};
+\end{tikzpicture}
+\end{document}

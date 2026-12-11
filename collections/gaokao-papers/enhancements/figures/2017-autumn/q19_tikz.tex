@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.12, >=Stealth, font=\small]
+  % Plot n from 25 to 55 (x = n - 25, so 42 -> 17, 46 -> 21)
+  % y_draw = (val - 7500)/50 (so 8782 -> 25.64, 8736 -> 24.72, 8800 -> 26.0)
+  \draw[->, muted] (-1,0) -- (34,0) node[right, ink] {月份 $n$};
+  \draw[->, muted] (0,0) -- (0,30) node[above, ink] {车辆数};
+  % B_n in vertex form around n=42 (x=17): (B_n - 7500)/50 = 25.64 - 0.11*(x-17)^2 - 0.05*(x-17)
+  \draw[very thick, cinnabar, samples=60, domain=0:30]
+    plot (\x, {25.64 - 0.11*(\x-17)*(\x-17) - 0.05*(\x-17)});
+  % Capacity S_n = -4*(n-46)^2 + 8800 => (S_n - 7500)/50 = 26.0 - 0.08*(x-21)^2
+  \draw[very thick, accent, dashed, samples=60, domain=0:30]
+    plot (\x, {26.0 - 0.08*(\x-21)*(\x-21)});
+  \draw[dotted, muted] (17,0) -- (17,25.64);
+  \fill[cinnabar] (17,25.64) circle (16pt);
+  \fill[accent] (17,24.72) circle (15pt);
+  \node[above, cinnabar, font=\footnotesize\bfseries] at (17.5,26.6) {$B_{42}=8782$};
+  \node[accent, font=\footnotesize, fill=white, inner sep=1.5pt] at (17.5,14.5) {$S_{42}=8736$};
+  \node[below, cinnabar, font=\footnotesize] at (17,-0.8) {$42$};
+  \node[below, muted, font=\scriptsize] at (21,-0.8) {$46$};
+  \node[below, muted, font=\scriptsize] at (5,-0.8) {$30$};
+\end{tikzpicture}
+\end{document}

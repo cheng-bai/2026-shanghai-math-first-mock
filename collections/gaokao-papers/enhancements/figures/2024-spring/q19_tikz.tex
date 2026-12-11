@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.115, >=Stealth, font=\small]
+  % Number line from 235 to 310 (offset 235 => x from 0 to 75)
+  \draw[->, muted] (-2,0) -- (78,0) node[right, ink] {单果质量(g)};
+  \foreach \V in {240,260,280,300}{
+    \draw[muted] (\V-235,-1.5) -- (\V-235,1.5);
+    \node[below, muted, font=\footnotesize] at (\V-235,-2) {$\V$};
+  }
+  % Secondary grade mean 240.41 -> x=5.41
+  \fill[muted] (5.41,0) circle (18pt);
+  \node[above, muted, font=\footnotesize] at (5.41,3) {二级果均值 $240.41$};
+  % Primary grade mean 303.45 -> x=68.45
+  \fill[accent] (68.45,0) circle (18pt);
+  \node[above, accent, font=\footnotesize] at (68.45,3) {一级果均值 $303.45$};
+  % Sample combined mean 285.44 (5:2) -> x=50.44
+  \draw[very thick, cinnabar] (50.44,-3) -- (50.44,12);
+  \node[above, cinnabar, font=\footnotesize] at (43,12) {样本总均值 $285.44$（$5:2$）};
+  % Orchard estimate 287.69 (3:1) -> x=52.69
+  \draw[very thick, accent, dashed] (52.69,-10) -- (52.69,4);
+  \node[below, accent, font=\footnotesize] at (57,-10) {果园预估 $287.69$（按总体箱数 $3:1$）};
+\end{tikzpicture}
+\end{document}

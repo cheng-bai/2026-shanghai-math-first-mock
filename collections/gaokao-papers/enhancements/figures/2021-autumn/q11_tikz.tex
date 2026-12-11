@@ -1,0 +1,44 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.22, >=Stealth, font=\small]
+  % Parabola y^2 = 2px: take p=1.2 => directrix x=-0.6, focus F(0.6,0)
+  % Actually let's use exact p: A(xA,yA), B(xB,yB) with xA+p/2=2, xB+p/2=4 => xB-xA=2, yB-yA=sqrt(5)
+  % yB^2 - yA^2 = 2p(xB-xA) = 4p => yB+yA = 4p/sqrt(5), also yA^2=2p(2-p/2). Clean schematic with exact triangle!
+  \draw[->, muted] (-1.5,0) -- (4.8,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.6) -- (0,4.2) node[above, ink] {$y$};
+  % Directrix l: x = -0.8
+  \draw[thick, dashed, accent] (-0.8,-0.5) -- (-0.8,4.0) node[above, accent, font=\footnotesize] {准线 $l$};
+  % Parabola y^2 = 3.2 x
+  \draw[very thick, accent, samples=70, domain=0:3.9] plot ({(\x*\x)/3.2}, {\x});
+  % Place A(1.2, 1.96) -> dist to l is 2.0; B(3.2, 3.20) -> dist to l is 4.0 (visual)
+  \coordinate (F) at (0.8,0);
+  \coordinate (A) at (1.2,1.96);
+  \coordinate (B) at (3.2,3.20);
+  \coordinate (C) at (-0.8,1.96);
+  \coordinate (D) at (-0.8,3.20);
+  \coordinate (E) at (1.2,3.20);
+  \fill[softfill, opacity=0.7] (A) -- (B) -- (E) -- cycle;
+  \draw[thick, cinnabar] (A) -- (B) node[pos=0.46, sloped, above, yshift=2pt, cinnabar, font=\footnotesize] {$AB=3$};
+  \draw[dashed, muted] (C) -- (A) -- (F) -- (B) -- (D);
+  \draw[thick, ink] (A) -- (E) -- (B);
+  \draw[muted] (1.2,3.0) -- (1.4,3.0) -- (1.4,3.2);
+  \fill[ink] (F) circle (2.3pt) node[below, ink, font=\footnotesize] {$F$};
+  \fill[cinnabar] (A) circle (2.4pt) node[below right, cinnabar, font=\footnotesize] {$A$};
+  \fill[cinnabar] (B) circle (2.4pt) node[above, yshift=3pt, cinnabar, font=\footnotesize] {$B$};
+  \fill[accent] (C) circle (2pt) node[left, accent, font=\footnotesize] {$C$};
+  \fill[accent] (D) circle (2pt) node[left, accent, font=\footnotesize] {$D$};
+  \fill[ink] (E) circle (2pt) node[above left, ink, font=\footnotesize] {$E$};
+  \node[above, ink, font=\footnotesize] at (2.0,3.30) {$BE=2$};
+  \node[left, ink, font=\scriptsize] at (1.16,2.58) {$AE=\sqrt{5}$};
+\end{tikzpicture}
+\end{document}

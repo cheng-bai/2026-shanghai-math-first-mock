@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.1, >=Stealth, font=\small]
+  % Parabola y^2 = x, t=1, M(4, 2), A(1, 0.5), B(1, 2) => wait y0=2 != yB=2 -> pick M(2.25, 1.5), A(1, 0.5), B(1, 2) (yA*yB=1)!
+  % Compute P: yP = (y0*yA - 1)/(y0 - yA) = (0.75-1)/(1.5-0.5) = -0.25 => P(0.0625, -0.25)!
+  % Compute Q: yQ = (y0*yB - 1)/(y0 - yB) = (3-1)/(1.5-2) = -4 (too far).
+  % Better: M(4, 2), A(1, 0.5)? yA=0.5, yB=2=y0 bad. Pick M(3.24, 1.8), A(1, 0.6), B(1, 5/3=1.667)?
+  % Pick M(4, -2) (y0=-2), A(1, 0.5), B(1, 2):
+  % yP = (-1 - 1)/(-2 - 0.5) = 0.8 => P(0.64, 0.8)!
+  % yQ = (-4 - 1)/(-2 - 2) = 1.25 => Q(1.5625, 1.25)!
+  % CHECK: yA*yB = 0.5*2 = 1, yP*yQ = 0.8*1.25 = 1!! ALL POINTS INSIDE [0,4] x [-2,2]!!
+  \draw[->, muted] (-0.4,0) -- (4.5,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.3) -- (0,2.35) node[above, ink] {$y$};
+  \draw[very thick, accent, samples=80, domain=-2.1:2.1] plot ({\x*\x}, {\x});
+  \draw[thick, dashed, accent] (1,-2.2) -- (1,2.25) node[above, accent, font=\footnotesize] {$x=t=1$};
+  \coordinate (M) at (4,-2);
+  \coordinate (A) at (1,0.5);
+  \coordinate (B) at (1,2);
+  \coordinate (P) at (0.64,0.8);
+  \coordinate (Q) at (1.5625,1.25);
+  \draw[thick, cinnabar] (M) -- (0.3,1.08);
+  \draw[thick, ink] (M) -- (0.85,2.2);
+  \fill[ink] (M) circle (2.2pt) node[below left, xshift=-2pt, ink, font=\footnotesize] {$M$};
+  \fill[cinnabar] (A) circle (2.1pt) node[below left, cinnabar, font=\footnotesize] {$A$};
+  \fill[ink] (B) circle (2.1pt) node[left, ink, font=\footnotesize] {$B$};
+  \fill[cinnabar] (P) circle (2.1pt) node[above=2pt, xshift=-2pt, cinnabar, font=\footnotesize] {$P$};
+  \fill[ink] (Q) circle (2.1pt) node[right=5pt, yshift=-2pt, ink, font=\footnotesize] {$Q$};
+  \node[right, accent, font=\footnotesize] at (2.3,0.65) {$y_Ay_B=1\implies y_Py_Q=1$};
+\end{tikzpicture}
+\end{document}

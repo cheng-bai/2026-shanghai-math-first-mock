@@ -1,0 +1,44 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % Left: y = ln x tangent iteration
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (1.4,2.8) {左：切线截距迭代 $a_n=\ln a_{n-1}-1$};
+    \draw[->, muted] (-0.4,0) -- (3.6,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-1.8) -- (0,2.2) node[above, ink] {$y$};
+    \draw[very thick, accent, samples=70, domain=0.22:3.4] plot (\x, {ln(\x)});
+    % Tangent at a1=3.0 -> ln(3)=1.099, y-int = 0.099 > 0
+    \draw[thick, cinnabar] (0,0.099) -- (3.3,1.199);
+    \fill[cinnabar] (3.0,1.099) circle (2.2pt) node[below right, ink, font=\scriptsize] {$(a_1,\ln a_1)$};
+    \fill[cinnabar] (0,0.099) circle (2pt) node[left, cinnabar, font=\scriptsize] {$a_2>0$};
+    % Tangent at a2=0.45 -> ln(0.45)=-0.798, y-int = -1.798 < 0
+    \draw[thick, ink, dashed] (0,-1.798) -- (0.8,-0.02);
+    \fill[ink] (0.45,-0.798) circle (2pt);
+    \fill[ink] (0,-1.798) circle (2pt) node[left, ink, font=\scriptsize] {$a_3<0$ 终止};
+  \end{scope}
+
+  % Right: h(x) = e^{x+1} + ln x - 1 - 2x strictly increasing, root in (0,1)
+  \begin{scope}[xshift=6.1cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (1.5,2.8) {右：$h(x)$ 严格递增，唯一根 $a_2\in(0,1)$};
+    \draw[->, muted] (-0.3,0) -- (3.0,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-1.8) -- (0,2.2) node[above, ink] {$y$};
+    % Scale x by 2 so x=1 is at 2.0, scale y by 0.4
+    \draw[very thick, cinnabar, samples=70, domain=0.05:1.15] plot ({2*\x}, {0.38*(exp(\x+1) + ln(\x) - 1 - 2*\x)});
+    % Root of e^{x+1} + ln x - 1 - 2x = 0 is around x=0.149 -> 2*x = 0.298
+    \fill[accent] (0.298,0) circle (2.4pt) node[below right, accent, font=\scriptsize] {$a_2\in(0,1)$};
+    \draw[dotted, muted] (2,0) -- (2,1.67);
+    \fill[ink] (2,1.67) circle (2pt) node[above left, ink, font=\scriptsize] {$(1,\mathrm{e}^2-3)$};
+    \node[below, ink, font=\footnotesize] at (2,0) {$1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

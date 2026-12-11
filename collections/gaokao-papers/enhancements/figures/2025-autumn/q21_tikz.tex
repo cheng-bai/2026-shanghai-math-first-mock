@@ -1,0 +1,49 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.18, >=Stealth, font=\small]
+  \draw[->, muted] (-3.45,0) -- (3.55,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.35) -- (0,1.58) node[left, ink] {$y$};
+  \draw[dashed, muted] (-3.2,1) -- (3.2,1) node[right, muted, font=\footnotesize] {$y=1$};
+  % Horizontal line y = c in (0,1)
+  \draw[thick, dashed, cinnabar] (-3.25,0.58) -- (3.25,0.58) node[right, cinnabar, font=\footnotesize] {$y=c$};
+  % 6 open segments of f(x)
+  \draw[very thick, accent] (-3,0) -- (-2,1);
+  \draw[very thick, accent] (-2,1) -- (-1,0);
+  \draw[very thick, accent] (-1,0) -- (0,1);
+  \draw[very thick, accent] (0,1) -- (1,0);
+  \draw[very thick, accent] (1,0) -- (2,1);
+  \draw[very thick, accent] (2,1) -- (3,0);
+  % Known points at +-1: f(+-1)=0
+  \fill[accent] (-1,0) circle (2.2pt);
+  \fill[accent] (1,0) circle (2.2pt);
+  % Open circles at integer endpoints whose values are undetermined (except +-3 cannot be in (0,1))
+  \foreach \X/\Y in {-3/0, -2/1, 0/1, 2/1, 3/0}{
+    \draw[fill=white, accent, thick] (\X,\Y) circle (2.2pt);
+  }
+  % 6 guaranteed open-interval intersections with y=c
+  \foreach \X in {-2.42, -1.58, -0.42, 0.42, 1.58, 2.42}{
+    \fill[cinnabar] (\X,0.58) circle (2.1pt);
+  }
+  % Up to 3 possible extra integer hits at -2, 0, 2
+  \foreach \X in {-2, 0, 2}{
+    \draw[cinnabar, thick] (\X,0.58) circle (2.6pt);
+  }
+  % Forbidden marks at x=+-3 on y=c
+  \foreach \X in {-3, 3}{\fill[white] (\X,0.58) circle (3.2pt); \draw[cinnabar, thick] (\X-0.07,0.51) -- (\X+0.07,0.65) (\X-0.07,0.65) -- (\X+0.07,0.51);}
+  \foreach \X in {-3,-2,-1,1,2,3}{
+    \node[below, muted, font=\footnotesize] at (\X,-0.04) {$\X$};
+  }
+  \node[below left, muted, font=\footnotesize] at (0,-0.04) {$0$};
+  \node[above, cinnabar, font=\footnotesize] at (0,1.84) {6个开区间各1解 + 至多 $\{-2,0,2\}$ 处3解 $\le 9$ 解};
+\end{tikzpicture}
+\end{document}

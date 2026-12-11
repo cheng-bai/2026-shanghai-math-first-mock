@@ -1,0 +1,49 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+  % Four sign charts stacked vertically
+  \foreach \Y/\Title/\L/\R/\Mid/\HasMax in {
+    3.0/{$m\le 0$（无极大值）}/$-$//{$+$}/0,
+    2.0/{$0<m<2$（$x=\frac{m}{2}$ 极大）}/$+$/{$+$}/{$-$}/1,
+    1.0/{$m=2$（恒非负，无极值）}/$+$//{$+$}/0,
+    0.0/{$m>2$（$x=1$ 极大）}/$+$/{$+$}/{$-$}/2
+  }{
+    \node[left, ink, font=\footnotesize] at (-0.2,\Y) {\Title};
+    \draw[->, muted] (0,\Y) -- (5.2,\Y) node[right, muted, font=\footnotesize] {$x$};
+    \draw[fill=white, muted] (0,\Y) circle (2pt);
+    \node[below, muted, font=\scriptsize] at (0,\Y-0.08) {$0$};
+  }
+  % Row 1: m<=0, root at 1 (x=2.4)
+  \fill[ink] (2.4,3.0) circle (2pt) node[below, ink, font=\scriptsize] {$1$};
+  \node[above, muted, font=\footnotesize] at (1.2,3.05) {$-$};
+  \node[above, accent, font=\footnotesize] at (3.7,3.05) {$+$};
+  % Row 2: 0<m<2, roots at m/2 (x=1.4) and 1 (x=3.0)
+  \fill[cinnabar] (1.4,2.0) circle (2.4pt) node[below, cinnabar, font=\scriptsize] {$\frac{m}{2}$};
+  \fill[ink] (3.0,2.0) circle (2pt) node[below, ink, font=\scriptsize] {$1$};
+  \node[above, accent, font=\footnotesize] at (0.7,2.05) {$+$};
+  \node[above, cinnabar, font=\footnotesize] at (2.2,2.05) {$-$};
+  \node[above, accent, font=\footnotesize] at (4.1,2.05) {$+$};
+  \node[above=9pt, cinnabar, font=\scriptsize\bfseries] at (1.4,2.0) {极大};
+  % Row 3: m=2, double root at 1 (x=2.4)
+  \fill[ink] (2.4,1.0) circle (2pt) node[below, ink, font=\scriptsize] {$1$};
+  \node[above, accent, font=\footnotesize] at (1.2,1.05) {$+$};
+  \node[above, accent, font=\footnotesize] at (3.7,1.05) {$+$};
+  % Row 4: m>2, roots at 1 (x=1.6) and m/2 (x=3.4)
+  \fill[cinnabar] (1.6,0.0) circle (2.4pt) node[below, cinnabar, font=\scriptsize] {$1$};
+  \fill[ink] (3.4,0.0) circle (2pt) node[below, ink, font=\scriptsize] {$\frac{m}{2}$};
+  \node[above, accent, font=\footnotesize] at (0.8,0.05) {$+$};
+  \node[above, cinnabar, font=\footnotesize] at (2.5,0.05) {$-$};
+  \node[above, accent, font=\footnotesize] at (4.3,0.05) {$+$};
+  \node[above=9pt, cinnabar, font=\scriptsize\bfseries] at (1.6,0.0) {极大};
+\end{tikzpicture}
+\end{document}

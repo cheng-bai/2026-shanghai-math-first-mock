@@ -1,0 +1,31 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+  % Sequence dependency diagram: a1=1, a2=3, a3=5, a4=9, a5=15, a6=27
+  \foreach \i/\x/\lbl/\col in {
+    1/0.0/{$a_1=1$}/muted,
+    2/1.45/{$a_2=3$}/accent,
+    3/2.9/{$a_3=5$}/ink,
+    4/4.35/{$a_4=9$}/accent,
+    5/5.8/{$a_5=15$}/ink,
+    6/7.25/{$a_6=27$}/accent%
+  }{
+    \node[draw=\col, fill=white, rounded corners=3pt, thick, font=\footnotesize, minimum width=1.18cm, minimum height=0.58cm] (n\i) at (\x,0) {\lbl};
+  }
+  % Arrows showing x=y=3^{m-2} feeding into a_{2m-1} and a_{2m}
+  \draw[->, thick, cinnabar, bend left=40] (n2.north) to node[above, cinnabar, font=\scriptsize] {$a_5=2a_4-a_2$} (n5.north);
+  \draw[->, thick, accent, bend right=40] (n2.south) to node[below, accent, font=\scriptsize] {$a_6=2a_5-a_2$（$2x+y=3^2\implies x=y=3$）} (n6.south);
+  \draw[->, muted] (n4.east) -- (n5.west);
+  \draw[->, muted] (n5.east) -- (n6.west);
+\end{tikzpicture}
+\end{document}

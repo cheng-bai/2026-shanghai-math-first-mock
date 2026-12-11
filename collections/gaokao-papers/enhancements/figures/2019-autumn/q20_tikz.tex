@@ -1,0 +1,44 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % Ellipse x^2/8 + y^2/4 = 1 (a=2.828, b=2, c=2), F1(-2,0), F2(2,0)
+  % Solution line l: y = (1/sqrt(3))(x-2) => (1+2/3)x^2 - (8/3)x + (8/3 - 8) = 0 => 5x^2 - 8x - 16 = 0
+  % x = (8 +- sqrt(64+320))/10 = (8 +- 19.596)/10 => x1 = 2.760 (y1 = 0.439), x2 = -1.160 (y2 = -1.824)
+  % M = (0, 2*0.439/4.760) = (0, 0.184), N = (0, 2*(-1.824)/0.840) = (0, -4.34)? Too far down!
+  % Use clean illustrative k=0.85 so M, N stay nicely visible inside [-3.2, 3.2]:
+  % Line y = 0.85(x-2) => (1+1.445)x^2 - 5.78x + (5.78-8)=0 => 2.445x^2 - 5.78x - 2.22 = 0
+  % x1 = 2.703 (y1=0.598), x2 = -0.339 (y2=-1.988) => M(0, 0.254), N(0, -2.394)! Clean!
+  \draw[->, muted] (-3.2,0) -- (3.3,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.75) -- (0,2.45) node[above, ink] {$y$};
+  \draw[very thick, accent] (0,0) ellipse (2.828 and 2.0);
+  \coordinate (F1) at (-2,0);
+  \coordinate (F2) at (2,0);
+  \coordinate (A) at (2.703,0.598);
+  \coordinate (B) at (-0.339,-1.988);
+  \coordinate (M) at (0,0.254);
+  \coordinate (N) at (0,-2.394);
+  \fill[softfill, opacity=0.6] (F1) -- (A) -- (B) -- cycle;
+  \fill[warmfill, opacity=0.65] (F1) -- (M) -- (N) -- cycle;
+  \draw[very thick, cinnabar] (-0.7,-2.295) -- (3.0,0.85) node[above, cinnabar, font=\footnotesize] {直线 $l$};
+  \draw[thick, ink] (F1) -- (A);
+  \draw[thick, ink] (F1) -- (N);
+  \fill[ink] (F1) circle (2.2pt) node[above right, xshift=-2pt, yshift=2pt, ink, font=\footnotesize] {$F_1(-2,0)$};
+  \fill[ink] (F2) circle (2.2pt);
+  \node[below, ink, font=\footnotesize] (F2lbl) at (1.65,-0.88) {$F_2(2,0)$};
+  \draw[thin, muted] (F2lbl.north) -- (1.96,-0.08);
+  \fill[cinnabar] (A) circle (2.2pt) node[right, cinnabar, font=\footnotesize] {$A$};
+  \fill[cinnabar] (B) circle (2.2pt) node[above, xshift=-2pt, yshift=6pt, cinnabar, font=\footnotesize] {$B$};
+  \fill[accent] (M) circle (2.2pt) node[above left, accent, font=\footnotesize] {$M$};
+  \fill[accent] (N) circle (2.2pt) node[below right, xshift=2pt, accent, font=\footnotesize] {$N$};
+\end{tikzpicture}
+\end{document}

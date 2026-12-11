@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.042, >=Stealth, font=\small]
+  % Exact optimal u=1/2 => tan(th/2)=0.5 => cos th = 3/5, sin th = 4/5 => th = 53.13 deg!
+  % A(0,0), B(60,0), C(0,60), D(60*cos th, 60*sin th) = (36, 48)!
+  % Circle M1: tangent to AB at B(60,0) and AD at D(36,48), radius r1=30 => M1(60, 30)! Check dist to D: sqrt(24^2+18^2)=30! EXACT!
+  % Circle M2: tangent to AC at C(0,60) and AD at D(36,48), radius r2=20 => M2(20, 60)! Check dist to D: sqrt(16^2+12^2)=20! EXACT!
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (60,0);
+  \coordinate (C) at (0,60);
+  \coordinate (D) at (36,48);
+  \coordinate (M1) at (60,30);
+  \coordinate (M2) at (20,60);
+  \draw[very thick, ink] (0,85) -- (0,0) -- (95,0);
+  \draw[thick, ink] (0,0) -- (54,72);
+  \fill[softfill, opacity=0.6] (M1) circle (30);
+  \fill[warmfill, opacity=0.65] (M2) circle (20);
+  \draw[very thick, accent] (M1) circle (30);
+  \draw[very thick, cinnabar] (M2) circle (20);
+  \draw[dashed, accent] (M1) -- (B);
+  \draw[dashed, accent] (M1) -- (D);
+  \draw[dashed, cinnabar] (M2) -- (C);
+  \draw[dashed, cinnabar] (M2) -- (D);
+  \fill[ink] (A) circle (35pt) node[below left, ink] {$A$};
+  \fill[ink] (B) circle (35pt) node[below, ink] {$B$};
+  \fill[ink] (C) circle (35pt) node[left, ink] {$C$};
+  \fill[ink] (D) circle (38pt) node[left=4pt, yshift=-3pt, ink] {$D$};
+  \fill[accent] (M1) circle (32pt) node[below left, accent, font=\footnotesize] {$M_1$};
+  \node[right, accent, font=\scriptsize] at (60.5,20) {$r_1=30$};
+  \fill[cinnabar] (M2) circle (32pt) node[above, cinnabar, font=\footnotesize] {$M_2$};
+  \node[above right, cinnabar, font=\footnotesize] at (22,81) {$r_2=20$};
+\end{tikzpicture}
+\end{document}

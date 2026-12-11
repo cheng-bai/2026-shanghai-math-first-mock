@@ -1,0 +1,31 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.35, >=Stealth, font=\small]
+  \draw[->, muted] (-7.4,0) -- (4.5,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-8.8) -- (0,8.8) node[above, ink] {$y$};
+  % Two triangles: left (-6,-8)-(0,0)-(-6,8) area 48, right (3,-4)-(0,0)-(3,4) area 12
+  \fill[softfill] (0,0) -- (3,4) -- (3,-4) -- cycle;
+  \fill[warmfill] (0,0) -- (-6,8) -- (-6,-8) -- cycle;
+  \draw[very thick, accent] (0,0) -- (3,4) -- (3,-4) -- cycle;
+  \draw[very thick, cinnabar] (0,0) -- (-6,8) -- (-6,-8) -- cycle;
+  % Sample segment PQ through A(0,0): P(3,2), Q(-6,-4)
+  \draw[thick, dashed, ink] (-6,-4) -- (3,2);
+  \fill[ink] (0,0) circle (6pt) node[below, yshift=-8pt, ink, font=\footnotesize, fill=white, inner sep=1pt] {$A(0,0)$};
+  \fill[accent] (3,2) circle (6pt) node[right, accent, font=\footnotesize] {$P(3,y)$};
+  \fill[cinnabar] (-6,-4) circle (6pt) node[left, cinnabar, font=\footnotesize] {$Q(-6,-2y)$};
+  \node[cinnabar, font=\footnotesize\bfseries] at (-4.1,1.0) {面积 $=48$};
+  \node[accent, font=\footnotesize\bfseries] at (2.25,-1.6) {$12$};
+  \node[above right, accent, font=\scriptsize] at (3,4) {$(3,4)$};
+  \node[above left, cinnabar, font=\scriptsize] at (-6,8) {$(-6,8)$};
+\end{tikzpicture}
+\end{document}

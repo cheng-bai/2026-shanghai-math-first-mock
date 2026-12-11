@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
+  \draw[->, muted] (-2.6,0) -- (3.2,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.35) -- (0,1.7) node[above, ink] {$y$};
+  % Highlight M=[-1,1]
+  \fill[softfill] (-1,-2.2) rectangle (1,1.45);
+  % Piecewise function
+  \draw[very thick, muted] (-2.4,-2) -- (-1,-2);
+  \draw[fill=white, muted, thick] (-1,-2) circle (2.2pt);
+  \draw[very thick, cinnabar] (-1,-1) -- (1,1);
+  \fill[cinnabar] (-1,-1) circle (2.2pt);
+  \fill[cinnabar] (1,1) circle (2.2pt);
+  \draw[very thick, accent] (1,1) -- (2.9,1);
+  % Mark x=2 max point
+  \fill[accent] (2,1) circle (2.4pt) node[above, accent, font=\footnotesize] {$(2,1)$ 最大值};
+  \draw[dotted, muted] (-1,0) -- (-1,-1);
+  \draw[dotted, muted] (1,0) -- (1,1);
+  \draw[dotted, muted] (2,0) -- (2,1);
+  \node[above, ink, font=\footnotesize] at (-1,0) {$-1$};
+  \node[below, ink, font=\footnotesize] at (1,0) {$1$};
+  \node[below, ink, font=\footnotesize] at (2,0) {$2$};
+  \node[right, muted, font=\footnotesize] at (0,-2) {$-2$};
+  \node[above left, xshift=-3pt, cinnabar, font=\footnotesize\bfseries] at (0,1.12) {$M=[-1,1]$};
+\end{tikzpicture}
+\end{document}

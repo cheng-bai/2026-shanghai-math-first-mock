@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.68, >=Stealth, font=\small]
+  % 7 x 5 unit grid
+  \draw[step=1, muted!35, very thin] (0,0) grid (7,5);
+  \draw[thick, ink] (0,0) rectangle (7,5);
+  % 4 triangle markers A1(1,0), A2(0,3), A3(4,4), A4(7,1)
+  \foreach \X/\Y in {1/0, 0/3, 4/4, 7/1}{
+    \fill[accent] (\X,\Y) circle (3.2pt);
+    \fill[accent] (\X+0.22,\Y+0.26) -- (\X+0.09,\Y+0.05) -- (\X+0.35,\Y+0.05) -- cycle;
+  }
+  % Centroid G = P2(3,2)
+  \coordinate (G) at (3,2);
+  \coordinate (P1) at (0,4);
+  \coordinate (P3) at (4,2);
+  \coordinate (P4) at (6,5);
+  % Unique balanced lines through P1G, P3G, P4G
+  \draw[thick, cinnabar] (0,4) -- (6,0);
+  \draw[thick, cinnabar, dashed] (0,2) -- (7,2);
+  \draw[thick, cinnabar, dotted] (1,0) -- (6,5);
+  \fill[cinnabar] (G) circle (4.2pt) node[above left, xshift=-2pt, yshift=6pt, cinnabar, font=\footnotesize\bfseries, fill=white, inner sep=1pt] {$P_2=G(3,2)$};
+  \fill[ink] (P1) circle (3.5pt) node[left, ink, font=\footnotesize] {$P_1$};
+  \fill[ink] (P3) circle (3.5pt) node[above right, ink, font=\footnotesize] {$P_3$};
+  \fill[ink] (P4) circle (3.5pt) node[above, ink, font=\footnotesize] {$P_4$};
+\end{tikzpicture}
+\end{document}

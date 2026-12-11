@@ -1,0 +1,34 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.58, >=Stealth, font=\small]
+  % Axial cross-section triangle SDE: C(0,0), D(1.5,0), E(-1.5,0), S(0, 8.874) -> scale slightly for clear readability (D=(2.2,0), E=(-2.2,0), S=(0,6.5))
+  \coordinate (C) at (0,0);
+  \coordinate (D) at (2.2,0);
+  \coordinate (E) at (-2.2,0);
+  \coordinate (S) at (0,6.5);
+  \coordinate (O) at (-1.1,3.25);
+  \fill[softfill, opacity=0.55] (S) -- (D) -- (E) -- cycle;
+  \draw[very thick, ink] (S) -- (D) -- (E) -- cycle;
+  \draw[dashed, muted] (S) -- (C);
+  \draw[very thick, cinnabar] (O) -- (C) node[pos=0.64, sloped, below, yshift=-1pt, cinnabar, font=\scriptsize] {$OC=4.5$};
+  \fill[ink] (S) circle (3pt) node[above, ink] {$S$};
+  \fill[ink] (D) circle (3pt) node[below right, ink] {$D$};
+  \fill[ink] (E) circle (3pt) node[below left, ink] {$E$};
+  \fill[ink] (C) circle (3pt) node[below, ink] {$C$};
+  \fill[cinnabar] (O) circle (3.2pt) node[left, cinnabar] {$O$（中点）};
+  \node[below, muted, font=\footnotesize] at (1.1,-0.15) {$r=1.5$};
+  \node[right, ink, font=\footnotesize] at (1.15,3.4) {$SD=2OC=9$};
+  \draw[cinnabar] (0,4.6) arc[start angle=-90, end angle=-71.3, radius=1.9];
+  \node[below, cinnabar, font=\footnotesize] at (0.30,4.55) {$\theta$};
+\end{tikzpicture}
+\end{document}

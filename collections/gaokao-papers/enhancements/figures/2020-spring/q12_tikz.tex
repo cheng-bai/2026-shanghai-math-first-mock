@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+  \draw[->, muted] (-0.3,0) -- (2.95,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.3) -- (0,2.5) node[above, ink] {$y$};
+  % Line y=x
+  \draw[thick, dashed, muted] (-0.1,-0.1) -- (2.3,2.3) node[right, muted, font=\footnotesize] {$y=x$};
+  % Critical a=3/4: g(x) = sqrt(x - 1/4) tangent to y=x at (0.5, 0.5)
+  \draw[very thick, accent, samples=70, domain=0.25:2.35] plot (\x, {sqrt(\x-0.25)});
+  \node[right, accent, font=\footnotesize] at (2.3,1.45) {$g(x)=\sqrt{x+a-1}$};
+  % Inverse g^{-1}(x) = x^2 + 1/4
+  \draw[very thick, cinnabar, samples=70, domain=0:1.45] plot (\x, {\x*\x + 0.25});
+  \node[above, cinnabar, font=\footnotesize] at (1.42,2.42) {$g^{-1}(x)=x^2+1-a$};
+  % Tangent point (0.5, 0.5)
+  \fill[cinnabar] (0.5,0.5) circle (1.9pt) node[below right, cinnabar, font=\footnotesize] {临界切点 $(\frac{1}{2},\frac{1}{2})$（$a=\frac{3}{4}$）};
+\end{tikzpicture}
+\end{document}

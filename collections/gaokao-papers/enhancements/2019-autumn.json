@@ -1,0 +1,433 @@
+{
+  "paper": "2019-autumn",
+  "title": "2019 年上海秋考数学真题 · 中难题精修底稿",
+  "questions": {
+    "q10": {
+      "topics": [
+        "古典概型",
+        "分步乘法计数原理"
+      ],
+      "idea": "三位密码共有 $10^3=1000$ 种。要“恰有两位相同”，按三步造密码：① 选哪两个位置相同（$\\mathrm{C}_{3}^{2}=3$ 种）；② 给这两个相同位选同一个数字（$10$ 种）；③ 给剩下的那一位选一个不同的数字（$9$ 种），相乘得 $270$ 种，概率为 $\\dfrac{27}{100}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "分步计数并求古典概型概率"
+        },
+        {
+          "type": "p",
+          "text": "三位密码每位都有 $10$ 种等可能选法，总结果数为 $10^3=1000$ 种。恰有两位数字相同的密码数按三步计算："
+        },
+        {
+          "type": "p",
+          "text": "• 从 $3$ 个位置中选 $2$ 个放相同数字：$\\mathrm{C}_{3}^{2}=3$ 种；"
+        },
+        {
+          "type": "p",
+          "text": "• 为这两个位置选定数字：$10$ 种；• 为剩余 $1$ 个位置选不同数字：$9$ 种。"
+        },
+        {
+          "type": "p",
+          "text": "故符合条件的结果有 $3\\times 10\\times 9=270$ 种，所求概率为 $P=\\dfrac{270}{1000}=\\dfrac{27}{100}$。"
+        }
+      ]
+    },
+    "q11": {
+      "topics": [
+        "双曲线渐近线几何意义",
+        "数列单调性定分支",
+        "根式有理化求极限"
+      ],
+      "idea": "从几何趋势看，数列严格递增说明当 $n$ 充分大时，点 $P_n(n,a_n)$ 沿双曲线第一象限分支趋于无穷远，渐近贴近渐近线 $y=\\dfrac{1}{\\sqrt{3}}x$。横坐标每增加 $1$，纵坐标增量趋近于 $\\dfrac{1}{\\sqrt{3}}$，故 $|P_nP_{n+1}|\\to\\sqrt{1^2+\\left(\\dfrac{1}{\\sqrt{3}}\\right)^2}=\\dfrac{2\\sqrt{3}}{3}$，再通过分子有理化给出严格证明。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由 $a_n<a_{n+1}$ 确定 $n$ 充分大时 $P_n$ 必在第一象限上支"
+        },
+        {
+          "type": "p",
+          "text": "由点 $P_n(n,a_n)$ 在双曲线 $\\dfrac{x^2}{6}-\\dfrac{y^2}{2}=1$ 上（需 $n\\ge 3$），得 $a_n=\\pm\\sqrt{\\dfrac{n^2-6}{3}}$。因为下支 $-\\sqrt{\\dfrac{n^2-6}{3}}$ 严格递减，不可能有连续两项同在下支，故对一切充分大的 $n$ 必取上支 $a_n=\\sqrt{\\dfrac{n^2-6}{3}}$。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：分子有理化求 $a_{n+1}-a_n$ 与 $|P_nP_{n+1}|$ 的极限"
+        },
+        {
+          "type": "p",
+          "text": "对 $a_{n+1}-a_n$ 作分子有理化，上下同除以 $n$："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned} a_{n+1}-a_n &= \\dfrac{2n+1}{\\sqrt{3}\\left(\\sqrt{(n+1)^2-6}+\\sqrt{n^2-6}\\right)} \\\\ &= \\dfrac{2+\\frac{1}{n}}{\\sqrt{3}\\left(\\sqrt{\\left(1+\\frac{1}{n}\\right)^2-\\frac{6}{n^2}}+\\sqrt{1-\\frac{6}{n^2}}\\right)}\\to\\dfrac{1}{\\sqrt{3}}. \\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "于是"
+        },
+        {
+          "type": "math",
+          "tex": "\\lim_{n\\to\\infty}|P_nP_{n+1}|=\\lim_{n\\to\\infty}\\sqrt{1^2+(a_{n+1}-a_n)^2}=\\sqrt{1+\\dfrac{1}{3}}=\\dfrac{2\\sqrt{3}}{3}."
+        }
+      ]
+    },
+    "q12": {
+      "topics": [
+        "反比例函数翻折图像",
+        "绕定点 $90^\\circ$ 旋转坐标公式",
+        "恒等式比较系数"
+      ],
+      "idea": "将原点平移至交点 $A\\left(1+\\dfrac{2}{a},0\\right)$。条件“对 $L$ 上任意点 $P$ 存在 $Q\\in L$ 使 $AP\\perp AQ$ 且 $|AP|=|AQ|$”，几何上表示将左支绕点 $A$ 顺时针旋转 $90^\\circ$ 后须完全落在右支上。写出旋转变换 $(-s,v)\\mapsto(v,s)$ 并代入右支方程，比较系数解得 $a_0=\\sqrt{2}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：平移原点至交点 $A$，写出左右两支方程"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-autumn/q12_tikz.svg",
+          "caption": "图 Q12：以 $A$ 为原点建立局部坐标 $(u,v)$，左支绕 $A$ 顺时针旋转 $90^\\circ$ 恰好重合于右支的充要条件是 $a=\\sqrt{2}$"
+        },
+        {
+          "type": "p",
+          "text": "由 $\\dfrac{2}{x-1}-a=0$ 得 $x$ 轴交点 $A\\left(1+\\dfrac{2}{a},0\\right)$。作坐标平移 $u=x-\\left(1+\\dfrac{2}{a}\\right)$、$v=y$（于是 $x-1=\\dfrac{2}{a}+u$），曲线 $L$ 的方程化为"
+        },
+        {
+          "type": "math",
+          "tex": "v=\\left|\\dfrac{2}{\\frac{2}{a}+u}-a\\right|=\\dfrac{a|u|}{\\frac{2}{a}+u}\\qquad \\left(u>-\\dfrac{2}{a}\\right)."
+        },
+        {
+          "type": "step",
+          "title": "第二步：用 $90^\\circ$ 旋转公式把左支映到右支，比较系数求 $a_0$"
+        },
+        {
+          "type": "p",
+          "text": "任取左支上一点 $P(-s,v)$（$0<s<\\dfrac{2}{a}$），则 $v=\\dfrac{as}{\\frac{2}{a}-s}>0$。因 $L$ 全部位于 $v\\ge 0$ 上半平面，向量 $\\overrightarrow{AP}=(-s,v)$ 旋转 $90^\\circ$ 后落在上半平面的唯一向量是顺时针旋转 $90^\\circ$ 得到的 $\\overrightarrow{AQ}=(v,s)$（逆时针旋转得 $(-v,-s)$ 在下半平面，不可能在 $L$ 上）。"
+        },
+        {
+          "type": "p",
+          "text": "点 $Q(v,s)$（$v>0$）落在右支上当且仅当 $s=\\dfrac{av}{\\frac{2}{a}+v}$。将 $v=\\dfrac{as}{\\frac{2}{a}-s}$ 代入并约去 $s>0$："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{2}{a}+\\dfrac{as}{\\frac{2}{a}-s}=\\dfrac{a^2}{\\frac{2}{a}-s} \\iff \\dfrac{4}{a^2}+\\left(a-\\dfrac{2}{a}\\right)s=a^2."
+        },
+        {
+          "type": "p",
+          "text": "该式须对一切 $s\\in\\left(0,\\dfrac{2}{a}\\right)$ 恒成立，故一次项系数与常数项分别满足 $a-\\dfrac{2}{a}=0$ 且 $\\dfrac{4}{a^2}=a^2$，由 $a>0$ 唯一解得 $a_0=\\sqrt{2}$。反之当 $a=\\sqrt{2}$ 时，逆时针旋转将右支准确映回左支，故 $a_0=\\sqrt{2}$。"
+        }
+      ]
+    },
+    "q15": {
+      "topics": [
+        "偶函数恒等性质",
+        "特殊值代换法",
+        "三角函数零点判定"
+      ],
+      "idea": "不必高阶求导，只需对偶函数 $f(x+a)=(x+b)^2\\sin(\\omega x+\\phi)$ 代入两个特殊点 $x=\\dfrac{\\pi}{2\\omega}$ 与 $x=\\dfrac{2\\pi}{\\omega}$，两步分别推出 $\\cos\\phi=0$ 与 $b=0$（即 $a=6$），再逐项检验 $\\cos(6\\omega)=0$ 即可锁定 $\\omega=\\dfrac{\\pi}{4}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：代入两个特殊值，求得 $a=6$ 与 $\\cos(6\\omega)=0$"
+        },
+        {
+          "type": "p",
+          "text": "令 $b=a-6$、$\\phi=\\omega a$，则 $g(x)=f(x+a)=(x+b)^2\\sin(\\omega x+\\phi)$ 为偶函数，即 $g(x)=g(-x)$ 对一切 $x\\in\\mathbb{R}$ 恒成立（四个选项均有 $\\omega>0$）："
+        },
+        {
+          "type": "p",
+          "text": "• **代 $x=\\dfrac{\\pi}{2\\omega}$**：因 $\\sin\\!\\left(\\dfrac{\\pi}{2}+\\phi\\right)=\\cos\\phi$、$\\sin\\!\\left(-\\dfrac{\\pi}{2}+\\phi\\right)=-\\cos\\phi$，由 $g(x)=g(-x)$ 得"
+        },
+        {
+          "type": "math",
+          "tex": "\\left[\\left(\\dfrac{\\pi}{2\\omega}+b\\right)^2+\\left(-\\dfrac{\\pi}{2\\omega}+b\\right)^2\\right]\\cos\\phi=0."
+        },
+        {
+          "type": "p",
+          "text": "方括号内两平方之和严格大于 $0$（因 $\\dfrac{\\pi}{2\\omega}\\neq 0$），故必有 $\\cos\\phi=0$（从而 $\\sin\\phi=\\pm 1\\neq 0$）。"
+        },
+        {
+          "type": "p",
+          "text": "• **代 $x=\\dfrac{2\\pi}{\\omega}$**：因 $\\sin(2\\pi+\\phi)=\\sin(-2\\pi+\\phi)=\\sin\\phi\\neq 0$，由 $g(x)=g(-x)$ 得 $\\left(\\dfrac{2\\pi}{\\omega}+b\\right)^2=\\left(-\\dfrac{2\\pi}{\\omega}+b\\right)^2\\implies\\dfrac{8\\pi b}{\\omega}=0\\implies b=0$。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：验证四个选项是否满足 $\\cos(6\\omega)=0$"
+        },
+        {
+          "type": "p",
+          "text": "由 $b=0$ 得 $a=6$，故 $\\cos(6\\omega)=\\cos\\phi=0$（充分性：此时 $g(x)=\\pm x^2\\cos(\\omega x)$ 确为偶函数）。逐项验证：$\\omega=\\dfrac{\\pi}{2}$ 时 $\\cos(3\\pi)=-1$；$\\omega=\\dfrac{\\pi}{3}$ 时 $\\cos(2\\pi)=1$；**$\\omega=\\dfrac{\\pi}{4}$ 时 $\\cos\\dfrac{3\\pi}{2}=0$**；$\\omega=\\dfrac{\\pi}{5}$ 时 $\\cos\\dfrac{6\\pi}{5}\\neq 0$。故选 **C**。"
+        }
+      ]
+    },
+    "q16": {
+      "topics": [
+        "两角和正切公式",
+        "基本不等式反证",
+        "三次方程零点存在定理构造"
+      ],
+      "idea": "设 $p=\\tan\\alpha,q=\\tan\\beta$，由两角和正切公式将原式化为 $pq(1-pq)=p+q$。对①（$p>0,q>0$），记 $r=pq\\in(0,1)$，由基本不等式有 $p+q\\ge 2\\sqrt{r}$，而左端 $r(1-r)<\\sqrt{r}<2\\sqrt{r}$，不可能相等；对②（$p<0,q<0$），取 $p=q=-t$ 化为三次方程 $t^3-t-2=0$，由零点存在定理可知在 $(1,2)$ 内存在正根。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：转化为代数方程 $pq(1-pq)=p+q$ 并否定①"
+        },
+        {
+          "type": "p",
+          "text": "设 $p=\\tan\\alpha,q=\\tan\\beta$。由 $\\tan(\\alpha+\\beta)=\\dfrac{p+q}{1-pq}=pq$（$1-pq\\neq 0$），原条件等价于"
+        },
+        {
+          "type": "math",
+          "tex": "pq(1-pq)=p+q\\qquad (pq\\neq 1)."
+        },
+        {
+          "type": "p",
+          "text": "**判①**：若 $\\alpha$ 在第一象限、$\\beta$ 在第三象限，则 $p>0,q>0$。记 $r=pq>0$，由右边 $p+q>0$ 知 $1-r>0$，即 $0<r<1$。然而由基本不等式有 $p+q\\ge 2\\sqrt{pq}=2\\sqrt{r}$，而左端 $r(1-r)<r<\\sqrt{r}<2\\sqrt{r}$，左右两端不可能相等。故**①错误**。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：令 $p=q=-t$ 构造实根证明②正确"
+        },
+        {
+          "type": "p",
+          "text": "**判②**：若 $\\alpha$ 在第二象限、$\\beta$ 在第四象限，则 $p<0,q<0$。尝试令 $p=q=-t$（$t>0$），方程化为"
+        },
+        {
+          "type": "math",
+          "tex": "t^2(1-t^2)=-2t \\iff t^3-t-2=0."
+        },
+        {
+          "type": "p",
+          "text": "令 $h(t)=t^3-t-2$，计算得 $h(1)=-2<0$、$h(2)=4>0$，由零点存在定理知存在 $t_0\\in(1,2)$ 使 $h(t_0)=0$（且 $pq=t_0^2>1\\neq 1$ 合法）。取第二象限角 $\\alpha$ 使 $\\tan\\alpha=-t_0$、第四象限角 $\\beta$ 使 $\\tan\\beta=-t_0$ 即满足全部条件，故**②正确**。综上，选 **D**。"
+        }
+      ]
+    },
+    "q19": {
+      "topics": [
+        "方位角与解三角形（正弦定理）",
+        "圆弧长计算",
+        "点到折线与圆弧的最短距离"
+      ],
+      "knowledge": [
+        "第（1）问先求 $\\triangle BCD$ 中的内角：由 $C$ 在 $D$ 北偏东 $22^\\circ$、在 $B$ 南偏东 $68^\\circ$，得 $\\angle BCD=180^\\circ-22^\\circ-68^\\circ=90^\\circ$，再由弦长 $BC=\\sqrt{2}r$ 求得四分之一圆弧长 $\\dfrac{\\pi}{2}r$；",
+        "第（2）问需**兼顾两段海岸线**：① 线段 $AB$ 上最短距离为高 $DH\\approx 35.752\\text{ km}$（须先验证 $\\angle A,\\angle B$ 均为锐角，确保垂足 $H$ 落在线段 $AB$ 上）；② 四分之一圆弧 $\\widehat{BC}$ 凸向远离 $D$ 的一侧，且 $DC\\perp BC$，故弧上任意一点到 $D$ 的距离均不小于 $DC\\approx 36.346\\text{ km}>DH$，由此确定全局最短长度。"
+      ],
+      "idea": "第（1）问由方位角推得 $\\angle BCD=90^\\circ$，在直角三角形中求出弦长 $BC$ 与弧长；第（2）问分段比较距离：在 $\\triangle ABD$ 中由正弦定理求得垂足 $H$ 落在线段 $AB$ 上且 $DH\\approx 35.752\\text{ km}$，而在圆弧 $\\widehat{BC}$ 上因 $DC\\perp BC$ 且弧凸向远离 $D$ 的一侧，弧上各点到 $D$ 的距离均不小于 $DC\\approx 36.346\\text{ km}$，故全局最短跨海大桥长度即 $DH$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）在 $\\mathrm{Rt}\\triangle BCD$ 中求弦长 $BC$ 与四分之一圆弧长"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-autumn/q19_tikz.svg",
+          "caption": "图 Q19：$\\angle BCD=90^\\circ$，四分之一圆弧 $\\widehat{BC}$ 位于直线 $BC$ 远离 $D$ 的一侧；垂足 $H$ 落在线段 $AB$ 上且 $DH<DC$"
+        },
+        {
+          "type": "p",
+          "text": "由方位角关系，在 $\\triangle BCD$ 中 $\\angle BDC=22^\\circ$，$\\angle DBC=68^\\circ$，故 $\\angle BCD=180^\\circ-22^\\circ-68^\\circ=90^\\circ$。因此"
+        },
+        {
+          "type": "math",
+          "tex": "BC=BD\\cos 68^\\circ=39.2\\cos 68^\\circ."
+        },
+        {
+          "type": "p",
+          "text": "设四分之一圆弧 $\\widehat{BC}$ 所在圆半径为 $r$，圆心角为 $90^\\circ$，故弦长 $BC=\\sqrt{2}r\\implies r=\\dfrac{39.2\\cos 68^\\circ}{\\sqrt{2}}$。于是观光道长度为"
+        },
+        {
+          "type": "math",
+          "tex": "L=\\dfrac{\\pi}{2}r=\\dfrac{39.2\\pi\\cos 68^\\circ}{2\\sqrt{2}}\\approx 16.310\\text{（千米）}."
+        },
+        {
+          "type": "step",
+          "title": "（2）分别求 $D$ 到线段 $AB$ 与弧 $\\widehat{BC}$ 的最短距离并比较"
+        },
+        {
+          "type": "p",
+          "text": "**① $D$ 到线段 $AB$ 的最短距离**：在 $\\triangle ABD$ 中，$\\angle ADB=58^\\circ$，$BD=39.2$，$AB=40$。由正弦定理："
+        },
+        {
+          "type": "math",
+          "tex": "\\sin\\angle DAB=\\dfrac{BD\\sin 58^\\circ}{AB}=\\dfrac{39.2\\sin 58^\\circ}{40}\\approx 0.83109."
+        },
+        {
+          "type": "p",
+          "text": "因 $BD=39.2<40=AB$，大边对大角知 $\\angle DAB<\\angle ADB=58^\\circ$ 必为锐角，故 $\\angle DAB\\approx 56.211^\\circ$，从而 $\\angle ABD=180^\\circ-58^\\circ-56.211^\\circ\\approx 65.789^\\circ$（亦为锐角）。因此过 $D$ 作 $DH\\perp AB$，垂足 $H$ 严格落在线段 $AB$ 上，且"
+        },
+        {
+          "type": "math",
+          "tex": "DH=BD\\sin\\angle ABD\\approx 39.2\\sin 65.789^\\circ\\approx 35.752\\text{（千米）}."
+        },
+        {
+          "type": "p",
+          "text": "**② $D$ 到圆弧 $\\widehat{BC}$ 上任意点 $X$ 的距离下界**：由（1）知 $DC\\perp BC$ 且 $DC=BD\\sin 68^\\circ\\approx 36.346\\text{ km}$。由题图，弧 $\\widehat{BC}$ 上任意一点 $X$ 与 $D$ 位于直线 $BC$ 两侧（或落于 $B,C$），故 $DX$ 不小于 $X$ 到直线 $BC$ 的垂距加上 $D$ 到直线 $BC$ 的垂距 $DC$，即 $DX\\ge DC\\approx 36.346\\text{ km}>35.752\\text{ km}$。"
+        },
+        {
+          "type": "p",
+          "text": "综上，公路桥 $DE$ 的最短长度为 **$35.752$ 千米**。"
+        }
+      ]
+    },
+    "q20": {
+      "topics": [
+        "椭圆通径与焦点直角三角形",
+        "焦点弦三角形面积比转化",
+        "联立韦达定理分类讨论（含竖直直线）"
+      ],
+      "knowledge": [
+        "第（2）问转化：因 $AB$ 过 $F_2$，$\\angle F_1AB=90^\\circ$ 等价于 $AF_1\\perp AF_2$，联立圆 $x^2+y^2=c^2=4$ 与椭圆解得 $A(0,2)$，再写直线 $AF_2$ 求 $B$；",
+        "第（3）问面积比转化：$S_{\\triangle F_1AB}$ 与 $S_{\\triangle F_1MN}$ 共顶点 $F_1$ 且 $M,N$ 分别在射线 $F_1A,F_1B$ 上，由横坐标比例得 $\\dfrac{S_{\\triangle F_1MN}}{S_{\\triangle F_1AB}}=\\dfrac{4}{|(x_1+2)(x_2+2)|}$，面积相等遂化为 $|(x_1+2)(x_2+2)|=4$，代入韦达定理求解（注意单独检验竖直直线 $x=2$ 并排除 $y=0$）。"
+      ],
+      "idea": "第（3）问不必分别计算两个三角形的面积：因为 $\\triangle F_1MN$ 与 $\\triangle F_1AB$ 共用顶角 $F_1$（或其对顶角），两对应边之比即为横坐标到 $F_1(-2,0)$ 的距离比 $\\dfrac{2}{|x_1+2|}$ 与 $\\dfrac{2}{|x_2+2|}$，所以面积相等等价于 $|(x_1+2)(x_2+2)|=4$，代入韦达定理即可解得 $k=\\pm\\dfrac{\\sqrt{3}}{3}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）求过右焦点且垂直于 $x$ 轴的通径长 $|AB|$"
+        },
+        {
+          "type": "p",
+          "text": "由 $\\dfrac{x^2}{8}+\\dfrac{y^2}{4}=1$ 知 $a=2\\sqrt{2},b=2,c=\\sqrt{8-4}=2$，焦点 $F_1(-2,0),F_2(2,0)$。将 $x=2$ 代入椭圆方程得 $y^2=2\\implies y=\\pm\\sqrt{2}$，故 $|AB|=2\\sqrt{2}$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）用 $AF_1\\perp AF_2$ 求 $A$，再联立直线 $AF_2$ 求 $B$"
+        },
+        {
+          "type": "p",
+          "text": "因为直线 $AB$ 过 $F_2$，$\\angle F_1AB=90^\\circ$ 即 $AF_1\\perp AF_2$，故点 $A(x,y)$ 满足 $x^2+y^2=c^2=4$。与椭圆方程 $x^2+2y^2=8$ 相减得 $y^2=4$，由 $A$ 在 $x$ 轴上方得 $A(0,2)$。"
+        },
+        {
+          "type": "p",
+          "text": "直线 $AF_2$ 过 $(0,2)$ 与 $(2,0)$，方程为 $y=2-x$。代入 $x^2+2y^2=8$ 得 $3x^2-8x=0$，除 $x=0$ 外得 $x_B=\\dfrac{8}{3}$，$y_B=-\\dfrac{2}{3}$，故 $A(0,2),B\\left(\\dfrac{8}{3},-\\dfrac{2}{3}\\right)$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）把面积相等化为 $|(x_1+2)(x_2+2)|=4$，分斜率不存在与存在两类求解"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-autumn/q20_tikz.svg",
+          "caption": "图 Q20：直线 $l:x-\\sqrt{3}y-2=0$ 过 $F_2(2,0)$ 交椭圆于 $A,B$，射线 $F_1A,F_1B$ 交 $y$ 轴于 $M,N$，此时 $|(x_1+2)(x_2+2)|=4$ 使两三角形面积相等"
+        },
+        {
+          "type": "p",
+          "text": "**情形一：直线 $l$ 垂直于 $x$ 轴（$x=2$）**。由（1）得 $A(2,\\sqrt{2}),B(2,-\\sqrt{2})$，直线 $F_1A,F_1B$ 交 $y$ 轴于 $M\\left(0,\\dfrac{\\sqrt{2}}{2}\\right),N\\left(0,-\\dfrac{\\sqrt{2}}{2}\\right)$。计算面积：$S_{\\triangle F_1AB}=\\dfrac{1}{2}\\cdot 2\\sqrt{2}\\cdot 4=4\\sqrt{2}$，$S_{\\triangle F_1MN}=\\dfrac{1}{2}\\cdot\\sqrt{2}\\cdot 2=\\sqrt{2}$，不相等，舍去。"
+        },
+        {
+          "type": "p",
+          "text": "**情形二：直线 $l$ 斜率存在**，设 $l:y=k(x-2)$（$k\\neq 0$，否则 $F_1,A,B$ 共线三角形退化），交椭圆于 $A(x_1,y_1),B(x_2,y_2)$（须 $x_1,x_2\\neq -2$，确保交 $y$ 轴于 $M,N$）。"
+        },
+        {
+          "type": "p",
+          "text": "因为 $F_1(-2,0)$ 到 $y$ 轴的水平距离为 $2$，到 $A,B$ 的水平距离分别为 $|x_1+2|,|x_2+2|$，由平行线分线段成比例得 $\\dfrac{|F_1M|}{|F_1A|}=\\dfrac{2}{|x_1+2|}$、$\\dfrac{|F_1N|}{|F_1B|}=\\dfrac{2}{|x_2+2|}$。两三角形在 $F_1$ 处夹角相等或互补，故面积比为"
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{S_{\\triangle F_1MN}}{S_{\\triangle F_1AB}}=\\dfrac{|F_1M|\\cdot|F_1N|}{|F_1A|\\cdot|F_1B|}=\\dfrac{4}{|(x_1+2)(x_2+2)|}."
+        },
+        {
+          "type": "p",
+          "text": "于是面积相等等价于 $|(x_1+2)(x_2+2)|=4$。联立 $y=k(x-2)$ 与 $x^2+2y^2=8$ 得"
+        },
+        {
+          "type": "math",
+          "tex": "(1+2k^2)x^2-8k^2x+(8k^2-8)=0,"
+        },
+        {
+          "type": "p",
+          "text": "韦达定理给出 $x_1+x_2=\\dfrac{8k^2}{1+2k^2}$，$x_1x_2=\\dfrac{8k^2-8}{1+2k^2}$，从而"
+        },
+        {
+          "type": "math",
+          "tex": "(x_1+2)(x_2+2)=x_1x_2+2(x_1+x_2)+4=\\dfrac{(8k^2-8)+16k^2+4(1+2k^2)}{1+2k^2}=\\dfrac{4(8k^2-1)}{1+2k^2}."
+        },
+        {
+          "type": "p",
+          "text": "代入 $|(x_1+2)(x_2+2)|=4$ 得 $|8k^2-1|=1+2k^2$："
+        },
+        {
+          "type": "p",
+          "text": "• $8k^2-1=1+2k^2\\implies 6k^2=2\\implies k=\\pm\\dfrac{\\sqrt{3}}{3}$；• $8k^2-1=-(1+2k^2)\\implies k=0$（退化舍去）。"
+        },
+        {
+          "type": "p",
+          "text": "检验：$k=\\pm\\dfrac{\\sqrt{3}}{3}$ 时，$(x_1+2)(x_2+2)=4\\neq 0$ 自动保证 $x_1,x_2\\neq -2$ 且焦点弦必与椭圆有两交点。综上，存在直线 $l$，方程为 $x-\\sqrt{3}y-2=0$ 或 $x+\\sqrt{3}y-2=0$。"
+        }
+      ]
+    },
+    "q21": {
+      "topics": [
+        "递推数列新定义（重复项性质 P）",
+        "反证法与数学归纳法",
+        "值域逐步扩张与总体求和"
+      ],
+      "knowledge": [
+        "第（2）问用反证法：若全数列没有重复项（都不具性质 $P$），归纳说明每一步只能选最大的前项 $a_{n-1}+d$（否则会撞上已出现过的项），于是全数列必为等差数列，与题设矛盾；",
+        "第（3）问归一化结构：先排除 $d=0$，再令 $b_n=\\dfrac{a_n-a}{d}$，则 $b_1=0$ 且每项等于前面某项加 $1$。若前 $k$ 项取遍 $\\{0,1,\\dots,m\\}$，则下一项要么重复已有值（具有性质 $P$），要么等于新整数 $m+1$（不具性质 $P$）；因此无论 $3$ 个具有性质 $P$ 的项在何处，其余 $97$ 项必恰为 $a,a+d,\\dots,a+96d$。"
+      ],
+      "idea": "将递推 $a_n=a_i+d$ 视作从 $a_1=a$（第 $0$ 层）出发，每步选取已到达的某一层再上移 $1$ 层：每出现一个**不重复的新项**，都只能依次达到下一个新高度；$100$ 项中恰有 $3$ 项与前项重复（其和为 $c$），其余 $97$ 项必恰好无重复地取遍第 $0$ 层至第 $96$ 层，用等差数列求和再加上 $c$ 即得结果。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）树状穷举求 $a_4$ 的所有可能值"
+        },
+        {
+          "type": "p",
+          "text": "由 $a_1=1,d=2$ 得 $a_2=a_1+2=3$。接着 $a_3\\in\\{a_1+2,a_2+2\\}=\\{3,5\\}$："
+        },
+        {
+          "type": "p",
+          "text": "• 若 $a_3=3$，则 $a_4\\in\\{a_1+2,a_2+2,a_3+2\\}=\\{3,5\\}$；• 若 $a_3=5$，则 $a_4\\in\\{3,5,7\\}$。综上，$a_4$ 的所有可能值为 $3,5,7$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）反证法与数学归纳法证明必存在具有性质 $P$ 的项"
+        },
+        {
+          "type": "p",
+          "text": "反证：假设 $\\{a_n\\}$ 中不存在具有性质 $P$ 的项，即对任意 $1\\le j<k\\le 100$ 均有 $a_k\\neq a_j$。用数学归纳法证明 $a_n=a+(n-1)d$（$1\\le n\\le 100$）："
+        },
+        {
+          "type": "p",
+          "text": "• $n=1$ 时 $a_1=a$ 成立；"
+        },
+        {
+          "type": "p",
+          "text": "• 设对 $1\\le j\\le k$ 均有 $a_j=a+(j-1)d$。对 $n=k+1$，存在 $i\\in\\{1,\\dots,k\\}$ 使 $a_{k+1}=a_i+d=a+id$。若 $i\\le k-1$，则 $a_{k+1}=a+id=a_{i+1}$，与前项相等，违反无性质 $P$ 的假设。故只能 $i=k$，即 $a_{k+1}=a+kd$。"
+        },
+        {
+          "type": "p",
+          "text": "由此 $\\{a_n\\}$ 是公差为 $d$ 的等差数列，与题设“不是等差数列”矛盾。故 $\\{a_n\\}$ 中必存在具有性质 $P$ 的项。"
+        },
+        {
+          "type": "step",
+          "title": "（3）归一化为逐层递推的连续整数，求 100 项总和"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-autumn/q21_tikz.svg",
+          "caption": "图 Q21：将 $b_n=\\frac{a_n-a}{d}$ 记为整数层：不具性质 $P$ 的 97 项依次取遍 $0,1,\\dots,96$，与 3 个重复项之和 $c$ 相加即得总和"
+        },
+        {
+          "type": "p",
+          "text": "首先必有 $d\\neq 0$（若 $d=0$，则 $a_2=a_3=\\dots=a_{100}=a$，共 $99$ 项具有性质 $P$，与“恰有 $3$ 项”矛盾）。令 $b_n=\\dfrac{a_n-a}{d}$，则 $b_1=0$，且每步 $b_n=b_i+1$（$1\\le i\\le n-1$），同时 $a_k$ 具有性质 $P$ 当且仅当 $b_k$ 在前 $k-1$ 项中已经出现过。"
+        },
+        {
+          "type": "p",
+          "text": "记前 $k$ 项出现过的不同数值集合为 $V_k$。用数学归纳法可证 $V_k$ 恒为从 $0$ 开始的连续整数集 $\\{0,1,\\dots,m\\}$：因为 $V_1=\\{0\\}$；若 $V_k=\\{0,1,\\dots,m\\}$，则 $b_{k+1}=b_i+1\\in\\{1,2,\\dots,m+1\\}$——若 $b_{k+1}\\in V_k$（具有性质 $P$），则 $V_{k+1}=V_k$ 不变；若 $b_{k+1}\\notin V_k$（不具有性质 $P$），则 $b_{k+1}$ **只能等于 $m+1$**，使 $V_{k+1}=\\{0,1,\\dots,m+1\\}$。"
+        },
+        {
+          "type": "p",
+          "text": "因此，在全部 $100$ 项中，恰有 $100-3=97$ 项不具有性质 $P$，它们的 $b_n$ 值恰好无重复地取遍 $0,1,2,\\dots,96$，对应的 $a_n$ 值恰为 $a,a+d,a+2d,\\dots,a+96d$。"
+        },
+        {
+          "type": "p",
+          "text": "将这 $97$ 项的和与其余 $3$ 个具有性质 $P$ 的项之和 $c$ 相加："
+        },
+        {
+          "type": "math",
+          "tex": "\\sum_{n=1}^{100}a_n=\\sum_{j=0}^{96}(a+jd)+c=97a+\\dfrac{96\\times 97}{2}d+c=97a+4656d+c."
+        }
+      ]
+    }
+  }
+}

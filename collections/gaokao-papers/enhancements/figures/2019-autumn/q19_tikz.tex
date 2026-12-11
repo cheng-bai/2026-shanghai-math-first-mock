@@ -1,0 +1,44 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.095, >=Stealth, font=\small]
+  % Exact coordinates (km): D(0,0), B(0, 39.2)
+  % C is at N 22 E from D, dist DC = 39.2*sin(68)=36.346 => C = (36.346*sin(22), 36.346*cos(22)) = (13.615, 33.700)
+  % Check BC: (13.615, -5.500), length = 14.685 = 39.2*cos(68) EXACT!
+  % Quarter circle arc BC: center M on far side of BC? Wait: center O_c such that O_cB = O_cC = r = 10.384, convex away from D:
+  % Midpoint of BC is (6.808, 36.450), unit normal away from D is (0.3746, 0.9272)? Wait: vector BC=(13.615,-5.5), normal away from D is (+5.5, +13.615)/14.685 = (0.3746, 0.9272).
+  % Center O_c = mid - r/sqrt(2) * normal = (6.808 - 2.75, 36.450 - 6.808) = (4.058, 29.642) -> check dist to B(0,39.2) = sqrt(4.058^2+9.558^2)=10.384!
+  % Angles from O_c to B and C: to B is atan2(9.558, -4.058) = 113 deg; to C is atan2(4.058, 9.558) = 23 deg!
+  % Point A: N 58 W from D, dist DA by sine rule: DA = 40*sin(65.789)/sin(58) = 43.014 => A = (-43.014*sin(58), 43.014*cos(58)) = (-36.478, 22.794)
+  % Foot H on AB: angle BDH = 90 - 65.789 = 24.211 deg W of N, DH = 35.752 => H = (-35.752*sin(24.211), 35.752*cos(24.211)) = (-14.662, 32.608)
+  \coordinate (D) at (0,0);
+  \coordinate (B) at (0,39.2);
+  \coordinate (C) at (13.615,33.700);
+  \coordinate (A) at (-36.478,22.794);
+  \coordinate (H) at (-14.662,32.608);
+  % Coastline AB + quarter-circle arc BC
+  \draw[very thick, accent] (A) -- (B);
+  \draw[very thick, accent] (B) arc[start angle=113, end angle=23, radius=10.384];
+  % Triangle edges & bridge DH
+  \draw[dashed, muted] (D) -- (A);
+  \draw[thick, ink] (D) -- (B) node[midway, right, ink, font=\footnotesize] {$39.2$};
+  \draw[thick, ink] (D) -- (C) node[midway, below right, ink, font=\footnotesize] {$DC\approx 36.35$};
+  \draw[dashed, muted] (B) -- (C);
+  \draw[very thick, cinnabar] (D) -- (H) node[pos=0.68, left, cinnabar, font=\footnotesize\bfseries] {$DH\approx 35.75$};
+  \fill[ink] (D) circle (20pt) node[below, ink] {$D$};
+  \fill[accent] (A) circle (20pt) node[left, accent] {$A$};
+  \fill[accent] (B) circle (20pt) node[above, accent] {$B$};
+  \fill[accent] (C) circle (20pt) node[right, accent] {$C$};
+  \fill[cinnabar] (H) circle (22pt) node[above left, cinnabar] {$H$};
+  \node[above, accent, font=\footnotesize] at (11,40.5) {$\widehat{BC}$};
+\end{tikzpicture}
+\end{document}

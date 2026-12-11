@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.18, >=Stealth, font=\small]
+  % Axes
+  \draw[->, muted] (-3.1,0) -- (3.3,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.4) -- (0,2.5) node[above, ink] {$y$};
+  % Asymptotes
+  \draw[dotted, muted] (-2.3,-2.3) -- (2.3,2.3);
+  \draw[dotted, muted] (-2.3,2.3) -- (2.3,-2.3);
+  % Horizontal boundary y = -1
+  \draw[dashed, muted] (-2.8,-1) -- (2.8,-1) node[right, muted, font=\footnotesize] {$y=-1$};
+  % Removed parts of hyperbola x^2 - y^2 = 1 (dashed)
+  \draw[dashed, muted, samples=50, domain=-2.2:-1.0] plot ({sqrt(1+\x*\x)}, {\x});
+  \draw[dashed, muted, samples=50, domain=-1.0:2.2] plot ({-sqrt(1+\x*\x)}, {\x});
+  % Kept Omega parts (solid thick accent)
+  \draw[very thick, accent, samples=70, domain=-1.0:2.2] plot ({sqrt(1+\x*\x)}, {\x});
+  \draw[very thick, accent, samples=50, domain=-2.2:-1.0] plot ({-sqrt(1+\x*\x)}, {\x});
+  % Focus F2(sqrt(2), 0)
+  \fill[cinnabar] (1.414,0) circle (2.3pt) node[below right=2pt, cinnabar, font=\footnotesize] {$F_2(\sqrt{2},0)$};
+  % Critical boundary point M0(-sqrt(2), -1)
+  \fill[accent] (-1.414,-1) circle (2pt) node[above left, accent, font=\footnotesize] {$M_0(-\sqrt{2},-1)$};
+  % Sample line l (t=0.55 => k=1/0.55=1.818) through F2: intersects right branch at P(Q1), Q(Q4)
+  \draw[thick, cinnabar] (0.55,-1.57) -- (2.45,1.88) node[right, cinnabar, font=\footnotesize] {直线 $l$};
+  % Sample line m (s=0.55) through F2: intersects left branch (Q3) and right branch (Q4)
+  \draw[thick, ink] (-2.4,-2.10) -- (2.25,0.46) node[right, ink, font=\footnotesize] {直线 $m$};
+  % Critical line F2-M0 (s = 1/(2sqrt(2)))
+  \draw[dashed, accent] (-2.2,-1.28) -- (1.414,0);
+  \node[right, accent, font=\footnotesize] (Q0lbl) at (2.05,-1.52) {$Q_0(\sqrt{2},-1)$};
+  \draw[->, thin, accent] (Q0lbl.west) -- (1.48,-1.04);
+  \fill[accent] (1.414,-1) circle (1.8pt);
+  \node[below left, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

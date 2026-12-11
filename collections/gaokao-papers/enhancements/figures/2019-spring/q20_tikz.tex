@@ -1,0 +1,39 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.88, >=Stealth, font=\small]
+  % Parabola y^2 = 4x, F(1,0), directrix x=-1
+  % P1(-1, 2.4), P2(-1, 0.4), P3(-1, -1.6) (P2 is midpoint!)
+  \draw[->, muted] (-1.8,0) -- (3.2,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.4) -- (0,3.0) node[above, ink] {$y$};
+  \draw[thick, dashed, accent] (-1,-2.3) -- (-1,2.85) node[above left, accent, font=\footnotesize] {准线 $x=-1$};
+  \draw[very thick, accent, samples=80, domain=-2.2:2.8] plot ({0.25*\x*\x}, {\x});
+  \coordinate (F) at (1,0);
+  \coordinate (P1) at (-1,2.4);
+  \coordinate (P2) at (-1,0.4);
+  \coordinate (P3) at (-1,-1.6);
+  % Intersections Q_i on y^2=4x: u_i = 2/(sqrt(s^2+4)+2)
+  % s=2.4 => sqrt(9.76)=3.124 => u1=0.3903 => Q1(0.219, 0.937)
+  % s=0.4 => sqrt(4.16)=2.040 => u2=0.4951 => Q2(0.010, 0.198)
+  % s=-1.6 => sqrt(6.56)=2.561 => u3=0.4385 => Q3(0.123, -0.702)
+  \draw[thick, cinnabar] (F) -- (P1);
+  \draw[thick, ink, dashed] (F) -- (P2);
+  \draw[thick, cinnabar] (F) -- (P3);
+  \fill[ink] (F) circle (2.2pt) node[below right, ink, font=\footnotesize] {$F(1,0)$};
+  \fill[cinnabar] (P1) circle (2.2pt) node[left, cinnabar, font=\footnotesize] {$P_1$};
+  \fill[ink] (P2) circle (2.2pt) node[left, ink, font=\footnotesize] {$P_2$（中点）};
+  \fill[cinnabar] (P3) circle (2.2pt) node[left, cinnabar, font=\footnotesize] {$P_3$};
+  \fill[accent] (0.219,0.937) circle (2pt) node[right, xshift=3pt, accent, font=\scriptsize] {$Q_1$};
+  \fill[accent] (0.123,-0.702) circle (2pt) node[below right, accent, font=\scriptsize] {$Q_3$};
+  \node[right, cinnabar, font=\footnotesize] at (1.1,1.6) {$|FP_1|+|FP_3|>2|FP_2|$};
+\end{tikzpicture}
+\end{document}

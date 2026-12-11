@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
+  \draw[->, muted] (-1.35,0) -- (1.65,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.35) -- (0,1.55) node[above, ink] {$y$};
+  % Unit circle and midpoint circle radius sqrt(3)/2 = 0.866
+  \draw[thick, accent] (0,0) circle (1);
+  \draw[dashed, muted] (0,0) circle (0.866);
+  % Line l: x + y = 1
+  \draw[very thick, cinnabar] (-0.35,1.35) -- (1.35,-0.35) node[below right, cinnabar, font=\footnotesize] {$l:x+y=1$};
+  % Optimal u1 (angle -105 deg), u2 (angle -165 deg), midpoint M (angle -135 deg, r=0.866)
+  \coordinate (P1) at (-105:1);
+  \coordinate (P2) at (-165:1);
+  \coordinate (M) at (-135:0.866);
+  \coordinate (H) at (0.5,0.5);
+  \draw[thick, ink, ->] (0,0) -- (P1);
+  \draw[thick, ink, ->] (0,0) -- (P2);
+  \draw[thick, cinnabar, dashed] (M) -- (H);
+  \fill[ink] (P1) circle (1.6pt) node[below, ink, font=\footnotesize] {$P_1$};
+  \fill[ink] (P2) circle (1.6pt) node[left, ink, font=\footnotesize] {$P_2$};
+  \fill[cinnabar] (M) circle (1.8pt) node[above, xshift=1pt, yshift=3pt, cinnabar, font=\footnotesize] {$M$};
+  \fill[cinnabar] (H) circle (1.5pt);
+  \node[above right, cinnabar, font=\footnotesize] at (0.68,0.72) {$2|MH|=\sqrt{3}+\sqrt{2}$};
+\end{tikzpicture}
+\end{document}

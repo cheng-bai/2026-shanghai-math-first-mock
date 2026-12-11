@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % Left: Ellipse with M(sqrt(a^2+1), 0)
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (0.6,1.95) {① 任意椭圆均成立（取 $M(\sqrt{a^2+1},0)$）};
+    \draw[->, muted] (-2.1,0) -- (3.1,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-1.45) -- (0,1.45) node[above, ink] {$y$};
+    \draw[very thick, accent] (0,0) ellipse (1.6 and 1.0);
+    \coordinate (M) at (2.15,0);
+    \fill[cinnabar] (M) circle (2.3pt) node[below right, cinnabar, font=\footnotesize] {$M$};
+    \fill[accent] (1.6,0) circle (2pt);
+    \fill[accent] (-1.6,0) circle (2pt);
+    \draw[thick, cinnabar, <->] (1.6,0.22) -- (2.15,0.22) node[midway, above, cinnabar, font=\scriptsize] {$r_{\min}$};
+    \draw[thick, ink, <->] (-1.6,-1.25) -- (2.15,-1.25) node[midway, below, ink, font=\scriptsize] {$r_{\max}\ (r_{\min}r_{\max}=1)$};
+  \end{scope}
+
+  % Right: Hyperbola unbounded => false
+  \begin{scope}[xshift=6.5cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (0.1,1.95) {② 双曲线无界（不存在 $M$）};
+    \draw[->, muted] (-2.2,0) -- (2.3,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-1.45) -- (0,1.45) node[above, ink] {$y$};
+    \draw[very thick, accent, samples=50, domain=-1.2:1.2] plot ({0.8*sqrt(1+\x*\x)}, {\x});
+    \draw[very thick, accent, samples=50, domain=-1.2:1.2] plot ({-0.8*sqrt(1+\x*\x)}, {\x});
+    \fill[cinnabar] (0,0.35) circle (2.2pt) node[above left, cinnabar, font=\footnotesize] {$M$};
+    \draw[dashed, muted] (0,0.35) -- (0.85,0.35) node[pos=0.50, below, muted, font=\tiny] {$d>0$};
+    \draw[thick, cinnabar, ->] (0,0.35) -- (1.42,1.15) node[right, cinnabar, font=\scriptsize] {$|PM|>\frac{1}{d}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

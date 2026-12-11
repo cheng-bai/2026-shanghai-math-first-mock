@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.08, >=Stealth, font=\small]
+  \draw[->, muted] (-3.2,0) -- (3.3,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.35) -- (0,2.45) node[above, ink] {$y$};
+  % Hyperbola x^2 - y^2/0.9 = 1
+  \draw[very thick, accent, samples=70, domain=-2.15:2.15] plot ({sqrt(1+\x*\x/0.9)}, {\x});
+  \draw[very thick, accent, samples=70, domain=-2.15:2.15] plot ({-sqrt(1+\x*\x/0.9)}, {\x});
+  % Exact points on x^2 - y^2/0.9 = 1 with l: x = 0.15y - 2
+  \coordinate (M) at (-2,0);
+  \coordinate (A1) at (-1,0);
+  \coordinate (A2) at (1,0);
+  \coordinate (P) at (-1.789,1.407);
+  \coordinate (Q) at (-2.294,-1.958);
+  \coordinate (R) at (2.294,1.958);
+  % Line l through P, M, Q
+  \draw[thick, cinnabar] (-2.36,-2.35) -- (-1.68,2.15) node[above, cinnabar, font=\footnotesize] {$l:x=my-2$};
+  % Origin symmetry Q -- O -- R
+  \draw[dashed, muted] (Q) -- (R);
+  % Vectors A1R and A2P
+  \draw[thick, ink, ->] (A1) -- (R);
+  \draw[thick, ink, ->] (A2) -- (P);
+  \fill[cinnabar] (M) circle (2.2pt) node[below left, cinnabar, font=\footnotesize] {$M(-2,0)$};
+  \fill[ink] (A1) circle (2.1pt) node[below right, ink, font=\footnotesize] {$A_1$};
+  \fill[ink] (A2) circle (2.1pt) node[below right, ink, font=\footnotesize] {$A_2$};
+  \fill[cinnabar] (P) circle (2.2pt) node[left, xshift=-3pt, cinnabar, font=\footnotesize] {$P$};
+  \fill[cinnabar] (Q) circle (2.2pt) node[left, cinnabar, font=\footnotesize] {$Q$};
+  \fill[accent] (R) circle (2.2pt) node[right, accent, font=\footnotesize] {$R(-x_2,-y_2)$};
+  \node[below right, xshift=1pt, yshift=-1pt, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

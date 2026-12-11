@@ -1,0 +1,51 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.32, >=Stealth, font=\small]
+  % Isometric cube [0,10]^3: map (x,y,z) -> (y - 0.45*x, z - 0.35*x)
+  % Wait: let's put A(0,0,0), B(10,0,0) to front-left, D(0,10,0) to right, A1(0,0,10) up!
+  % Projection: X = y - 0.42*x, Y = z - 0.32*x
+  \coordinate (A) at (0,0);
+  \coordinate (D) at (10,0);
+  \coordinate (B) at (-4.2,-3.2);
+  \coordinate (C) at (5.8,-3.2);
+  \coordinate (A1) at (0,10);
+  \coordinate (D1) at (10,10);
+  \coordinate (B1) at (-4.2,6.8);
+  \coordinate (C1) at (5.8,6.8);
+  % P(0,2,7) -> (2, 7)
+  % Q(7,9,0) -> (9 - 2.94, 0 - 2.24) = (6.06, -2.24)
+  \coordinate (P) at (2,7);
+  \coordinate (Q) at (6.06,-2.24);
+  % Shade bottom face ABCD
+  \fill[softfill, opacity=0.7] (A) -- (B) -- (C) -- (D) -- cycle;
+  % Hidden edges
+  \draw[dashed, muted] (A) -- (B);
+  \draw[dashed, muted] (A) -- (D);
+  \draw[dashed, muted] (A) -- (A1);
+  % Visible edges
+  \draw[thick, ink] (B) -- (C) -- (D) -- (D1) -- (C1) -- (B1) -- (B);
+  \draw[thick, ink] (A1) -- (B1);
+  \draw[thick, ink] (A1) -- (D1);
+  \draw[thick, ink] (C) -- (C1);
+  % Body diagonal A1C and parallel segment PQ
+  \draw[thick, dashed, accent] (A1) -- (C);
+  \draw[very thick, cinnabar, ->] (P) -- (Q);
+  \fill[cinnabar] (P) circle (9pt) node[above right, cinnabar, font=\footnotesize] {$P(0,2,7)$};
+  \fill[cinnabar] (Q) circle (9pt) node[below right, xshift=4pt, yshift=-4pt, cinnabar, font=\footnotesize] {$Q(7,9,0)\in ABCD$};
+  \node[above left, ink, font=\footnotesize] at (A1) {$A_1$};
+  \node[below, ink, font=\footnotesize] at (C) {$C$};
+  \node[below left, ink, font=\footnotesize] at (B) {$B$};
+  \node[right, ink, font=\footnotesize] at (D) {$D$};
+  \node[above right, ink, font=\footnotesize] at (D1) {$D_1$};
+\end{tikzpicture}
+\end{document}

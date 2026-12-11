@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.72, >=Stealth, font=\small]
+  \draw[->, muted] (-0.3,0) -- (8.8,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.0) -- (0,4.5) node[above, ink] {$y$};
+  % Asymptotes at x=2, 4, 6, 8
+  \foreach \A in {2,4,6,8}{
+    \draw[dashed, muted] (\A,-1.8) -- (\A,4.2);
+    \node[below right, muted, font=\footnotesize] at (\A,0) {$\A$};
+  }
+  % Branches of f(x) scaled y by 0.42:
+  % (0,1] ln x; [1,2) ln(2-x)
+  \draw[thick, muted, samples=40, domain=0.04:1] plot (\x, {0.42*ln(\x)});
+  \draw[thick, muted, samples=40, domain=1:1.96] plot (\x, {0.42*ln(2-\x)});
+  % (2,3] -ln(x-2); [3,4) -ln(4-x)
+  \draw[very thick, accent, samples=45, domain=2.01:3] plot (\x, {-0.42*ln(\x-2)});
+  \draw[very thick, accent, samples=45, domain=3:3.99] plot (\x, {-0.42*ln(4-\x)});
+  % (6,7] -ln(x-6); [7,8) -ln(8-x)
+  \draw[very thick, accent, samples=45, domain=6.002:7] plot (\x, {-0.42*ln(\x-6)});
+  \draw[very thick, accent, samples=45, domain=7:7.998] plot (\x, {-0.42*ln(8-\x)});
+  % Line y = x + 1 scaled by 0.42
+  \draw[very thick, cinnabar, domain=0:8.3] plot (\x, {0.42*(\x+1)});
+  \node[above, cinnabar, font=\footnotesize] at (5.0,2.72) {$y=x+1$};
+  % Intersections near 2+, 4-, 6+, 8-
+  \fill[cinnabar] (2.048,1.28) circle (2.6pt) node[below right, cinnabar, font=\scriptsize] {$x_1$};
+  \fill[cinnabar] (3.993,2.10) circle (2.6pt) node[above left, cinnabar, font=\scriptsize] {$x_2$};
+  \fill[cinnabar] (6.001,2.94) circle (2.6pt) node[below right, cinnabar, font=\scriptsize] {$x_3$};
+  \fill[cinnabar] (7.999,3.78) circle (2.6pt) node[above left, cinnabar, font=\scriptsize] {$x_4$};
+\end{tikzpicture}
+\end{document}

@@ -41,3 +41,211 @@
     vertical-align: middle;
   }
 }
+
+/* =========================================================
+   Enhanced medium-hard / hard solution typography & figures
+   Aligned with the warm rice-paper academic palette
+   ========================================================= */
+.enh-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 14px;
+}
+
+.enh-topics-label {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6b6355;
+  margin-right: 2px;
+}
+
+.enh-topic-pill {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #18473c;
+  background: rgba(24, 71, 60, 0.08);
+  border: 1px solid rgba(24, 71, 60, 0.22);
+}
+
+.enh-topic-pill .katex {
+  font-size: 0.96em;
+}
+
+.enh-idea {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 11px 14px 11px 16px;
+  border-left: 3.5px solid #18473c;
+  border-radius: 0 8px 8px 0;
+  background: rgba(24, 71, 60, 0.055);
+}
+
+.enh-badge {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fffdf8;
+  background: #18473c;
+}
+
+.enh-idea p {
+  margin: 2px 0 0 !important;
+  line-height: 1.78;
+}
+
+.enh-knowledge {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid #dfd7c6;
+  border-radius: 8px;
+  background: #faf6ed;
+}
+
+.enh-knowledge-title {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9e3b2e;
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.enh-knowledge ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.enh-knowledge li {
+  margin: 4px 0;
+  line-height: 1.72;
+}
+
+.enh-step {
+  margin: 16px 0 7px !important;
+  padding: 0 0 4px 10px;
+  border-left: 3px solid #9e3b2e;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1f1c18;
+}
+
+.enh-math {
+  margin: 8px 0 10px;
+  overflow-x: auto;
+}
+
+.enh-math .katex-display {
+  margin: 0.35em 0 !important;
+}
+
+.enh-fig {
+  margin: 14px auto 16px;
+  padding: 12px 14px 10px;
+  max-width: 580px;
+  border: 1px solid #dfd7c6;
+  border-radius: 10px;
+  background: #fffdf8;
+  text-align: center;
+}
+
+.enh-fig img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.enh-fig figcaption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #5b5346;
+  text-align: left;
+}
+
+/* Night theme & Board dark mode contrast */
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-topics-label {
+  color: #a8b3ad;
+}
+
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-topic-pill {
+  color: #8ee0c6;
+  background: rgba(142, 224, 198, 0.12);
+  border-color: rgba(142, 224, 198, 0.32);
+}
+
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-idea {
+  border-left-color: #63c5a6;
+  background: rgba(99, 197, 166, 0.1);
+}
+
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-badge {
+  color: #10201b;
+  background: #63c5a6;
+}
+
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-knowledge {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-knowledge-title {
+  color: #f09586;
+}
+
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-step {
+  color: #eef2ef;
+  border-left-color: #f09586;
+}
+
+/* Keep SVG figures on a crisp warm-white matte card in night/dark mode so TikZ strokes stay sharp */
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-fig {
+  background: #faf7f0;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+:is(html[data-site-theme="night"], .sh-board[data-theme="dark"]) .enh-fig figcaption {
+  color: #3d372e;
+}
+
+/* Classroom projection / board mode */
+html[data-site-theme="board"] .enh-step {
+  font-size: 1.04rem;
+}
+
+html[data-site-theme="board"] .enh-fig {
+  max-width: 680px;
+}
+
+/* Print hygiene */
+@media print {
+  .enh-fig,
+  .enh-idea,
+  .enh-knowledge {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .enh-topic-pill {
+    border-color: #666;
+    color: #111;
+    background: transparent;
+  }
+}

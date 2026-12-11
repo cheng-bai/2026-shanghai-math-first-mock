@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.18, >=Stealth, font=\small]
+  % Square [-10,10]^2 with unit circle at center O(0,0)
+  \draw[very thick, ink] (-10,-10) rectangle (10,10);
+  \fill[warmfill] (0,0) circle (1);
+  \draw[very thick, cinnabar] (0,0) circle (1);
+  % Initial t=0: A(-10,-10) -- C(10,10)
+  \draw[dashed, muted] (-10,-10) -- (10,10);
+  % Critical exit t = 4.389: P(-10, -3.417), Q(10, 5.611)
+  \coordinate (P) at (-10,-3.417);
+  \coordinate (Q) at (10,5.611);
+  \draw[very thick, accent] (P) -- (Q);
+  \fill[cinnabar] (P) circle (16pt) node[left, cinnabar, font=\footnotesize] {$P$};
+  \fill[cinnabar] (Q) circle (16pt) node[right, cinnabar, font=\footnotesize] {$Q$};
+  \node[below left, ink, font=\footnotesize] at (-10,-10) {$A$};
+  \node[below right, ink, font=\footnotesize] at (10,-10) {$B$};
+  \node[above right, ink, font=\footnotesize] at (10,10) {$C$};
+  \node[above left, ink, font=\footnotesize] at (-10,10) {$D$};
+  \node[below right, cinnabar, font=\scriptsize] at (0.6,-0.8) {圆 $O(r=1)$};
+  \node[above, accent, font=\footnotesize] at (-2.5,6.2) {临界相切 $t\approx 4.39\text{ s}$};
+\end{tikzpicture}
+\end{document}

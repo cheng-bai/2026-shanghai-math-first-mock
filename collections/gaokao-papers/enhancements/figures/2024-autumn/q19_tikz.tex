@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % 5 bars: totals 139, 191, 179, 43, 28 (scale y by 1/70 -> 1.99, 2.73, 2.56, 0.61, 0.40)
+  % excellent: 5, 44, 42, 3, 1 (scale y by 1/70 -> 0.07, 0.63, 0.60, 0.04, 0.014)
+  % Highlight [1,2) box covering bars 3 and 4
+  \fill[warmfill] (2.6,0) rectangle (5.2,3.1);
+  \draw[dashed, cinnabar] (2.6,0) rectangle (5.2,3.1);
+  \node[above, cinnabar, font=\footnotesize\bfseries] at (3.9,3.1) {$[1,2)$ 组（优秀 $45$，不优秀 $177$）};
+  \draw[->, muted] (-0.2,0) -- (6.9,0) node[right, ink, font=\footnotesize] {时长(h)};
+  \draw[->, muted] (0,0) -- (0,3.25) node[above, ink, font=\footnotesize] {人数};
+  \foreach \i/\Tot/\Exc/\Lbl in {
+    0/139/5/{$[0,0.5)$},
+    1/191/44/{$[0.5,1)$},
+    2/179/42/{$[1,1.5)$},
+    3/43/3/{$[1.5,2)$},
+    4/28/1/{$[2,2.5)$}
+  }{
+    \pgfmathsetmacro{\x}{\i*1.25 + 0.35}
+    \pgfmathsetmacro{\htot}{\Tot/70}
+    \pgfmathsetmacro{\hexc}{\Exc/70}
+    \fill[softfill, draw=accent, thick] (\x,0) rectangle (\x+0.82,\htot);
+    \fill[cinnabar!80] (\x,0) rectangle (\x+0.82,\hexc);
+    \node[above, ink, font=\scriptsize] at (\x+0.41,\htot) {$\Tot$};
+    \node[below, ink, font=\scriptsize] at (\x+0.41,-0.05) {\Lbl};
+  }
+  % Legend
+  \fill[softfill, draw=accent] (4.85,2.62) rectangle (5.15,2.82);
+  \node[right, ink, font=\scriptsize] at (5.2,2.72) {总人数};
+  \fill[cinnabar!80] (4.85,2.08) rectangle (5.15,2.28);
+  \node[right, ink, font=\scriptsize] at (5.2,2.18) {优秀人数};
+\end{tikzpicture}
+\end{document}

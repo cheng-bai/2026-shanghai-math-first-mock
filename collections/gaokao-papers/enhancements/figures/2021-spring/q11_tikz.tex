@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=2.2, >=Stealth, font=\small]
+  % Exact c = sqrt(2)-1 = 0.4142, b = sqrt(1-c^2) = sqrt(2*sqrt(2)-2) = 0.9102, P(c, 2c) = (0.4142, 0.8284)
+  \draw[->, muted] (-1.25,0) -- (1.35,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.1) -- (0,1.25) node[above, ink] {$y$};
+  \draw[very thick, accent] (0,0) ellipse (1.0 and 0.9102);
+  % Parabola y^2 = 4*0.4142*x = 1.6569*x
+  \draw[very thick, ink, samples=70, domain=-1.05:1.15] plot ({(\x*\x)/1.6569}, {\x});
+  % Directrix x = -0.4142
+  \draw[thick, dashed, cinnabar] (-0.4142,-1.05) -- (-0.4142,1.15) node[above left, cinnabar, font=\footnotesize] {准线 $x=1-\sqrt{2}$};
+  % Line F1P: y = x + c
+  \coordinate (F1) at (-0.4142,0);
+  \coordinate (F2) at (0.4142,0);
+  \coordinate (P) at (0.4142,0.8284);
+  \draw[thick, cinnabar] (F1) -- (0.72,1.134);
+  \draw[dashed, muted] (F2) -- (P);
+  \fill[ink] (F1) circle (1.1pt) node[below left, ink, font=\footnotesize] {$F_1$};
+  \fill[ink] (F2) circle (1.1pt) node[below, ink, font=\footnotesize] {$F_2(c,0)$};
+  \fill[cinnabar] (P) circle (1.3pt) node[right, xshift=7pt, yshift=1pt, cinnabar, font=\footnotesize] {$P(c,2c)$};
+  \node[above right, cinnabar, font=\tiny] at (-0.35,0.01) {$45^\circ$};
+\end{tikzpicture}
+\end{document}

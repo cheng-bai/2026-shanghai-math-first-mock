@@ -1,0 +1,54 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.33, >=Stealth, font=\small]
+  % Cylinder cross-section ABCD (scaled 1 unit = 1 cm, A at origin, B at (6.4,0), C at (6.4,16), D at (0,16))
+  % Rotate or keep upright and draw tilted liquid surface GH! Keeping upright makes MN, AD, 30deg crystal clear!
+  \fill[softfill] (0,0) -- (6.4,0) -- (6.4,11.29) -- (0,12.91) -- cycle;
+  \draw[very thick, ink] (0,0) rectangle (6.4,16);
+  \node[below left, ink] at (0,0) {$A$};
+  \node[below right, ink] at (6.4,0) {$B$};
+  \node[above right, ink] at (6.4,16) {$C$};
+  \node[above left, ink] at (0,16) {$D$};
+  % Original liquid line at y=12.1
+  \draw[dashed, muted] (0,12.1) -- (6.4,12.1);
+  % Spout EF: E=(0,3), angle 30 deg left of +y axis, length 13.4 => F=(-6.7, 3 + 11.605)=(-6.7, 14.605)
+  \coordinate (E) at (0,3);
+  \coordinate (F) at (-6.7,14.605);
+  \coordinate (G) at (0,12.91);
+  \coordinate (H) at (6.4,11.29);
+  \coordinate (M) at (3.2,12.1);
+  \coordinate (N) at (0,12.1);
+  \draw[very thick, accent] (E) -- (F);
+  \draw[very thick, cinnabar] (F) -- (H);
+  \node[above right, cinnabar, font=\footnotesize] at (-4.8,14.1) {水平液面};
+  \fill[accent] (E) circle (6pt) node[right, accent] {$E$};
+  \fill[cinnabar] (F) circle (6pt) node[above left, cinnabar] {$F$};
+  \fill[cinnabar] (G) circle (5pt) node[above right=2pt, yshift=3pt, cinnabar] {$G$};
+  \fill[cinnabar] (H) circle (5pt) node[right, cinnabar] {$H$};
+  \fill[ink] (M) circle (5pt) node[below, ink] {$M$};
+  \fill[muted] (N) circle (4.5pt) node[left, muted] {$N$};
+  % Right angle at N
+  \draw[muted] (0.6,12.1) -- (0.6,12.7) -- (0,12.7);
+  % Angle 30 deg at E
+  \draw[accent] (0,6.2) arc[start angle=90, end angle=120, radius=3.2];
+  \node[accent, font=\scriptsize] at (-1.05,7.4) {$30^\circ$};
+  % Angle theta at M
+  \draw[cinnabar] (1.3,12.1) arc[start angle=180, end angle=165.8, radius=1.9];
+  \node[above, cinnabar, font=\footnotesize] at (2.15,12.15) {$\theta$};
+  % Dimensions
+  \node[left, ink, font=\footnotesize] at (-3.6,8.3) {$13.4$};
+  \node[below, muted, font=\footnotesize] at (3.2,0) {$6.4$};
+  \node[right, muted, font=\footnotesize] at (6.4,5.5) {$12.1$};
+  \node[right, muted, font=\footnotesize] at (0.1,1.5) {$3$};
+\end{tikzpicture}
+\end{document}

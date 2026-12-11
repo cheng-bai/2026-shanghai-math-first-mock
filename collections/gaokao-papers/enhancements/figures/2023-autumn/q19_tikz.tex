@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % Left: a=1 => f(x) = (x^2+4x+1)/(x+1), zeros at -2 +- sqrt(3) = -3.732, -0.268, asymptote x=-1
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (-1.5,2.8) {合法例 $a=1$：负半轴 2 个交点};
+    \draw[->, muted] (-4.4,0) -- (1.1,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-2.1) -- (0,2.2) node[above, ink] {$y$};
+    \draw[dashed, muted] (-1,-2.0) -- (-1,2.1);
+    \node[below, muted, font=\scriptsize] at (-1,-2.02) {$x=-1$};
+    \draw[very thick, accent, samples=60, domain=-4.2:-1.42] plot (\x, {0.4*(\x*\x+4*\x+1)/(\x+1)});
+    \draw[very thick, accent, samples=60, domain=-0.62:0.9] plot (\x, {0.4*(\x*\x+4*\x+1)/(\x+1)});
+    \fill[cinnabar] (-3.732,0) circle (2.2pt);
+    \fill[cinnabar] (-0.268,0) circle (2.2pt);
+    \node[below, cinnabar, font=\scriptsize] at (-3.73,0) {$x_1$};
+    \node[above left, xshift=-1pt, yshift=2pt, cinnabar, font=\scriptsize] at (-0.268,0) {$x_2$};
+  \end{scope}
+
+  % Right: a=1/2 => f(x) = x + 2 (x != -1/2), removable hole at (-0.5, 1.5)? Wait: zero of x+1/2 is -0.5! f(x) = (x+1/2)(x+2)/(x+1/2) = x+2 (x != -1/2)!
+  % Wait: at x=-1/2, y = 1.5, NOT 0! Let's check! (x+1/2)(x+2)/(x+1/2) = x+2! So x=-1/2 is NOT on x-axis, the hole is at (-0.5, 1.5), and the ONLY x-intercept is x=-2!
+  \begin{scope}[xshift=6.2cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (-1.1,2.8) {例外 $a=\frac{1}{2}$：约分后仅剩 1 个交点};
+    \draw[->, muted] (-3.3,0) -- (1.1,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-2.1) -- (0,2.2) node[above, ink] {$y$};
+    \draw[very thick, accent] (-3.1,-1.1) -- (0.2,2.2);
+    \fill[cinnabar] (-2,0) circle (2.3pt) node[above left, xshift=-2pt, yshift=2pt, cinnabar, font=\scriptsize] {唯一交点 $(-2,0)$};
+    \draw[fill=white, cinnabar, very thick] (-0.5,1.5) circle (2.6pt);
+    \node[left, cinnabar, font=\scriptsize] at (-0.6,1.55) {空心洞 $x=-\frac{1}{2}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

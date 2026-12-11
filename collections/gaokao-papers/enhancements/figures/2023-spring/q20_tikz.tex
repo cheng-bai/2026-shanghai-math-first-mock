@@ -1,0 +1,39 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.62, >=Stealth, font=\small]
+  % Critical case m=3: Ellipse x^2/9 + y^2/3 = 1 (a=3, b=1.732), Hyperbola y^2/45 - x^2/5 = 1? Wait: scale down!
+  % At m=2.4 (in (sqrt(3), 3]): Ellipse a=2.4, b=1.732; Hyperbola y^2/(5*5.76) - x^2/5 = 1 => vertices at (0, +-5.36) -> draw y scaled by 0.45!
+  % Actually use exact m=2.2 (in (1.732, 3]):
+  % Ellipse x^2/4.84 + y^2/3 = 1; Hyperbola y^2/24.2 - x^2/5 = 1 (vertices at y = +-4.92).
+  % Scale y by 0.45 so hyperbola vertex is at y_draw = +-2.21, ellipse b_draw = 0.78!
+  % Tangent line y = sqrt(3)*x + b with b = sqrt(5*(4.84-3)) = sqrt(9.2) = 3.033!
+  % Scaled line: y_draw = 0.45*(1.732*x + 3.033).
+  \draw[->, muted] (-4.5,0) -- (4.8,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-3.6) -- (0,4.2) node[above, ink] {$y$};
+  % Ellipse (scaled y by 0.45)
+  \fill[softfill, opacity=0.6] (0,0) ellipse (2.2 and 0.78);
+  \draw[very thick, accent] (0,0) ellipse (2.2 and 0.78);
+  \node[below right, accent, font=\footnotesize] at (2.15,-0.25) {椭圆 $\Gamma$};
+  % Hyperbola upper & lower branches (scaled y by 0.45)
+  \draw[very thick, ink, samples=70, domain=-3.8:3.8] plot (\x, {0.45*2.2*sqrt(5+\x*\x)});
+  \draw[very thick, ink, samples=70, domain=-3.8:3.8] plot (\x, {-0.45*2.2*sqrt(5+\x*\x)});
+  \node[right, ink, font=\footnotesize] at (3.6,4.15) {双曲线};
+  % Common secant-tangent line y = sqrt(3)x + 3.033
+  \draw[thick, cinnabar, domain=-3.8:3.6] plot (\x, {0.45*(1.732*\x + 3.033)});
+  \node[above left, cinnabar, font=\footnotesize] at (-1.5,1.25) {$l:y=\sqrt{3}x+b$};
+  % Tangent point on hyperbola: x_T = -sqrt(3)*b/(3-m^2) = -1.732*3.033/(-1.84) = 2.855, y_T = 7.978 -> y_draw = 3.59
+  \fill[cinnabar] (2.855,3.59) circle (3.2pt) node[below right, yshift=-3pt, cinnabar, font=\footnotesize] {切点};
+  % Point P on ellipse: intersection of y=sqrt(3)x+3.033 and x^2/4.84+y^2/3=1 -> around x=-1.9, y=-0.26 -> y_draw=-0.12
+  \fill[accent] (-1.92,-0.13) circle (3.2pt) node[above left, xshift=-2pt, yshift=4pt, accent, font=\footnotesize] {$P\in\Gamma$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.22, >=Stealth, font=\small]
+  % Plot ratio r(n) = 0.16*1.04^n / (1.1 + 0.05*n) for n=0..28; y_draw = (r(n)-0.135)*280 (so 0.18 -> 12.6, 0.145 -> 2.8)
+  \draw[->, muted] (-1,0) -- (30,0) node[right, ink] {季度 $n$};
+  \draw[->, muted] (0,0) -- (0,16.5) node[above, ink] {利润率};
+  % 18% threshold line at y=12.6
+  \draw[thick, dashed, cinnabar] (0,12.6) -- (29,12.6) node[right, cinnabar, font=\footnotesize] {$18\%$};
+  % Curve
+  \draw[very thick, accent, samples=60, domain=0:27.5]
+    plot (\x, {280*(0.16*exp(\x*ln(1.04))/(1.1+0.05*\x) - 0.135)});
+  % Highlight n=24 (17.83% -> y=12.13) and n=25 (18.15% -> y=13.02)
+  \fill[ink] (24,12.13) circle (11pt);
+  \fill[cinnabar] (25,13.02) circle (13pt);
+  \draw[dotted, muted] (25,0) -- (25,13.02);
+  \node[below, cinnabar, font=\footnotesize\bfseries] at (25,-0.5) {$25$};
+  \node[above left, cinnabar, font=\footnotesize] at (24.5,13.3) {$n=25:\ 18.15\%$};
+  \node[below right, ink, font=\footnotesize] at (23.3,10.5) {$n=24:\ 17.83\%$};
+  \foreach \N in {0,5,10,15,20}{
+    \node[below, muted, font=\scriptsize] at (\N,-0.5) {$\N$};
+  }
+\end{tikzpicture}
+\end{document}

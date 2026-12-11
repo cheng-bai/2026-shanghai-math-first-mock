@@ -1,0 +1,52 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.96, >=Stealth, font=\small]
+  % Left panel: even function and symmetric S_f(t)
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (0,2.95) {第(2)问：偶函数的上水平集 $S_f(t)$ 对称};
+    \draw[->, muted] (-2.1,0) -- (2.1,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-0.25) -- (0,2.4) node[above, ink] {$y$};
+    % Symmetric curve y = 0.55 x^2 + 0.35
+    \draw[very thick, accent, samples=70, domain=-1.8:1.8] plot (\x, {0.55*\x*\x + 0.35});
+    % Horizontal cut y = f(t) at t=1.15 -> y=1.077
+    \draw[dashed, cinnabar] (-1.9,1.077) -- (1.9,1.077) node[right, cinnabar, font=\scriptsize] {$f(t)$};
+    \draw[dotted, muted] (-1.15,0) -- (-1.15,1.077);
+    \draw[dotted, muted] (1.15,0) -- (1.15,1.077);
+    % Highlight S_f(t) on x-axis
+    \draw[line width=2.2pt, cinnabar] (-1.9,0) -- (-1.15,0);
+    \draw[line width=2.2pt, cinnabar] (1.15,0) -- (1.9,0);
+    \fill[cinnabar] (-1.15,0) circle (2pt) node[below, ink, font=\footnotesize] {$-t$};
+    \fill[cinnabar] (1.15,0) circle (2pt) node[below, ink, font=\footnotesize] {$t$};
+    \node[below, cinnabar, font=\footnotesize] at (0,-0.52) {$S_f(t)$ 关于原点对称};
+  \end{scope}
+
+  % Right panel: h(x) = e^x / x and valid strip m in [0, e]
+  \begin{scope}[xshift=6.3cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (0.3,2.95) {第(3)问：分离参数 $h(x)=\frac{\mathrm{e}^x}{x}$ 与 $m\in[0,\mathrm{e}]$};
+    % Shaded valid band 0 <= m <= e (scale y by 0.52 so e -> 1.413)
+    \fill[softfill] (-2.1,0) rectangle (2.4,1.413);
+    \draw[->, muted] (-2.2,0) -- (2.5,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-1.0) -- (0,2.45) node[above, ink] {$y$};
+    % h(x) for x>0
+    \draw[very thick, accent, samples=70, domain=0.30:2.25] plot (\x, {0.52*exp(\x)/\x});
+    % h(x) for x<0
+    \draw[very thick, accent, samples=70, domain=-2.1:-0.32] plot (\x, {0.52*exp(\x)/\x});
+    % Horizontal line y = e
+    \draw[dashed, cinnabar] (-2.0,1.413) -- (2.4,1.413) node[right, cinnabar, font=\footnotesize] {$y=\mathrm{e}$};
+    \fill[cinnabar] (1,1.413) circle (2.2pt) node[above, cinnabar, font=\footnotesize] {$(1,\mathrm{e})$};
+    \draw[dotted, muted] (1,0) -- (1,1.413);
+    \node[below, ink, font=\footnotesize] at (1,0) {$1$};
+    \node[accent, font=\footnotesize] at (-1.1,0.72) {$0\le m\le \mathrm{e}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

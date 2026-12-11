@@ -1,0 +1,605 @@
+{
+  "paper": "2026-autumn",
+  "title": "2026 年上海秋考数学真题 · 中难题精修底稿",
+  "questions": {
+    "q10": {
+      "topics": [
+        "平面向量共线定理",
+        "平面向量基本定理",
+        "待定系数法"
+      ],
+      "idea": "两个组合向量都与同一个非零向量 $\\boldsymbol{b}+\\boldsymbol{c}$ 平行，于是把 $\\boldsymbol{a}$ 用 $\\boldsymbol{b},\\boldsymbol{c}$ 表示出来后，再代入第二个平行条件；因为 $\\boldsymbol{b},\\boldsymbol{c}$ 不平行，同一向量在它们下的分解系数唯一，直接比较系数即可求 $k$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由第一组平行，把 $\\boldsymbol{a}$ 写成 $\\boldsymbol{b},\\boldsymbol{c}$ 的线性组合"
+        },
+        {
+          "type": "p",
+          "text": "因为 $\\boldsymbol{a},\\boldsymbol{b},\\boldsymbol{c}$ 两两不平行，所以 $\\boldsymbol{b}+\\boldsymbol{c}\\neq \\boldsymbol{0}$。由 $\\boldsymbol{a}+3\\boldsymbol{b}\\parallel \\boldsymbol{b}+\\boldsymbol{c}$，存在实数 $\\lambda$，使得"
+        },
+        {
+          "type": "math",
+          "tex": "\\boldsymbol{a}+3\\boldsymbol{b}=\\lambda(\\boldsymbol{b}+\\boldsymbol{c}) \\implies \\boldsymbol{a}=(\\lambda-3)\\boldsymbol{b}+\\lambda\\boldsymbol{c}."
+        },
+        {
+          "type": "step",
+          "title": "第二步：代入第二组平行，由系数唯一性求 $k$"
+        },
+        {
+          "type": "p",
+          "text": "将上式代入 $2\\boldsymbol{a}+k\\boldsymbol{c}$，整理得"
+        },
+        {
+          "type": "math",
+          "tex": "2\\boldsymbol{a}+k\\boldsymbol{c}=2(\\lambda-3)\\boldsymbol{b}+(2\\lambda+k)\\boldsymbol{c}."
+        },
+        {
+          "type": "p",
+          "text": "又由 $2\\boldsymbol{a}+k\\boldsymbol{c}\\parallel \\boldsymbol{b}+\\boldsymbol{c}$，存在实数 $\\mu$，使得 $2\\boldsymbol{a}+k\\boldsymbol{c}=\\mu\\boldsymbol{b}+\\mu\\boldsymbol{c}$。因为 $\\boldsymbol{b}$ 与 $\\boldsymbol{c}$ 不共线，由平面向量基本定理知对应系数必须相等："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{cases} 2\\lambda-6=\\mu, \\\\ 2\\lambda+k=\\mu, \\end{cases} \\implies 2\\lambda+k=2\\lambda-6 \\implies k=-6."
+        }
+      ]
+    },
+    "q11": {
+      "topics": [
+        "正弦型函数最值与极值",
+        "相位与周期",
+        "诱导公式"
+      ],
+      "idea": "题干说“当 $v=0$ 或 $v=4$ 时导数为 $0$”，意思是速度降到 $0$ 和升到 $4$ 时恰好停止变化，即 $0$ 和 $4$ 分别是函数的最小值与最大值。先由最值定 $A,B$，再由初始速度 $f(0)=0$ 定初相 $\\varphi$，最后由“第一次从最低到最高用时 $0.1$ 秒”定半个周期 $\\dfrac{T}{2}=0.1$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由极值（最值）定振幅 $A$ 与平衡位置 $B$"
+        },
+        {
+          "type": "p",
+          "text": "对于 $f(t)=A\\sin(\\omega t+\\varphi)+B$（$A>0,\\omega>0$），导数为 $0$ 的位置对应正弦函数的波峰与波谷。因此最小值为 $0$、最大值为 $4$："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{cases} B-A=0, \\\\ B+A=4, \\end{cases} \\implies A=2,\\quad B=2."
+        },
+        {
+          "type": "step",
+          "title": "第二步：由初始速度定初相 $\\varphi$"
+        },
+        {
+          "type": "p",
+          "text": "由初始速度为 $0$ 得 $f(0)=2\\sin\\varphi+2=0$，即 $\\sin\\varphi=-1$。结合 $0\\le \\varphi<2\\pi$，解得 $\\varphi=\\dfrac{3\\pi}{2}$。"
+        },
+        {
+          "type": "step",
+          "title": "第三步：由首次达最大值用时定角频率 $\\omega$"
+        },
+        {
+          "type": "p",
+          "text": "速度从 $t=0$ 时的最小值 $0$ 第一次达到最大值 $4$，正好走过半个周期，对应相位增加 $\\pi$，故"
+        },
+        {
+          "type": "math",
+          "tex": "0.1\\omega=\\pi \\implies \\omega=10\\pi."
+        },
+        {
+          "type": "p",
+          "text": "代回解析式并用诱导公式 $\\sin\\left(\\theta+\\dfrac{3\\pi}{2}\\right)=-\\cos\\theta$ 化简，得"
+        },
+        {
+          "type": "math",
+          "tex": "f(t)=2\\sin\\left(10\\pi t+\\dfrac{3\\pi}{2}\\right)+2=2-2\\cos(10\\pi t)."
+        }
+      ]
+    },
+    "q12": {
+      "topics": [
+        "椭圆的几何性质（顶点与焦点）",
+        "对称性排除法",
+        "离心率计算"
+      ],
+      "idea": "三边长 $3,\\sqrt{14},5$ 互不相等，说明所选三点不可能关于 $x$ 轴或 $y$ 轴对称（否则必出现等腰三角形）。在椭圆的 4 个顶点和 2 个焦点共 6 个点中，排除对称组合与共线三点后，唯一构型就是「1 个长轴顶点 + 1 个短轴顶点 + 1 个异侧焦点」。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：用“三边不等”排除对称取法，锁定唯一三点构型"
+        },
+        {
+          "type": "p",
+          "text": "设椭圆的长半轴长、短半轴长、半焦距分别为 $a,b,c$，满足 $a^2=b^2+c^2$。椭圆的 $6$ 个候选点中，$4$ 个在 $x$ 轴上（$\\pm a, \\pm c$），$2$ 个在 $y$ 轴上（$\\pm b$）。"
+        },
+        {
+          "type": "p",
+          "text": "① 若 $3$ 点都在 $x$ 轴上，则三点共线，构不成三角形；② 若取了关于 $x$ 轴对称的两个短轴顶点 $(0,\\pm b)$，或关于 $y$ 轴对称的一对长轴顶点/焦点，则 $\\triangle ABC$ 必为等腰三角形，与三边 $3,\\sqrt{14},5$ 互不相等矛盾。因此必取 $1$ 个短轴顶点、$1$ 个长轴顶点和 $1$ 个焦点。"
+        },
+        {
+          "type": "p",
+          "text": "再看长轴顶点与焦点在同侧还是异侧：若同侧，三边为 $a$、$\\sqrt{a^2+b^2}$、$a-c$，最大边是 $\\sqrt{a^2+b^2}$，次大边是 $a$，则需 $\\sqrt{a^2+b^2}=5$ 且 $a=\\sqrt{14}$，此时 $b^2=11$、$c=\\sqrt{3}$，第三边 $a-c=\\sqrt{14}-\\sqrt{3}\\neq 3$，舍去。故必为**异侧焦点**。"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-autumn/q12_tikz.svg",
+          "caption": "图 Q12：唯一满足三边互不相等的构型——异侧焦点 $A(-c,0)$、短轴顶点 $B(0,b)$ 与长轴顶点 $C(a,0)$"
+        },
+        {
+          "type": "step",
+          "title": "第二步：对照三边长度，求出 $a,b,c$ 与离心率"
+        },
+        {
+          "type": "p",
+          "text": "如图，取 $A(-c,0),B(0,b),C(a,0)$，三边长度分别为："
+        },
+        {
+          "type": "math",
+          "tex": "AB=\\sqrt{b^2+c^2}=a,\\qquad BC=\\sqrt{a^2+b^2},\\qquad AC=a+c."
+        },
+        {
+          "type": "p",
+          "text": "因为 $a < \\sqrt{a^2+b^2}$ 且 $a < a+c$，故最短边必为 $a=3$。若 $a+c=5$，则 $c=2$，此时 $b^2=a^2-c^2=9-4=5$，验证第三边 $\\sqrt{a^2+b^2}=\\sqrt{9+5}=\\sqrt{14}$，恰好与题设完全吻合（若反过来令 $a+c=\\sqrt{14}$，则 $c=\\sqrt{14}-3$，$b^2=9-(\\sqrt{14}-3)^2<9$，导致 $\\sqrt{a^2+b^2}<\\sqrt{18}<5$ 矛盾）。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$a=3,c=2$，该椭圆的离心率为 $e=\\dfrac{c}{a}=\\dfrac{2}{3}$。"
+        }
+      ]
+    },
+    "q15": {
+      "topics": [
+        "复数的实部与虚部",
+        "共轭复数",
+        "充要条件与逻辑等价"
+      ],
+      "idea": "条件“$z-w$ 或 $z-\\overline{w}$ 为实数”等价于两复数的虚部相等或互为相反数（几何上位于同一水平线或关于实轴对称）。将 $w-\\mathrm{i}$ 与 $z+\\mathrm{i}$ 的虚部（$v-1$ 与 $y+1$）代入同一规则，即可判断充要关系。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：把“伴随”翻译成虚部关系"
+        },
+        {
+          "type": "p",
+          "text": "设 $z=x+y\\mathrm{i},\\ w=u+v\\mathrm{i}$（$x,y,u,v\\in\\mathbb{R}$），其中 $y=\\mathrm{Im}\\,z,\\ v=\\mathrm{Im}\\,w$。"
+        },
+        {
+          "type": "p",
+          "text": "两复数差为实数等价于虚部相等。因为 $\\overline{w}=u-v\\mathrm{i}$，所以“$z$ 与 $w$ 伴随”等价于"
+        },
+        {
+          "type": "math",
+          "tex": "y-v=0 \\quad\\text{或}\\quad y+v=0,\\qquad \\text{即}\\quad y=v \\text{ 或 } y=-v."
+        },
+        {
+          "type": "step",
+          "title": "第二步：翻译 $w-\\mathrm{i}$ 与 $z+\\mathrm{i}$ 伴随的条件，并结合前提化简"
+        },
+        {
+          "type": "p",
+          "text": "由于 $w-\\mathrm{i}=u+(v-1)\\mathrm{i}$，$z+\\mathrm{i}=x+(y+1)\\mathrm{i}$，它们伴随等价于虚部相等或互为相反数："
+        },
+        {
+          "type": "math",
+          "tex": "(v-1)-(y+1)=0 \\iff v-y=2,\\qquad \\text{或}\\qquad (v-1)+(y+1)=0 \\iff v+y=0."
+        },
+        {
+          "type": "p",
+          "text": "在已知前提“$y=v$ 或 $y=-v$”下验证这两个分支："
+        },
+        {
+          "type": "p",
+          "text": "• 若 $v+y=0$，则直接满足第二个分支，从而 $w-\\mathrm{i}$ 与 $z+\\mathrm{i}$ 伴随（充分性成立）。"
+        },
+        {
+          "type": "p",
+          "text": "• 反之，若 $w-\\mathrm{i}$ 与 $z+\\mathrm{i}$ 伴随：当满足 $v+y=0$ 时结论直接成立；当满足 $v-y=2$ 时，不可能有 $y=v$（否则 $0=2$ 矛盾），故只能是前提的另一支 $y=-v$，依然得到 $v+y=0$（必要性成立）。"
+        },
+        {
+          "type": "p",
+          "text": "综上，所求充要条件为 $y+v=0$，即 $\\mathrm{Im}\\,z+\\mathrm{Im}\\,w=0$，故选 **C**。"
+        }
+      ]
+    },
+    "q16": {
+      "topics": [
+        "空间直角坐标系与卦限",
+        "空间旋转轨迹圆",
+        "平面与球面交线及相切判定"
+      ],
+      "idea": "点 $C$ 绕体对角线 $AC_1$ 旋转时，保持两个不变量：始终位于过 $C$ 且垂直于 $AC_1$ 的平面 $x+y+z=2$ 内，且到原点 $A$ 的距离恒为 $AC=\\sqrt{2}$。联立轨迹圆与三个坐标平面，可见该圆与三个坐标平面各恰相切于一点而不穿过平面，故始终留在第一卦限内。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：建系并写出旋转轨迹圆的两个不变量方程"
+        },
+        {
+          "type": "p",
+          "text": "设正方体棱长为 $1$，以 $A$ 为原点，使棱 $AB,AD,AA_1$ 分别在 $x,y,z$ 轴正半轴上，则 $C(1,1,0)$，$C_1(1,1,1)$，旋转轴 $AC_1$ 的方向向量为 $(1,1,1)$。"
+        },
+        {
+          "type": "p",
+          "text": "设 $H(t,t,t)$ 为 $C$ 在 $AC_1$ 上的垂足。由 $\\overrightarrow{HC}=(1-t,1-t,-t)\\perp (1,1,1)$，得 $(1-t)+(1-t)-t=0\\implies t=\\dfrac{2}{3}$，即圆心为 $H\\left(\\dfrac{2}{3},\\dfrac{2}{3},\\dfrac{2}{3}\\right)$。"
+        },
+        {
+          "type": "p",
+          "text": "设旋转后动点为 $C'(x,y,z)$，则它同时满足：① 在过 $C(1,1,0)$ 且法向量为 $(1,1,1)$ 的平面内；② 到轴上定点 $A(0,0,0)$ 的距离不变："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{cases} x+y+z=2, \\\\ x^2+y^2+z^2=2. \\end{cases}"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-autumn/q16_tikz.svg",
+          "caption": "图 Q16：轨迹圆以 $H(\\tfrac{2}{3},\\tfrac{2}{3},\\tfrac{2}{3})$ 为圆心，与三个坐标平面分别相切于 $(1,1,0),(0,1,1),(1,0,1)$"
+        },
+        {
+          "type": "step",
+          "title": "第二步：判定轨迹圆是否穿过三个坐标平面（几何切点法）"
+        },
+        {
+          "type": "p",
+          "text": "求轨迹圆与平面 $z=0$ 的交点：将 $z=0$ 代入方程组，得 $x+y=2$ 且 $x^2+y^2=2$。利用 $(x+y)^2-(x^2+y^2)=2xy$，得 $xy=1$，从而 $(x-1)^2=0$，仅有唯一解 $x=y=1$，即交点只有 $C(1,1,0)$ 一点。"
+        },
+        {
+          "type": "p",
+          "text": "交点唯一说明平面 $z=0$ 与轨迹圆**相切**，圆不会穿过 $z=0$ 进入 $z<0$ 的区域。由 $x,y,z$ 对称性，平面 $x=0$ 与 $y=0$ 也分别仅在 $(0,1,1)$ 和 $(1,0,1)$ 处与轨迹圆相切。"
+        },
+        {
+          "type": "step",
+          "title": "第三步：确认圆在第一卦限内（并附代数反证复核）"
+        },
+        {
+          "type": "p",
+          "text": "圆心 $H\\left(\\dfrac{2}{3},\\dfrac{2}{3},\\dfrac{2}{3}\\right)$ 三个坐标均为正，且旋转半周时的对称点 $2H-C=\\left(\\dfrac{1}{3},\\dfrac{1}{3},\\dfrac{4}{3}\\right)$ 严格落在第一卦限内部。因此除三个切点落在坐标平面上外，整条轨迹圆全在第一卦限内，只经过 $1$ 个卦限，故选 **A**。"
+        },
+        {
+          "type": "p",
+          "text": "（代数复核：若 $x<0$，则 $y+z=2-x>2$，由均值不等式 $y^2+z^2\\ge \\dfrac{(y+z)^2}{2}$ 得 $x^2+y^2+z^2\\ge x^2+\\dfrac{(2-x)^2}{2}>0+2=2$，与 $x^2+y^2+z^2=2$ 矛盾，故必有 $x,y,z\\ge 0$。）"
+        }
+      ]
+    },
+    "q19": {
+      "topics": [
+        "含参一元二次不等式分类讨论",
+        "导数的几何意义（切线与法线）",
+        "三次函数极值与零点判定"
+      ],
+      "knowledge": [
+        "第（1）问移项消去 $\\dfrac{1}{x^2}$ 时，必须保留原不等式定义域 $x\\neq 0$；",
+        "第（2）问由 $f'(0)=a$ 得过 $(0,3)$ 的切线 $l_1$ 与垂直线 $l_2$，再将“在第一象限无公共点”转化为两个三次多项式在 $(0,+\\infty)$ 上无正根；",
+        "两个方程结构完全相同，只需把 $l_1$ 的斜率 $a$ 换成 $l_2$ 的斜率 $-\\dfrac{1}{a}$ 即可直接复用结论。"
+      ],
+      "idea": "第（1）问先限定定义域 $x\\neq 0$，消去 $\\dfrac{1}{x^2}$ 后按二次判别式 $\\Delta$ 分三类讨论；第（2）问中 $g(x)$ 在第一象限先减后增，两条过 $(0,3)$ 的互相垂直的射线均不与曲线 $y=g(x)$ 相交，等价于两直线斜率均严格小于临界切线斜率 $2$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）先明定义域，再按判别式 $\\Delta$ 分类解二次不等式"
+        },
+        {
+          "type": "p",
+          "text": "原不等式 $x^2+ax+3+\\dfrac{1}{x^2}>4x+\\dfrac{1}{x^2}$ 的定义域为 $x\\neq 0$。两边消去 $\\dfrac{1}{x^2}$ 并移项，得"
+        },
+        {
+          "type": "math",
+          "tex": "x^2+(a-4)x+3>0 \\quad (x\\neq 0)."
+        },
+        {
+          "type": "p",
+          "text": "判别式 $\\Delta=(a-4)^2-12$，令 $\\Delta=0$ 得临界值 $a=4\\pm 2\\sqrt{3}$，分三种情形："
+        },
+        {
+          "type": "p",
+          "text": "• 当 $4-2\\sqrt{3}<a<4+2\\sqrt{3}$ 时，$\\Delta<0$，二次式恒正，故解集为 $\\mathbb{R}\\setminus\\{0\\}$；"
+        },
+        {
+          "type": "p",
+          "text": "• 当 $a=4\\pm 2\\sqrt{3}$ 时，$\\Delta=0$，方程有唯一重根 $x_0=\\dfrac{4-a}{2}\\neq 0$，故解集为 $\\mathbb{R}\\setminus\\left\\{0,\\dfrac{4-a}{2}\\right\\}$；"
+        },
+        {
+          "type": "p",
+          "text": "• 当 $a<4-2\\sqrt{3}$ 或 $a>4+2\\sqrt{3}$ 时，$\\Delta>0$，记两根为 $x_{1,2}=\\dfrac{4-a\\mp\\sqrt{(a-4)^2-12}}{2}$（由韦达定理 $x_1x_2=3\\neq 0$，两根均非零），故解集为 $(-\\infty,x_1)\\cup(x_2,+\\infty)\\setminus\\{0\\}$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）求 $l_1,l_2$ 方程，并把无公共点转化为三次函数无正根"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-autumn/q19_tikz.svg",
+          "caption": "图 Q19：过 $(0,3)$ 的直线在第一象限与 $y=4x+\\frac{1}{x^2}$ 无交点，临界位置为切线 $y=2x+3$"
+        },
+        {
+          "type": "p",
+          "text": "由 $f'(x)=2x+a$ 知 $f'(0)=a$，故切线 $l_1:y=ax+3$。又 $l_2\\perp l_1$ 且过 $(0,3)$（$a\\neq 0$），故 $l_2:y=-\\dfrac{1}{a}x+3$。"
+        },
+        {
+          "type": "p",
+          "text": "因为当 $x>0$ 时恒有 $g(x)=4x+\\dfrac{1}{x^2}>0$，所以任意直线 $y=kx+3$ 与 $g(x)$ 在第一象限无公共点，等价于方程 $4x+\\dfrac{1}{x^2}=kx+3$ 在 $x>0$ 时无解。两边同乘 $x^2>0$，等价于"
+        },
+        {
+          "type": "math",
+          "tex": "\\phi_k(x)=(4-k)x^3-3x^2+1=0 \\quad \\text{在 } (0,+\\infty) \\text{ 上无解}."
+        },
+        {
+          "type": "step",
+          "title": "第三步：用导数求出临界斜率 $k<2$，再分别代入 $k=a$ 与 $k=-\\dfrac{1}{a}$"
+        },
+        {
+          "type": "p",
+          "text": "• 若 $4-k\\le 0$（即 $k\\ge 4$），则 $\\phi_k(0)=1>0$，而 $\\phi_k(1)=(4-k)-3+1=2-k\\le -2<0$，由零点存在定理知 $\\phi_k(x)$ 在 $(0,1)$ 内必有正根，不合题意。"
+        },
+        {
+          "type": "p",
+          "text": "• 故必有 $4-k>0$。求导得 $\\phi_k'(x)=3(4-k)x^2-6x=3x\\big((4-k)x-2\\big)$。在 $(0,+\\infty)$ 上，当 $0<x<\\dfrac{2}{4-k}$ 时 $\\phi_k'(x)<0$，当 $x>\\dfrac{2}{4-k}$ 时 $\\phi_k'(x)>0$，所以 $x_0=\\dfrac{2}{4-k}$ 是唯一极小值（也是最小值）点。"
+        },
+        {
+          "type": "p",
+          "text": "又 $\\phi_k(0)=1>0$，故 $\\phi_k(x)$ 在 $(0,+\\infty)$ 上无零点当且仅当最小值严格大于 $0$："
+        },
+        {
+          "type": "math",
+          "tex": "\\phi_k\\!\\left(\\dfrac{2}{4-k}\\right)=(4-k)\\cdot\\dfrac{8}{(4-k)^3}-3\\cdot\\dfrac{4}{(4-k)^2}+1=1-\\dfrac{4}{(4-k)^2}>0."
+        },
+        {
+          "type": "p",
+          "text": "结合 $4-k>0$，解得 $(4-k)^2>4\\implies 4-k>2\\implies k<2$（此时 $k=2$ 恰好对应图中的临界切线 $y=2x+3$，切点为 $(1,5)$）。"
+        },
+        {
+          "type": "p",
+          "text": "分别对 $l_1$（$k=a$）与 $l_2$（$k=-\\dfrac{1}{a}$）应用结论 $k<2$："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{cases} a<2, \\\\ -\\dfrac{1}{a}<2, \\end{cases} \\iff \\begin{cases} a<2, \\\\ \\dfrac{2a+1}{a}>0, \\end{cases} \\implies a\\in\\left(-\\infty,-\\dfrac{1}{2}\\right)\\cup(0,2)."
+        }
+      ]
+    },
+    "q20": {
+      "topics": [
+        "等轴双曲线渐近线与焦点三角形",
+        "韦达定理与弦长公式",
+        "函数单调性与值域包含关系"
+      ],
+      "knowledge": [
+        "第（1）（2）问直接用点到直线距离公式、焦点坐标 $F_{1,2}(\\pm\\sqrt{2},0)$ 与坐标法化简向量数量积；",
+        "第（3）问关键转化：把两条过焦点 $F_2$ 的弦长 $|PQ|,|MN|$ 用斜率参数统一写成同一个单调函数 $\\phi(u)=\\dfrac{2(1+u^2)}{1-u^2}$，从而把“对任意 $l$ 存在唯一 $m$”转化为值域包含关系 $\\lambda\\cdot\\text{Ran}(|PQ|)\\subseteq\\text{Ran}(|MN|)$。"
+      ],
+      "idea": "前两问按常规解析几何方法计算；第（3）问先明确截断双曲线 $\\Omega$ 的范围，确定两族直线 $l,m$ 各自的斜率允许范围（尤其是 $m$ 经过左支临界点 $M_0(-\\sqrt{2},-1)$ 的斜率下界 $\\dfrac{1}{2\\sqrt{2}}$），进而发现 $|PQ|$ 与 $|MN|$ 均服从同一严格递增函数 $\\phi(u)=\\dfrac{2(1+u^2)}{1-u^2}$，比较两值域的下界即得 $\\lambda\\ge\\dfrac{9}{7}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）求点 $(2,0)$ 到渐近线的距离"
+        },
+        {
+          "type": "p",
+          "text": "双曲线 $\\Gamma:x^2-y^2=1$ 的两条渐近线为 $x-y=0$ 与 $x+y=0$。点 $(2,0)$ 到两直线的距离均为"
+        },
+        {
+          "type": "math",
+          "tex": "d=\\dfrac{|2-0|}{\\sqrt{1^2+1^2}}=\\sqrt{2}."
+        },
+        {
+          "type": "step",
+          "title": "（2）用坐标法化简数量积，求 $\\triangle PF_1F_2$ 的面积"
+        },
+        {
+          "type": "p",
+          "text": "由 $a=b=1$ 得 $c=\\sqrt{2}$，焦点为 $F_1(-\\sqrt{2},0),F_2(\\sqrt{2},0)$。设 $P(x,y)\\in\\Gamma$，则 $y^2=x^2-1$，于是"
+        },
+        {
+          "type": "math",
+          "tex": "\\overrightarrow{PF_1}\\cdot\\overrightarrow{PF_2}=(-\\sqrt{2}-x)(\\sqrt{2}-x)+y^2=x^2-2+y^2=2x^2-3."
+        },
+        {
+          "type": "p",
+          "text": "由题意 $2x^2-3=1\\implies x^2=2\\implies y^2=1\\implies |y|=1$。又 $|F_1F_2|=2\\sqrt{2}$，故"
+        },
+        {
+          "type": "math",
+          "tex": "S_{\\triangle PF_1F_2}=\\dfrac{1}{2}|F_1F_2|\\cdot|y|=\\dfrac{1}{2}\\times 2\\sqrt{2}\\times 1=\\sqrt{2}."
+        },
+        {
+          "type": "step",
+          "title": "（3）先画 $\\Omega$ 定两族直线斜率范围，再统一化为单调函数比值域"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-autumn/q20_tikz.svg",
+          "caption": "图 Q20：实线为截断双曲线 $\\Omega$；直线 $l$ 交右支第一、四象限，直线 $m$ 交左支第三象限（须过 $M_0$ 下方）与右支第四象限"
+        },
+        {
+          "type": "p",
+          "text": "**① 求 $|PQ|$ 的表达式与值域**：直线 $l$ 过 $F_2(\\sqrt{2},0)$ 且交右支于第一、四象限两点 $P,Q$，故 $l$ 的斜率 $k_l>1$（若 $k_l\\le 1$，交点会落到左支或平行于渐近线）。设 $t=\\dfrac{1}{k_l}\\in(0,1)$，则 $l:x=ty+\\sqrt{2}$。同时注意右支第四象限点 $Q$ 满足 $1\\le x_Q<\\sqrt{2}$，因此 $y_Q=-\\sqrt{x_Q^2-1}>-1$，自动满足 $\\Omega$ 的条件 $y\\ge -1$。"
+        },
+        {
+          "type": "p",
+          "text": "将 $x=ty+\\sqrt{2}$ 代入 $x^2-y^2=1$，整理得 $(t^2-1)y^2+2\\sqrt{2}ty+1=0$。由韦达定理，判别式 $\\Delta_1=8t^2-4(t^2-1)=4(1+t^2)$，故"
+        },
+        {
+          "type": "math",
+          "tex": "|y_P-y_Q|=\\dfrac{\\sqrt{\\Delta_1}}{1-t^2}=\\dfrac{2\\sqrt{1+t^2}}{1-t^2},\\qquad |PQ|=\\sqrt{1+t^2}\\,|y_P-y_Q|=\\dfrac{2(1+t^2)}{1-t^2}."
+        },
+        {
+          "type": "p",
+          "text": "**② 求 $|MN|$ 的表达式与值域**：直线 $m$ 过 $F_2(\\sqrt{2},0)$ 且交 $\\Omega$ 于第三象限点 $M$（左支，要求 $y_M\\le -1$）和第四象限点 $N$（右支）。为同时交左、右两支，斜率 $s$ 须满足 $0<s<1$。左支边界点 $y=-1$ 对应的坐标为 $M_0(-\\sqrt{2},-1)$，直线 $F_2M_0$ 的斜率为"
+        },
+        {
+          "type": "math",
+          "tex": "s_0=\\dfrac{0-(-1)}{\\sqrt{2}-(-\\sqrt{2})}=\\dfrac{1}{2\\sqrt{2}}."
+        },
+        {
+          "type": "p",
+          "text": "要使左支交点 $M$ 落在 $M_0$ 下方（即 $y_M\\le -1$），由图可知必须 $s\\ge s_0$，故 $\\dfrac{1}{2\\sqrt{2}}\\le s<1$。将 $m:y=s(x-\\sqrt{2})$ 代入 $x^2-y^2=1$，得 $(1-s^2)x^2+2\\sqrt{2}s^2x-(2s^2+1)=0$，判别式 $\\Delta_2=8s^4+4(1-s^2)(2s^2+1)=4(1+s^2)$，故"
+        },
+        {
+          "type": "math",
+          "tex": "|x_M-x_N|=\\dfrac{2\\sqrt{1+s^2}}{1-s^2},\\qquad |MN|=\\sqrt{1+s^2}\\,|x_M-x_N|=\\dfrac{2(1+s^2)}{1-s^2}."
+        },
+        {
+          "type": "p",
+          "text": "**③ 统一单调函数，比较值域下界**：令 $\\phi(u)=\\dfrac{2(1+u^2)}{1-u^2}=-2+\\dfrac{4}{1-u^2}$。因分母 $1-u^2$ 在 $(0,1)$ 上严格递减且恒正，故 $\\phi(u)$ 在 $(0,1)$ 上严格递增，故："
+        },
+        {
+          "type": "math",
+          "tex": "|PQ|=\\phi(t)\\in(\\phi(0),+\\infty)=(2,+\\infty),\\qquad |MN|=\\phi(s)\\in\\left[\\phi\\!\\left(\\dfrac{1}{2\\sqrt{2}}\\right),+\\infty\\right)=\\left[\\dfrac{18}{7},+\\infty\\right)."
+        },
+        {
+          "type": "p",
+          "text": "（其中 $\\phi\\!\\left(\\dfrac{1}{2\\sqrt{2}}\\right)=\\dfrac{2(1+\\frac{1}{8})}{1-\\frac{1}{8}}=\\dfrac{18}{7}$。）因为 $\\phi$ 严格单调，每个属于 $\\left[\\dfrac{18}{7},+\\infty\\right)$ 的值恰好对应唯一的 $s\\in\\left[\\dfrac{1}{2\\sqrt{2}},1\\right)$（即唯一的直线 $m$）。"
+        },
+        {
+          "type": "p",
+          "text": "**④ 双向验证 $\\lambda$ 的范围**："
+        },
+        {
+          "type": "p",
+          "text": "• 当 $\\lambda\\ge \\dfrac{9}{7}$ 时，对任意 $R=|PQ|>2$，均有 $\\lambda R>2\\lambda\\ge \\dfrac{18}{7}$，故必存在唯一直线 $m$ 使 $|MN|=\\lambda|PQ|$；"
+        },
+        {
+          "type": "p",
+          "text": "• 当 $\\lambda<\\dfrac{9}{7}$ 时：若 $\\lambda\\le 0$，则 $\\lambda|PQ|\\le 0<\\dfrac{18}{7}$ 无解；若 $0<\\lambda<\\dfrac{9}{7}$，取 $R=1+\\dfrac{9}{7\\lambda}>2$，则 $\\lambda R=\\lambda+\\dfrac{9}{7}<\\dfrac{18}{7}$，对应直线 $l$ 不存在满足条件的 $m$。"
+        },
+        {
+          "type": "p",
+          "text": "综上，存在满足题意的常数 $\\lambda$，其取值范围为 $\\left[\\dfrac{9}{7},+\\infty\\right)$。"
+        }
+      ]
+    },
+    "q21": {
+      "topics": [
+        "新定义（前缀和不等式排列）",
+        "二次函数最值与恒成立",
+        "函数单调性与等距差分反证法"
+      ],
+      "knowledge": [
+        "先把抽象新定义落地：把 $3!=6$ 个排列逐一代入 $f_1\\le f_i$ 且 $f_1+f_2\\le f_i+f_j$，化成 6 组直观的两两大小比较；",
+        "第（3）问情形一利用“一升（$f_3$）二降（$f_1,f_2$）”的单调性，只需在区间左端点 $x=a$ 处满足 $f_3(a)>F'(0)$ 即可保证整段 $[a,+\\infty)$ 上不等式成立；",
+        "第（3）问情形二排除 4 个排列后，用等距采样 $u_n=F'((n+1)a)$ 构造差分不减数列，把“下凸递增函数不能一直压在 $y=1$ 下方”落成严格反证。"
+      ],
+      "idea": "理解新定义可先将 $6$ 个排列对应的不等式逐一展开。第（3）问可按导数单调性分类：$F'(x)$ 严格减时将起点 $a$ 右移，使 $f_3(a)=1-\\mathrm{e}^{-a}>F'(0)$；$F'(x)$ 严格增时将起点 $a$ 取入 $(0,1)$，若 $(2,1,3)$ 成立，则对应数列每步增量不减，经有限步必超过上界 $1$，产生矛盾。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "先译新定义：6 个排列各自的等价条件"
+        },
+        {
+          "type": "p",
+          "text": "将 $(i,j,k)$ 的全部 $6$ 种排列代入“对一切 $x\\in I$，$f_1\\le f_i$ 且 $f_1+f_2\\le f_i+f_j$”化简（注意 $f_1+f_2\\le f_1+f_3\\iff f_2\\le f_3$）："
+        },
+        {
+          "type": "p",
+          "text": "• $(1,2,3)$：恒成立；　• $(1,3,2)$：$f_2\\le f_3$；　• $(2,1,3)$：$f_1\\le f_2$；"
+        },
+        {
+          "type": "p",
+          "text": "• $(2,3,1)$：$f_1\\le f_2$ 且 $f_1\\le f_3$；　• $(3,1,2)$：$f_1\\le f_3$ 且 $f_2\\le f_3$；　• $(3,2,1)$：$f_1\\le f_3$。"
+        },
+        {
+          "type": "step",
+          "title": "（1）判断 $(3,1,2)$ 是否为 $I$-排列"
+        },
+        {
+          "type": "p",
+          "text": "由上面对照表，$(3,1,2)$ 成立等价于在 $I=[3,+\\infty)$ 上同时有 $f_1(x)\\le f_3(x)$ 且 $f_2(x)\\le f_3(x)$。对任意 $x\\ge 3$："
+        },
+        {
+          "type": "math",
+          "tex": "f_3(x)-f_1(x)=x^2-x+1=\\left(x-\\dfrac{1}{2}\\right)^2+\\dfrac{3}{4}>0,\\qquad f_3(x)-f_2(x)=x^2+1>0."
+        },
+        {
+          "type": "p",
+          "text": "两式均成立，故 $(3,1,2)$ 是 $I$-排列。"
+        },
+        {
+          "type": "step",
+          "title": "（2）求使 $n_I=6$ 的 $m$ 取值范围"
+        },
+        {
+          "type": "p",
+          "text": "$n_I=6$ 意味着全部 $6$ 个排列都成立，由对照表等价于对任意 $x>0$ 同时满足 $f_1(x)\\le f_2(x)\\le f_3(x)$（此时 $f_1\\le f_3$ 自动成立）："
+        },
+        {
+          "type": "p",
+          "text": "• 由 $f_1(x)\\le f_2(x)$ 得 $x-1\\le x+m\\iff m\\ge -1$；"
+        },
+        {
+          "type": "p",
+          "text": "• 由 $f_2(x)\\le f_3(x)$ 得 $x+m\\le x^2\\iff m\\le x^2-x$ 对一切 $x>0$ 恒成立。配方 $x^2-x=\\left(x-\\dfrac{1}{2}\\right)^2-\\dfrac{1}{4}$，在 $x=\\dfrac{1}{2}\\in(0,+\\infty)$ 处取最小值 $-\\dfrac{1}{4}$，故 $m\\le -\\dfrac{1}{4}$。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$m\\in\\left[-1,-\\dfrac{1}{4}\\right]$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）分情形证明：$F'(x)$ 严格减与严格增"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-autumn/q21_tikz.svg",
+          "caption": "图 Q21：左图为 $F'(x)$ 严格减时抬高起点 $a$ 使 $f_3$ 压过 $f_1,f_2$；右图为 $F'(x)$ 严格增时差分不减折线必冲破上界 $y=1$"
+        },
+        {
+          "type": "p",
+          "text": "**情形一：若 $F'(x)$ 严格减，证存在 $a>0$ 使 $n_I\\ge 4$。**"
+        },
+        {
+          "type": "p",
+          "text": "因为 $0<F'(0)<1$，我们想找一个 $a>0$，让 $f_3(a)=1-\\mathrm{e}^{-a}$ 恰好落在 $F'(0)$ 与 $1$ 的中点 $\\dfrac{1+F'(0)}{2}$（它严格大于 $F'(0)$）。解方程 $1-\\mathrm{e}^{-a}=\\dfrac{1+F'(0)}{2}$ 得 $\\mathrm{e}^{-a}=\\dfrac{1-F'(0)}{2}$，于是直接构造"
+        },
+        {
+          "type": "math",
+          "tex": "a=\\ln\\dfrac{2}{1-F'(0)}>0."
+        },
+        {
+          "type": "p",
+          "text": "因为 $F'(x)$ 严格减，对任意 $x\\ge a$ 有 $x>0$、$x+a>0$、$x-a\\ge 0$，于是 $f_1(x)=F'(x)<F'(0)$，且 $f_2(x)=\\dfrac{1}{2}\\big(F'(x+a)+F'(x-a)\\big)<\\dfrac{1}{2}\\big(F'(0)+F'(0)\\big)=F'(0)$。而 $f_3(x)=1-\\mathrm{e}^{-x}$ 严格递增，故对任意 $x\\ge a$："
+        },
+        {
+          "type": "math",
+          "tex": "f_1(x)<F'(0)<\\dfrac{1+F'(0)}{2}=f_3(a)\\le f_3(x),\\qquad f_2(x)<F'(0)<f_3(a)\\le f_3(x)."
+        },
+        {
+          "type": "p",
+          "text": "于是 $f_1\\le f_3$ 与 $f_2\\le f_3$ 在 $[a,+\\infty)$ 上恒成立，对照表中的 $(1,2,3),(1,3,2),(3,1,2),(3,2,1)$ 全部成立，因此 $n_I\\ge 4$。"
+        },
+        {
+          "type": "p",
+          "text": "**情形二：若 $F'(x)$ 严格增，证存在 $a\\in(0,1)$ 使 $n_I\\neq 2$。**"
+        },
+        {
+          "type": "p",
+          "text": "思路是把 $a$ 选得足够小，使 $f_3(a)=1-\\mathrm{e}^{-a}<F'(0)$。因为 $1-\\mathrm{e}^{-a}<F'(0)\\iff a<-\\ln(1-F'(0))$，且还要 $a\\in(0,1)$，故取"
+        },
+        {
+          "type": "math",
+          "tex": "a=\\dfrac{1}{2}\\min\\Big\\{1,\\ -\\ln\\big(1-F'(0)\\big)\\Big\\}\\in(0,1)."
+        },
+        {
+          "type": "p",
+          "text": "此时在 $x=a$ 处，由 $F'(x)$ 严格增有 $f_1(a)=F'(a)>F'(0)>f_3(a)$，且 $f_2(a)=\\dfrac{1}{2}\\big(F'(2a)+F'(0)\\big)>F'(0)>f_3(a)$。因此 $f_1\\le f_3$ 与 $f_2\\le f_3$ 在 $[a,+\\infty)$ 上均不成立，从而排除 $(1,3,2),(2,3,1),(3,1,2),(3,2,1)$ 这 $4$ 个排列。"
+        },
+        {
+          "type": "p",
+          "text": "剩下只有 $(1,2,3)$（恒成立）与 $(2,1,3)$（等价于 $f_1\\le f_2$）。下面用反证法说明 $(2,1,3)$ 也不成立：假设对一切 $x\\ge a$ 都有 $F'(x)\\le \\dfrac{1}{2}\\big(F'(x+a)+F'(x-a)\\big)$。按步长 $a$ 等距取点，记 $u_n=F'((n+1)a)$（$n=0,1,2,\\dots$），代入 $x=(n+1)a$ 得"
+        },
+        {
+          "type": "math",
+          "tex": "2u_n\\le u_{n-1}+u_{n+1} \\iff u_{n+1}-u_n\\ge u_n-u_{n-1} \\quad (n\\ge 1)."
+        },
+        {
+          "type": "p",
+          "text": "这说明每走一步的增量 $u_n-u_{n-1}$ 都不小于第一步的增量 $d=u_1-u_0$。因为 $F'(x)$ 严格增，所以 $d=F'(2a)-F'(a)>0$。累加前 $N$ 步（每步至少涨 $d$），对任意正整数 $N$ 有"
+        },
+        {
+          "type": "math",
+          "tex": "u_N=u_0+\\sum_{k=1}^{N}(u_k-u_{k-1})\\ge u_0+Nd."
+        },
+        {
+          "type": "p",
+          "text": "取正整数 $N>\\dfrac{1-u_0}{d}$，则 $u_N>1$，这与已知 $u_N=F'((N+1)a)<1$ 矛盾。故 $(2,1,3)$ 不是 $I$-排列。从而此时仅有 $(1,2,3)$ 成立，即 $n_I=1\\neq 2$。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=2.8, >=Stealth, font=\small]
+  % Square [0,1.2] x [0,1.2]
+  \fill[softfill, opacity=0.45] (0,0) rectangle (1.2,1.2);
+  \draw[very thick, ink] (0,0) rectangle (1.2,1.2);
+  \node[below left, ink] at (0,0) {$A$};
+  \node[below right, ink] at (1.2,0) {$B$};
+  \node[above right, ink] at (1.2,1.2) {$C$};
+  \node[above left, ink] at (0,1.2) {$D$};
+  % Perpendicular bisector x + y = 1
+  \draw[dashed, muted] (0,1) -- (1,0);
+  \node[below, muted, font=\footnotesize] at (0.86,-0.02) {$x+y=1$};
+  % Circle center O(0.4343, 0.5657), radius 0.4343
+  \coordinate (O) at (0.4343,0.5657);
+  \coordinate (E) at (0.2,0.2);
+  \coordinate (F) at (0.8,0.8);
+  \coordinate (T) at (0,0.5657);
+  \draw[very thick, cinnabar] (O) circle (0.4343);
+  \draw[dashed, accent] (O) -- (T) node[pos=0.62, above, accent, font=\footnotesize] {$r=a$};
+  \draw[dashed, accent] (O) -- (E);
+  \draw[dashed, accent] (O) -- (F);
+  \fill[accent] (O) circle (0.9pt);
+  \node[right, accent, font=\footnotesize] (Olbl) at (1.25,0.5657) {$O(a,1-a)$};
+  \draw[thin, muted] (Olbl.west) -- (0.46,0.5657);
+  \fill[cinnabar] (E) circle (1pt);
+  \node[below, cinnabar, font=\footnotesize] at (0.32,-0.02) {$E(0.2,0.2)$};
+  \draw[thin, cinnabar] (0.28,-0.02) -- (0.21,0.17);
+  \fill[cinnabar] (F) circle (1pt) node[above, yshift=16pt, xshift=4pt, cinnabar, font=\footnotesize] {$F(0.8,0.8)$};
+  \fill[ink] (T) circle (1pt) node[left, ink, font=\footnotesize] {切点};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.35, >=Stealth, font=\small]
+  % Ellipse x^2/2 + y^2 = 1 (a=1.414, b=1), F1(-1,0), F2(1,0)
+  % Take m=-2 => k = 1/sqrt(2*(4-2)) = 1/2 = 0.5! Line y = 0.5(x+2)
+  % Intersections with x^2/2 + 0.25(x+2)^2 = 1 => 3x^2 + 4x = 0 => x1 = -4/3 (y1=1/3), x2 = 0 (y2=1)!!
+  % CHECK: F1A = (-1/3, 1/3), F2B = (-1, 1) => PARALLEL!! EXACT!!
+  \draw[->, muted] (-2.4,0) -- (2.0,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.3) -- (0,1.45) node[above, ink] {$y$};
+  \draw[very thick, accent] (0,0) ellipse (1.414 and 1.0);
+  \coordinate (P) at (-2,0);
+  \coordinate (F1) at (-1,0);
+  \coordinate (F2) at (1,0);
+  \coordinate (A) at (-1.333,0.333);
+  \coordinate (B) at (0,1);
+  \draw[thick, cinnabar] (P) -- (0.6,1.3) node[right, cinnabar, font=\footnotesize] {唯一斜率 $l$};
+  \draw[very thick, ink, ->] (F1) -- (A);
+  \draw[very thick, ink, ->] (F2) -- (B);
+  \fill[cinnabar] (P) circle (1.8pt) node[below, cinnabar, font=\footnotesize] {$P(m,0)$};
+  \fill[ink] (F1) circle (1.7pt) node[below, ink, font=\footnotesize] {$F_1$};
+  \fill[ink] (F2) circle (1.7pt) node[below, ink, font=\footnotesize] {$F_2$};
+  \fill[cinnabar] (A) circle (1.8pt) node[above left, cinnabar, font=\footnotesize] {$A$};
+  \fill[cinnabar] (B) circle (1.8pt) node[above left, xshift=-2pt, yshift=2pt, cinnabar, font=\footnotesize] {$B$};
+  \node[right, ink, font=\footnotesize] at (1.38,0.48) {$\overrightarrow{F_1A}\parallel\overrightarrow{F_2B}$};
+\end{tikzpicture}
+\end{document}

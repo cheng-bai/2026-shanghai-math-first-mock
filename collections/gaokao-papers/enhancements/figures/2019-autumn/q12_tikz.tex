@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.52, >=Stealth, font=\small]
+  % Local coordinates (u,v) centered at A with a = sqrt(2): v = sqrt(2)*|u| / (sqrt(2) + u) for u > -sqrt(2)
+  \draw[->, muted] (-1.7,0) -- (3.2,0) node[right, ink] {$u$};
+  \draw[->, muted] (0,-0.35) -- (0,2.5) node[above, ink] {$v$};
+  % Asymptotes u = -sqrt(2) = -1.414 and v = sqrt(2) = 1.414
+  \draw[dashed, muted] (-1.414,-0.25) -- (-1.414,2.4) node[above, muted, font=\scriptsize] {$u=-\frac{2}{a}$};
+  \draw[dashed, muted] (-0.2,1.414) -- (3.0,1.414) node[right, muted, font=\scriptsize] {$v=a$};
+  % Left branch (-1.414 < u <= 0): v = -1.414*u/(1.414+u)
+  \draw[very thick, accent, samples=60, domain=-0.88:0] plot (\x, {-1.414*\x/(1.414+\x)});
+  % Right branch (u >= 0): v = 1.414*u/(1.414+u)
+  \draw[very thick, cinnabar, samples=60, domain=0:2.95] plot (\x, {1.414*\x/(1.414+\x)});
+  % Pair P(-0.6, 1.042) -> rotated 90 deg CW to Q(1.042, 0.6)!! Check: 1.414*1.042/(1.414+1.042) = 1.473/2.456 = 0.600 EXACT!!
+  \coordinate (A) at (0,0);
+  \coordinate (P) at (-0.6,1.042);
+  \coordinate (Q) at (1.042,0.6);
+  \draw[thick, ink, ->] (A) -- (P);
+  \draw[thick, ink, ->] (A) -- (Q);
+  \pic[draw=cinnabar, angle radius=0.28cm] {right angle=Q--A--P};
+  \fill[ink] (A) circle (2pt) node[below right, xshift=1pt, ink, font=\footnotesize] {$A$};
+  \fill[accent] (P) circle (2.2pt) node[left, accent, font=\scriptsize] {$P(-s,v)$};
+  \fill[cinnabar] (Q) circle (2.2pt) node[below right, cinnabar, font=\footnotesize] {$Q(v,s)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,572 @@
+{
+  "paper": "2026-spring",
+  "title": "2026 年上海春考数学真题 · 中难题精修底稿",
+  "questions": {
+    "q10": {
+      "topics": [
+        "平面向量线性分解",
+        "向量数量积",
+        "二次函数最值"
+      ],
+      "idea": "把已知边长 $AD=1$ 和已知夹角 $\\angle DAE=\\dfrac{\\pi}{3}$ 所在的两条向量 $\\overrightarrow{AD},\\overrightarrow{AE}$ 当作基底，把 $\\overrightarrow{AB},\\overrightarrow{AC}$ 全用它们表示出来，数量积就变成关于 $t=|AE|$ 的开口向下的二次函数，配方即得最大值。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：选 $\\overrightarrow{AD},\\overrightarrow{AE}$ 为基底，表示 $\\overrightarrow{AB}$ 与 $\\overrightarrow{AC}$"
+        },
+        {
+          "type": "p",
+          "text": "记 $\\overrightarrow{AD}=\\boldsymbol{u}$，$\\overrightarrow{AE}=\\boldsymbol{v}$。因为 $D,E$ 是线段 $BC$ 的三等分点（$BD=DE=EC$），所以 $\\overrightarrow{DB}=\\overrightarrow{ED}=\\boldsymbol{u}-\\boldsymbol{v}$，$\\overrightarrow{EC}=\\overrightarrow{DE}=\\boldsymbol{v}-\\boldsymbol{u}$，从而"
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned} \\overrightarrow{AB} &= \\overrightarrow{AD}+\\overrightarrow{DB}=2\\boldsymbol{u}-\\boldsymbol{v}, \\\\ \\overrightarrow{AC} &= \\overrightarrow{AE}+\\overrightarrow{EC}=-\\boldsymbol{u}+2\\boldsymbol{v}. \\end{aligned}"
+        },
+        {
+          "type": "step",
+          "title": "第二步：展开数量积并配方求最大值"
+        },
+        {
+          "type": "p",
+          "text": "设 $AE=t$（$t>0$）。由 $AD=1$ 与 $\\angle DAE=\\dfrac{\\pi}{3}$，有 $|\\boldsymbol{u}|=1$，$|\\boldsymbol{v}|=t$，$\\boldsymbol{u}\\cdot\\boldsymbol{v}=1\\cdot t\\cdot\\cos\\dfrac{\\pi}{3}=\\dfrac{t}{2}$。代入展开："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned}\\overrightarrow{AB}\\cdot\\overrightarrow{AC} &= (2\\boldsymbol{u}-\\boldsymbol{v})\\cdot(-\\boldsymbol{u}+2\\boldsymbol{v}) = -2|\\boldsymbol{u}|^2+5\\boldsymbol{u}\\cdot\\boldsymbol{v}-2|\\boldsymbol{v}|^2 \\\\ &= -2t^2+\\dfrac{5}{2}t-2 = -2\\left(t-\\dfrac{5}{8}\\right)^2-\\dfrac{39}{32}.\\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "当 $t=\\dfrac{5}{8}>0$ 时等号成立，故 $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ 的最大值为 $-\\dfrac{39}{32}$。"
+        }
+      ]
+    },
+    "q11": {
+      "topics": [
+        "椭圆的焦点与半焦距",
+        "对称性与共圆条件",
+        "联立求解参数"
+      ],
+      "idea": "两个标准椭圆均关于原点及坐标轴对称，因此它们的四个焦点若共圆，圆心必为原点、半径等于各自半焦距。由此先算出半焦距满足 $c_1=c_2=\\sqrt{2}$，进而得 $a^2=3$ 并求圆的方程。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由对称性与四焦点共圆定半径与 $a^2$"
+        },
+        {
+          "type": "p",
+          "text": "两个标准椭圆都关于 $x$ 轴、$y$ 轴对称，故四个焦点所在的圆必以原点为圆心，即两椭圆的半焦距相等。"
+        },
+        {
+          "type": "p",
+          "text": "由 $\\Gamma_1:\\dfrac{x^2}{a^2}+y^2=1$（$a>1$）得 $c_1=\\sqrt{a^2-1}$；由 $\\Gamma_2$ 的两半轴平方差 $(b^2+2)-b^2=2$ 得 $c_2=\\sqrt{2}$。于是"
+        },
+        {
+          "type": "math",
+          "tex": "a^2-1=2 \\implies a^2=3,"
+        },
+        {
+          "type": "p",
+          "text": "四焦点所在的圆为 $x^2+y^2=2$。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：结合题干说明回忆版参数的核对边界"
+        },
+        {
+          "type": "p",
+          "text": "若原题设问为 $a^2$，则由上一步已得 $a^2=3$（与原卷参考答案 $3$ 一致）。"
+        },
+        {
+          "type": "p",
+          "text": "勘误说明：本页回忆版题干将 $\\Gamma_2$ 记为 $\\dfrac{x^2}{b^2+2}+\\dfrac{y^2}{b^2}=1$ 并设问 $b^2$。按字面两椭圆长轴同在 $x$ 轴，四焦点两两重合且仅凭“四焦点共圆”无法唯一确定 $b^2$；即便补充“四交点同在圆 $x^2+y^2=2$ 上”，联立 $\\dfrac{x^2}{3}+y^2=1$ 与 $x^2+y^2=2$ 得 $x^2=\\dfrac{3}{2},y^2=\\dfrac{1}{2}$，代入焦点在 $y$ 轴的 $\\Gamma_2$ 得 $b^2=\\sqrt{3}$，代入字面 $\\Gamma_2$ 得 $b^2=1$。本题暂按参考口径记 $3$，具体字母待对照原卷核实。"
+        }
+      ]
+    },
+    "q12": {
+      "topics": [
+        "立体几何轴截面转化",
+        "液面倾斜几何关系",
+        "正弦定理与两角差正弦"
+      ],
+      "idea": "把圆柱油壶沿壶嘴所在轴截面切开，立体倒油就变成平面几何题：倾斜角为 $\\theta$ 时，液体体积不变意味着液面线段 $GH$ 始终绕原液面中心 $M$ 旋转；当水平液面经过壶嘴尖端 $F$ 时，在 $\\triangle EGF$ 中由正弦定理求得 $\\tan\\theta$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：画轴截面并检查液面是否越过壶口 $D$"
+        },
+        {
+          "type": "p",
+          "text": "沿壶嘴与圆柱轴线作轴截面矩形 $ABCD$，其中底宽 $AB=6.4$、高 $AD=16$，壶嘴为线段 $EF$，$AE=3$，$EF=13.4$，且壶嘴与壶壁夹角 $\\angle FEG=30^\\circ$。当水平液面经过壶嘴尖端 $F$ 时，油恰好开始倒出。"
+        },
+        {
+          "type": "p",
+          "text": "设壶身向壶嘴方向倾斜角为 $\\theta$。液面不越过顶角 $D$ 时，由液体体积（轴截面面积）不变知，液面线段 $GH$ 的中点 $M$ 始终保持在原液面高度 $12.1$ 处（即过 $M$ 作 $MN\\perp AD$ 于 $N$，有 $MN=3.2$，$AN=12.1$）。当液面刚好过 $D$ 点时，$DN=16-12.1=3.9$，对应临界角 $\\theta_0=\\arctan\\dfrac{3.9}{3.2}\\approx 50.63^\\circ$（若按整宽估算亦远大于 $31^\\circ$），先在液面不过 $D$ 的范围内求解并检验。"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-spring/q12_tikz.svg",
+          "caption": "图 Q12：油壶轴截面中，水平液面 $GH$ 过 $F$ 且以固定点 $M$ 为中点，形成 $\\triangle EGF$ 与直角 $\\triangle MNG$"
+        },
+        {
+          "type": "step",
+          "title": "第二步：用 $MN$ 表示 $GE$，并在 $\\triangle EGF$ 中用正弦定理求 $\\theta$"
+        },
+        {
+          "type": "p",
+          "text": "在 $\\mathrm{Rt}\\triangle MNG$ 中，$\\angle GMN=\\theta$，所以 $GN=MN\\tan\\theta=3.2\\tan\\theta$。由此得"
+        },
+        {
+          "type": "math",
+          "tex": "GE=GN+AN-AE=3.2\\tan\\theta+12.1-3=3.2\\tan\\theta+9.1."
+        },
+        {
+          "type": "p",
+          "text": "再看 $\\triangle EGF$ 的内角：$\\angle FEG=30^\\circ$，外角 $\\angle EGF=\\angle GMN+\\angle MNG=90^\\circ+\\theta$，因此"
+        },
+        {
+          "type": "math",
+          "tex": "\\angle EFG=180^\\circ-30^\\circ-(90^\\circ+\\theta)=60^\\circ-\\theta."
+        },
+        {
+          "type": "p",
+          "text": "在 $\\triangle EGF$ 中由正弦定理 $\\dfrac{GE}{\\sin\\angle EFG}=\\dfrac{EF}{\\sin\\angle EGF}$，得"
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{3.2\\tan\\theta+9.1}{\\sin(60^\\circ-\\theta)}=\\dfrac{13.4}{\\sin(90^\\circ+\\theta)}=\\dfrac{13.4}{\\cos\\theta}."
+        },
+        {
+          "type": "p",
+          "text": "两边同乘 $\\cos\\theta\\sin(60^\\circ-\\theta)$ 并展开 $\\sin(60^\\circ-\\theta)=\\dfrac{\\sqrt{3}}{2}\\cos\\theta-\\dfrac{1}{2}\\sin\\theta$："
+        },
+        {
+          "type": "math",
+          "tex": "3.2\\sin\\theta+9.1\\cos\\theta=13.4\\left(\\dfrac{\\sqrt{3}}{2}\\cos\\theta-\\dfrac{1}{2}\\sin\\theta\\right)=6.7\\sqrt{3}\\cos\\theta-6.7\\sin\\theta."
+        },
+        {
+          "type": "p",
+          "text": "移项合并得 $9.9\\sin\\theta=(6.7\\sqrt{3}-9.1)\\cos\\theta$，即"
+        },
+        {
+          "type": "math",
+          "tex": "\\tan\\theta=\\dfrac{67\\sqrt{3}-91}{99}\\approx 0.2530 \\implies \\theta\\approx 14.20^\\circ."
+        },
+        {
+          "type": "p",
+          "text": "检验得 $14.20^\\circ<50.63^\\circ$，液面未超过点 $D$，故至少旋转 $14.20^\\circ$（按原题答案记 $14.2^\\circ$）。"
+        }
+      ]
+    },
+    "q15": {
+      "topics": [
+        "新定义几何变换",
+        "二次函数截距长度",
+        "图形对称性与边界解析式"
+      ],
+      "idea": "将“竖直线段中点移到 $x$ 轴上”写成解析式：在每个横坐标 $x$ 处，新图形的上、下边界纵坐标分别为原竖直线段长度的一半及其相反数，即 $y=\\pm\\dfrac{1}{2}\\big(y_{\\text{上}}(x)-y_{\\text{下}}(x)\\big)$。计算两曲线之差即可判断新边界的形状。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：算出每个 $x\\in[0,1]$ 处的竖直线段长度"
+        },
+        {
+          "type": "p",
+          "text": "在 $x\\in[0,1]$ 上，比较两条抛物线 $y_1=-x^2+x+1$ 与 $y_2=-x^2-x$ 的大小："
+        },
+        {
+          "type": "math",
+          "tex": "y_1-y_2=(-x^2+x+1)-(-x^2-x)=2x+1>0."
+        },
+        {
+          "type": "p",
+          "text": "可见二次项 $-x^2$ 完全抵消。也就是说，在每个 $x\\in[0,1]$ 处，原图形 $\\Omega$ 的竖直截线段长度是关于 $x$ 的一次函数 $L(x)=2x+1$。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：平移中点到 $x$ 轴，写出新图形边界"
+        },
+        {
+          "type": "p",
+          "text": "把长度为 $2x+1$ 的竖直线段沿竖直方向平移，使其中点落在 $x$ 轴上，则上、下端点分别落在"
+        },
+        {
+          "type": "math",
+          "tex": "y_{\\text{上}}=\\dfrac{L(x)}{2}=x+\\dfrac{1}{2},\\qquad y_{\\text{下}}=-\\dfrac{L(x)}{2}=-x-\\dfrac{1}{2}\\qquad (0\\le x\\le 1)."
+        },
+        {
+          "type": "p",
+          "text": "因此平移对称后的图形是以 $x=0$（竖边长 $1$）、$x=1$（竖边长 $3$）为两底、关于 $x$ 轴对称的等腰梯形（左窄右宽、上下边均为直线段），对照四幅选项图，故选 **A**。"
+        }
+      ]
+    },
+    "q16": {
+      "topics": [
+        "函数上方区域（上镜图）",
+        "集合交并运算",
+        "反例构造与逻辑推理"
+      ],
+      "idea": "可将 $A_f$ 视为函数图像 $y=f(x)$ 及其上方的区域，其“最低点”对应函数存在最小值。交集 $A_f\\cap A_g$ 对应 $\\max(f,g)$，并集 $A_f\\cup A_g$ 对应 $\\min(f,g)$；据此构造反例排除 A、B、C 并证明 D。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：先正面证明选项 D 正确"
+        },
+        {
+          "type": "p",
+          "text": "若 $A_f\\cup A_g$ 有最低点 $(x_0,y_0)$，则 $(x_0,y_0)\\in A_f$ 或 $(x_0,y_0)\\in A_g$，且对任意 $(x,y)\\in A_f\\cup A_g$ 都有 $y\\ge y_0$。"
+        },
+        {
+          "type": "p",
+          "text": "不妨设 $(x_0,y_0)\\in A_f$，则 $x_0\\in D_f$ 且 $y_0\\ge f(x_0)$。另一方面，点 $(x_0,f(x_0))\\in A_f\\subseteq A_f\\cup A_g$，由最低点定义必有 $f(x_0)\\ge y_0$，于是 $f(x_0)=y_0$。再对任意 $x\\in D_f$，点 $(x,f(x))\\in A_f\\subseteq A_f\\cup A_g$，故 $f(x)\\ge y_0=f(x_0)$，说明 $f(x)$ 在 $x_0$ 处取到最小值。"
+        },
+        {
+          "type": "p",
+          "text": "同理若 $(x_0,y_0)\\in A_g$，则 $g(x)$ 有最小值。因此 $y=f(x)$ 或 $y=g(x)$ 至少有一个有最小值，**D 正确**。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：用具体反例逐一否定 A、B、C"
+        },
+        {
+          "type": "p",
+          "text": "• **排 A**：取同定义域 $D=\\mathbb{R}$ 上的两个函数 $f(x)=\\begin{cases}0,&x=0,\\\\ 2^{-x},&x>0,\\\\ 1,&x<0,\\end{cases}$ 与 $g(x)=\\begin{cases}0,&x=-1,\\\\ 2^{-x},&x>0,\\\\ 1,&x\\le 0\\text{ 且 }x\\neq -1.\\end{cases}$ 两者均有最小值 $0$，但对任意 $x\\in\\mathbb{R}$ 均有 $\\max\\{f(x),g(x)\\}>0$（$x\\le 0$ 时为 $1$，$x>0$ 时为 $2^{-x}\\to 0^+$），故 $A_f\\cap A_g$ 中点的纵坐标下确界为 $0$ 却取不到，不存在最低点。"
+        },
+        {
+          "type": "p",
+          "text": "• **排 B**：取 $D=\\mathbb{R}$，$f(x)=x$（无最小值），$g(x)=0$（有最小值），则 $A_f\\cap A_g=\\{(x,y)\\mid y\\ge \\max(x,0)\\}$，在 $(0,0)$ 处有最低点，但 $f(x)$ 无最小值。"
+        },
+        {
+          "type": "p",
+          "text": "• **排 C**：取 $D=\\mathbb{R}$，$f(x)=0$（有最小值），$g(x)=x$（无最小值），则 $A_f\\cup A_g$ 包含任意负的 $y$ 值，没有最低点。"
+        },
+        {
+          "type": "p",
+          "text": "综上，选 **D**。"
+        }
+      ]
+    },
+    "q19": {
+      "topics": [
+        "三角函数解析式与导数切线",
+        "三角方程根的个数",
+        "周期窗口与分类讨论"
+      ],
+      "knowledge": [
+        "第（1）问用零点定初相 $\\varphi\\in(0,\\pi)$，再用导数 $f'(0)$ 与函数值 $f(0)$ 写切线方程；",
+        "第（2）问换元 $t=\\dfrac{2}{3}x+\\varphi$，把 $x\\in[0,2026\\pi)$ 变成长度固定的滑动窗口 $[\\varphi,\\,\\varphi+\\dfrac{4052\\pi}{3})$，按整周期 $2\\pi$ 拆出 $675$ 个完整周期加一段余长 $\\dfrac{2\\pi}{3}$ 来数根。"
+      ],
+      "idea": "第（1）问直接代入定 $\\varphi$ 再求导写切线；第（2）问的关键是将总区间长度 $\\dfrac{4052\\pi}{3}$ 拆为 $675$ 个整周期 $2\\pi$ 与余长 $\\dfrac{2\\pi}{3}$——每个整周期内 $\\sin t=\\dfrac{\\sqrt{2}}{2}$ 恰有 $2$ 个根（共 $1350$ 个），问题即转化为余下长度为 $\\dfrac{2\\pi}{3}$ 的区间内恰有 $1$ 个根。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）定参数 $\\varphi$ 并求 $x=0$ 处的切线方程"
+        },
+        {
+          "type": "p",
+          "text": "当 $\\omega=2$ 时，$f(x)=\\sin(2x+\\varphi)$。由 $f\\!\\left(\\dfrac{\\pi}{12}\\right)=0$ 得 $\\sin\\!\\left(\\dfrac{\\pi}{6}+\\varphi\\right)=0$，故 $\\dfrac{\\pi}{6}+\\varphi=k\\pi$（$k\\in\\mathbb{Z}$）。因为 $0<\\varphi<\\pi$，所以 $\\dfrac{\\pi}{6}<\\dfrac{\\pi}{6}+\\varphi<\\dfrac{7\\pi}{6}$，只能取 $k=1$，解得 $\\varphi=\\dfrac{5\\pi}{6}$。"
+        },
+        {
+          "type": "p",
+          "text": "于是 $f(x)=\\sin\\!\\left(2x+\\dfrac{5\\pi}{6}\\right)$，求导得 $f'(x)=2\\cos\\!\\left(2x+\\dfrac{5\\pi}{6}\\right)$。在 $x=0$ 处："
+        },
+        {
+          "type": "math",
+          "tex": "f(0)=\\sin\\dfrac{5\\pi}{6}=\\dfrac{1}{2},\\qquad f'(0)=2\\cos\\dfrac{5\\pi}{6}=-\\sqrt{3}."
+        },
+        {
+          "type": "p",
+          "text": "故 $f(x)$ 在 $x=0$ 处的切线方程为 $y=-\\sqrt{3}x+\\dfrac{1}{2}$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）换元拆周期，把 1351 个解化为余长 $\\dfrac{2\\pi}{3}$ 内恰有 1 个解"
+        },
+        {
+          "type": "p",
+          "text": "由最小正周期 $T=\\dfrac{2\\pi}{\\omega}=3\\pi$，得 $\\omega=\\dfrac{2}{3}$，故 $f(x)=\\sin\\!\\left(\\dfrac{2}{3}x+\\varphi\\right)$。令 $t=\\dfrac{2}{3}x+\\varphi$，当 $x\\in[0,2026\\pi)$ 时，$t$ 遍历左闭右开区间 $\\left[\\varphi,\\,\\varphi+\\dfrac{4052\\pi}{3}\\right)$。"
+        },
+        {
+          "type": "p",
+          "text": "把区间长度按 $2\\pi$ 分解："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{4052\\pi}{3}=1350\\pi+\\dfrac{2\\pi}{3}=675\\times 2\\pi+\\dfrac{2\\pi}{3}."
+        },
+        {
+          "type": "p",
+          "text": "方程 $\\sin t=\\dfrac{\\sqrt{2}}{2}$ 在任意长度为 $2\\pi$ 的左闭右开区间内都**恰好有 $2$ 个解**（对应 $t=\\dfrac{\\pi}{4}+2k\\pi$ 与 $t=\\dfrac{3\\pi}{4}+2k\\pi$），因此前 $675$ 个整周期 $[\\varphi,\\,\\varphi+1350\\pi)$ 内恰好贡献 $675\\times 2=1350$ 个解。"
+        },
+        {
+          "type": "p",
+          "text": "于是原区间内恰好有 $1351$ 个解，等价于最后这段长度为 $\\dfrac{2\\pi}{3}$ 的半开区间（模 $2\\pi$ 同余于 $\\left[\\varphi,\\,\\varphi+\\dfrac{2\\pi}{3}\\right)$）内**恰好有 $1$ 个解**。"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-spring/q19_tikz.svg",
+          "caption": "图 Q19：在一个周期 $[0,2\\pi)$ 内，解点为 $\\frac{\\pi}{4}$ 与 $\\frac{3\\pi}{4}$；长度为 $\\frac{2\\pi}{3}$ 的滑动窗口 $[\\varphi,\\varphi+\\frac{2\\pi}{3})$ 恰含 1 个解点的两段合法位置"
+        },
+        {
+          "type": "step",
+          "title": "第三步：按 $\\varphi\\in(0,\\pi)$ 所在区间分类解不等式"
+        },
+        {
+          "type": "p",
+          "text": "在 $[0,2\\pi)$ 内，方程的两个解点为 $t_1=\\dfrac{\\pi}{4}$ 与 $t_2=\\dfrac{3\\pi}{4}$（间距 $\\dfrac{\\pi}{2}<\\dfrac{2\\pi}{3}$），下一个解点为 $t_3=\\dfrac{9\\pi}{4}$。注意到区间左闭右开，端点处若重合需仔细判断："
+        },
+        {
+          "type": "p",
+          "text": "• **当 $0<\\varphi\\le\\dfrac{\\pi}{4}$ 时**：窗口内一定已包含 $t_1=\\dfrac{\\pi}{4}$。为使恰有 $1$ 个解，右端点 $\\varphi+\\dfrac{2\\pi}{3}$ 必须不超过 $t_2=\\dfrac{3\\pi}{4}$（因为右端点开区间，取等时不含 $t_2$）："
+        },
+        {
+          "type": "math",
+          "tex": "\\varphi+\\dfrac{2\\pi}{3}\\le\\dfrac{3\\pi}{4} \\implies \\varphi\\le\\dfrac{\\pi}{12},\\qquad \\text{故 } 0<\\varphi\\le\\dfrac{\\pi}{12}."
+        },
+        {
+          "type": "p",
+          "text": "• **当 $\\dfrac{\\pi}{4}<\\varphi\\le\\dfrac{3\\pi}{4}$ 时**：窗口已越过 $t_1=\\dfrac{\\pi}{4}$，但包含 $t_2=\\dfrac{3\\pi}{4}$；右端点 $\\varphi+\\dfrac{2\\pi}{3}\\le\\dfrac{3\\pi}{4}+\\dfrac{2\\pi}{3}=\\dfrac{17\\pi}{12}<\\dfrac{9\\pi}{4}$，不可能碰到 $t_3$，故此段**全部满足**，得 $\\dfrac{\\pi}{4}<\\varphi\\le\\dfrac{3\\pi}{4}$。"
+        },
+        {
+          "type": "p",
+          "text": "• **当 $\\dfrac{3\\pi}{4}<\\varphi<\\pi$ 时**：窗口已越过 $t_2=\\dfrac{3\\pi}{4}$，且右端点 $\\varphi+\\dfrac{2\\pi}{3}<\\dfrac{5\\pi}{3}<\\dfrac{9\\pi}{4}$，窗口内有 $0$ 个解，舍去。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$\\varphi$ 的取值范围为 $\\left(0,\\dfrac{\\pi}{12}\\right]\\cup\\left(\\dfrac{\\pi}{4},\\dfrac{3\\pi}{4}\\right]$。"
+        }
+      ]
+    },
+    "q20": {
+      "topics": [
+        "等轴双曲线离心率",
+        "中点坐标与直线方程",
+        "联立韦达定理与向量垂直存在性"
+      ],
+      "knowledge": [
+        "第（1）（2）问分别用 $c^2=a^2+b^2$ 与中点坐标公式代入双曲线方程求解，注意“$B$ 在右支上”用于确定平方根的正负号；",
+        "第（3）问因直线过 $x$ 轴定点 $M(m,0)$ 且非竖直，反设 $x=ny+m$ 可一次排除竖直直线并方便把 $\\overrightarrow{F_1A'}\\cdot\\overrightarrow{F_2B}=0$ 化为关于 $n^2$ 和 $m$ 的简洁关系；",
+        "存在直线 $l$ 的充要条件是所解出的 $n^2$ 同时满足 $n^2>0$（不垂直 $x$ 轴）、$n^2\\neq 1$（不平行渐近线，确保有两个交点）和 $\\Delta>0$。"
+      ],
+      "idea": "前两问直接按公式计算；第（3）问设直线 $x=ny+m$ 与双曲线联立，将 $\\overrightarrow{F_1A'}\\cdot\\overrightarrow{F_2B}=0$ 展开并代入韦达定理，解得 $n^2=(m-1)^2$，再逐一验证判别式 $\\Delta>0$、$n\\neq 0$ 与 $n^2\\neq 1$ 确定 $m$ 的范围。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）求双曲线 $\\Gamma$ 的离心率"
+        },
+        {
+          "type": "p",
+          "text": "由 $\\dfrac{x^2}{2}-\\dfrac{y^2}{2}=1$ 知 $a^2=2$，$b^2=2$，故 $c=\\sqrt{a^2+b^2}=2$，离心率 $e=\\dfrac{c}{a}=\\dfrac{2}{\\sqrt{2}}=\\sqrt{2}$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）用中点坐标代入双曲线求 $m$ 与斜率"
+        },
+        {
+          "type": "p",
+          "text": "由 $A(\\sqrt{3},1)$、$M(m,0)$ 及 $B$ 为 $AM$ 中点，得 $B\\left(\\dfrac{\\sqrt{3}+m}{2},\\dfrac{1}{2}\\right)$。将 $B$ 代入 $x^2-y^2=2$："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{(\\sqrt{3}+m)^2}{4}-\\dfrac{1}{4}=2 \\implies (\\sqrt{3}+m)^2=9."
+        },
+        {
+          "type": "p",
+          "text": "因为 $B$ 在双曲线右支上，横坐标 $\\dfrac{\\sqrt{3}+m}{2}>0$，所以 $\\sqrt{3}+m=3$，即 $m=3-\\sqrt{3}$。于是直线 $l$（即直线 $AM$）的斜率为"
+        },
+        {
+          "type": "math",
+          "tex": "k=\\dfrac{1-0}{\\sqrt{3}-(3-\\sqrt{3})}=\\dfrac{1}{2\\sqrt{3}-3}=\\dfrac{2\\sqrt{3}+3}{3}."
+        },
+        {
+          "type": "step",
+          "title": "（3）反设直线联立，把垂直条件化为 $n^2=(m-1)^2$ 并验证交点条件"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-spring/q20_tikz.svg",
+          "caption": "图 Q20：过 $M(m,0)$ 的直线 $l$ 交双曲线于 $A,B$，$A'$ 为 $A$ 关于 $y$ 轴的对称点，满足 $\\overrightarrow{F_1A'}\\perp\\overrightarrow{F_2B}$"
+        },
+        {
+          "type": "p",
+          "text": "双曲线焦点为 $F_1(-2,0),F_2(2,0)$。若直线 $l$ 斜率为 $0$（即 $x$ 轴），则 $A,A',B$ 均在 $x$ 轴上，$\\overrightarrow{F_1A'}$ 与 $\\overrightarrow{F_2B}$ 共线且非零，不可能垂直。"
+        },
+        {
+          "type": "p",
+          "text": "因此直线 $l$ 斜率存在且非零，设 $l:x=ny+m$（$n\\neq 0$），交双曲线于 $A(x_1,y_1),B(x_2,y_2)$，则 $A'(-x_1,y_1)$。将 $x=ny+m$ 代入 $x^2-y^2=2$ 整理得"
+        },
+        {
+          "type": "math",
+          "tex": "(n^2-1)y^2+2nmy+(m^2-2)=0."
+        },
+        {
+          "type": "p",
+          "text": "直线与双曲线交于不同两点的充要条件是二次项系数 $n^2-1\\neq 0$ 且判别式"
+        },
+        {
+          "type": "math",
+          "tex": "\\Delta=4n^2m^2-4(n^2-1)(m^2-2)=4(m^2+2n^2-2)>0."
+        },
+        {
+          "type": "p",
+          "text": "由韦达定理，$y_1+y_2=-\\dfrac{2nm}{n^2-1}$，$y_1y_2=\\dfrac{m^2-2}{n^2-1}$。再由 $\\overrightarrow{F_1A'}=(-x_1+2,y_1)$、$\\overrightarrow{F_2B}=(x_2-2,y_2)$，将垂直条件 $\\overrightarrow{F_1A'}\\cdot\\overrightarrow{F_2B}=0$ 展开："
+        },
+        {
+          "type": "math",
+          "tex": "(-x_1+2)(x_2-2)+y_1y_2=-x_1x_2+2(x_1+x_2)-4+y_1y_2=0."
+        },
+        {
+          "type": "p",
+          "text": "把 $x_1=ny_1+m$、$x_2=ny_2+m$ 代入，得 $x_1x_2=n^2y_1y_2+nm(y_1+y_2)+m^2$ 及 $x_1+x_2=n(y_1+y_2)+2m$，整理上式为"
+        },
+        {
+          "type": "math",
+          "tex": "(1-n^2)y_1y_2+n(2-m)(y_1+y_2)-(m-2)^2=0."
+        },
+        {
+          "type": "p",
+          "text": "代入韦达定理，第一项 $(1-n^2)y_1y_2=-(m^2-2)$，与 $-(m-2)^2=-m^2+4m-4$ 合并恰好得 $-2(m-1)^2$："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{2n^2m(m-2)}{n^2-1}-2(m-1)^2=0 \\iff n^2m(m-2)=(n^2-1)(m-1)^2."
+        },
+        {
+          "type": "p",
+          "text": "展开右边 $n^2(m^2-2m+1)-(m-1)^2$，与左边 $n^2(m^2-2m)$ 相消，解得"
+        },
+        {
+          "type": "math",
+          "tex": "n^2=(m-1)^2."
+        },
+        {
+          "type": "p",
+          "text": "最后检验存在实数 $n$ 的三个约束条件（已知 $m>0$）："
+        },
+        {
+          "type": "p",
+          "text": "• $\\Delta>0$：$m^2+2(m-1)^2-2=3m^2-4m=m(3m-4)>0\\implies m>\\dfrac{4}{3}$；"
+        },
+        {
+          "type": "p",
+          "text": "• $n\\neq 0$：$(m-1)^2>0\\iff m\\neq 1$（已被 $m>\\dfrac{4}{3}$ 自动满足）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n^2\\neq 1$：$(m-1)^2\\neq 1\\iff m\\neq 0$ 且 $m\\neq 2$。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$m$ 的取值范围为 $\\left(\\dfrac{4}{3},2\\right)\\cup(2,+\\infty)$。"
+        }
+      ]
+    },
+    "q21": {
+      "topics": [
+        "函数新定义（性质 P）",
+        "分段函数恒成立与参数唯一性",
+        "偶函数与值域夹逼反证"
+      ],
+      "knowledge": [
+        "性质 $P$ 的直观含义：“离原点越远，函数值严格越大”——因此绝对值相同但正负相反的两侧不能互相“插队”；",
+        "第（2）问先用 $x_1=0$ 定出 $a<0,b\\ge 0$，再由正负两侧趋近同一绝对值推得 $b=0$ 与 $a=-1$；",
+        "第（3）问充分性采用反证法：若某处 $f(x_0)\\neq f(-x_0)$，则性质 $P$ 使其余各点的函数值均落在开区间 $(m,M)$ 之外，从而值域中出现空缺，与值域为 $[0,1)$ 矛盾。"
+      ],
+      "idea": "性质 $P$ 即“离 $y$ 轴越远，函数值越大”。第（2）问比较左右两侧的函数值大小推得 $b=0$、$a=-1$；第（3）问用反证法：若 $f(x_0)$ 与 $f(-x_0)$ 不相等，则更靠近原点的函数值均不高于较小者、更远离原点的均不低于较大者，两值之间的开区间在值域中出现空缺，与值域 $[0,1)$ 矛盾。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）举反例判断 $f(x)=\\mathrm{e}^x$ 不具有性质 $P$"
+        },
+        {
+          "type": "p",
+          "text": "$f(x)=\\mathrm{e}^x$ 在负半轴上越远离原点（$x$ 越负）函数值反而越小，因此**不具有性质 $P$**。"
+        },
+        {
+          "type": "p",
+          "text": "反例：取 $x_1=-1$，$x_2=-2$，满足 $|x_1|=1<2=|x_2|$，但 $f(-1)=\\mathrm{e}^{-1}>\\mathrm{e}^{-2}=f(-2)$，违反性质 $P$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）先定符号，再跨侧取点双向夹逼求 $a,b$"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2026-spring/q21_tikz.svg",
+          "caption": "图 Q21：左图为分段函数若有截距 $b>0$ 或斜率不对称，必存在 $|x_1|<|x_2|$ 却 $f(x_1)>f(x_2)$；右图为若 $f(-x_0)<f(x_0)$，则 $(m,M)$ 形成值域断层"
+        },
+        {
+          "type": "p",
+          "text": "**① 定粗范围**：在性质 $P$ 中取 $x_1=0$，则对一切 $x_2\\neq 0$ 有 $f(0)<f(x_2)$，其中 $f(0)=0$："
+        },
+        {
+          "type": "p",
+          "text": "• 当 $x_2<0$ 时，$ax_2>0\\implies a<0$；"
+        },
+        {
+          "type": "p",
+          "text": "• 当 $x_2>0$ 时，$x_2+b>0$ 对一切 $x_2>0$ 恒成立 $\\implies b\\ge 0$。"
+        },
+        {
+          "type": "p",
+          "text": "**② 反证 $b=0$**：若 $b>0$，取负点 $x_2=\\dfrac{b}{a}<0$，则 $f(x_2)=a\\cdot\\dfrac{b}{a}=b$；再取正点 $x_1=-\\dfrac{b}{2a}>0$，此时 $|x_1|=\\dfrac{|x_2|}{2}<|x_2|$，但 $f(x_1)=x_1+b>b=f(x_2)$，与性质 $P$ 矛盾。故必有 $b=0$。"
+        },
+        {
+          "type": "p",
+          "text": "**③ 双向夹逼 $a=-1$**：此时 $f(x)=\\begin{cases}ax,&x\\le 0,\\\\ x,&x>0.\\end{cases}$ 对任意正数 $t>0$ 与 $\\varepsilon>0$："
+        },
+        {
+          "type": "p",
+          "text": "• 取 $x_1=t>0$，$x_2=-(t+\\varepsilon)<0$，有 $|x_1|<|x_2|$，故 $f(x_1)<f(x_2)\\implies t<-a(t+\\varepsilon)$，即 $-a>\\dfrac{t}{t+\\varepsilon}$。令 $\\varepsilon\\to 0^+$，得 $-a\\ge 1\\implies a\\le -1$；"
+        },
+        {
+          "type": "p",
+          "text": "• 取 $x_1=-t<0$，$x_2=t+\\varepsilon>0$，有 $|x_1|<|x_2|$，故 $f(x_1)<f(x_2)\\implies -at<t+\\varepsilon$，即 $-a<\\dfrac{t+\\varepsilon}{t}$。令 $\\varepsilon\\to 0^+$，得 $-a\\le 1\\implies a\\ge -1$。"
+        },
+        {
+          "type": "p",
+          "text": "两式合并得 $a=-1,b=0$。检验：此时 $f(x)=|x|$，直接满足 $|x_1|<|x_2|\\implies f(x_1)<f(x_2)$，具有性质 $P$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）证明“$f(x)$ 是偶函数 $\\iff f(x)$ 具有性质 $P$”"
+        },
+        {
+          "type": "p",
+          "text": "**必要性（偶函数 $\\implies$ 性质 $P$）**：若 $f(x)$ 是偶函数，则对一切 $x\\in\\mathbb{R}$ 有 $f(x)=f(|x|)$。当 $|x_1|<|x_2|$ 时，因为 $0\\le |x_1|<|x_2|$ 且 $f(x)$ 在 $[0,+\\infty)$ 上严格递增，故"
+        },
+        {
+          "type": "math",
+          "tex": "f(x_1)=f(|x_1|)<f(|x_2|)=f(x_2),"
+        },
+        {
+          "type": "p",
+          "text": "即 $f(x)$ 具有性质 $P$。"
+        },
+        {
+          "type": "p",
+          "text": "**充分性（性质 $P \\implies$ 偶函数）**：用反证法。假设 $f(x)$ 不是偶函数，则存在 $x_0>0$ 使得 $f(x_0)\\neq f(-x_0)$。记两值中较小者为 $m=\\min\\{f(x_0),f(-x_0)\\}$，较大者为 $M=\\max\\{f(x_0),f(-x_0)\\}$，由值域为 $[0,1)$ 知 $0\\le m<M<1$。"
+        },
+        {
+          "type": "p",
+          "text": "考察中点值 $y^*=\\dfrac{m+M}{2}\\in(0,1)$，它必落在值域 $[0,1)$ 内。然而对任意 $x\\in\\mathbb{R}$ 分三类检验："
+        },
+        {
+          "type": "p",
+          "text": "• 若 $|x|<x_0$，因为 $|\\pm x_0|=x_0>|x|$，由性质 $P$ 知 $f(x)<f(x_0)$ 且 $f(x)<f(-x_0)$，故 $f(x)<m<y^*$；"
+        },
+        {
+          "type": "p",
+          "text": "• 若 $|x|>x_0$，同理由性质 $P$ 知 $f(x)>f(x_0)$ 且 $f(x)>f(-x_0)$，故 $f(x)>M>y^*$；"
+        },
+        {
+          "type": "p",
+          "text": "• 若 $|x|=x_0$，则 $f(x)$ 只取 $m$ 或 $M$，均不等于 $y^*$。"
+        },
+        {
+          "type": "p",
+          "text": "这说明没有任何 $x\\in\\mathbb{R}$ 满足 $f(x)=y^*$，与 $y^*\\in(0,1)\\subseteq[0,1)$（$f$ 的值域）矛盾。故对一切 $x_0>0$ 必有 $f(-x_0)=f(x_0)$，即 $f(x)$ 是偶函数。"
+        }
+      ]
+    }
+  }
+}

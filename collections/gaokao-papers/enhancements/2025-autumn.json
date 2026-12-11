@@ -1,0 +1,526 @@
+{
+  "paper": "2025-autumn",
+  "title": "2025 年上海秋考数学真题 · 中难题精修底稿",
+  "questions": {
+    "q10": {
+      "topics": [
+        "复数与共轭复数运算",
+        "复数模的几何意义",
+        "点到线段的最短距离"
+      ],
+      "idea": "将 $z^2=(\\bar{z})^2$ 移项因式分解得 $ab=0$，可知动点 $Z$ 位于复平面实轴线段 $[-1,1]$ 与虚轴线段 $[-\\mathrm{i},\\mathrm{i}]$ 组成的十字线段上。求 $|z-2-3\\mathrm{i}|$ 即求定点 $E(2,3)$ 到该十字线段的最短距离，比较到两个近端点的距离即可。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：把复数方程翻译成复平面上的轨迹“十字架”"
+        },
+        {
+          "type": "p",
+          "text": "设 $z=a+b\\mathrm{i}$（$a,b\\in\\mathbb{R}$），则 $\\bar{z}=a-b\\mathrm{i}$。由 $z^2=(\\bar{z})^2$ 得"
+        },
+        {
+          "type": "math",
+          "tex": "(a^2-b^2)+2ab\\mathrm{i}=(a^2-b^2)-2ab\\mathrm{i} \\iff 4ab\\mathrm{i}=0 \\iff ab=0."
+        },
+        {
+          "type": "p",
+          "text": "结合 $|z|\\le 1$，得 $z$ 对应的点 $Z(a,b)$ 位于两条线段上：实轴上的 $[-1,1]$（$b=0,-1\\le a\\le 1$）或虚轴上的 $[-1,1]$（$a=0,-1\\le b\\le 1$）。"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2025-autumn/q10_tikz.svg",
+          "caption": "图 Q10：动点 $Z$ 在“十字架”线段上移动，到定点 $E(2,3)$ 的最近点是虚轴上端点 $(0,1)$，距离为 $2\\sqrt{2}$"
+        },
+        {
+          "type": "step",
+          "title": "第二步：分别求定点 $E(2,3)$ 到两条线段的最短距离"
+        },
+        {
+          "type": "p",
+          "text": "目标 $|z-2-3\\mathrm{i}|=|ZE|$ 为点 $Z(a,b)$ 到 $E(2,3)$ 的距离："
+        },
+        {
+          "type": "p",
+          "text": "• 当 $Z$ 在实轴线段上（$b=0,a\\in[-1,1]$）时，$|ZE|=\\sqrt{(a-2)^2+9}$ 在 $a=1$ 处最小，为 $\\sqrt{1+9}=\\sqrt{10}$；"
+        },
+        {
+          "type": "p",
+          "text": "• 当 $Z$ 在虚轴线段上（$a=0,b\\in[-1,1]$）时，$|ZE|=\\sqrt{4+(b-3)^2}$ 在 $b=1$ 处最小，为 $\\sqrt{4+4}=2\\sqrt{2}$。"
+        },
+        {
+          "type": "p",
+          "text": "比较得 $2\\sqrt{2}<\\sqrt{10}$，故 $|z-2-3\\mathrm{i}|$ 的最小值为 $2\\sqrt{2}$。"
+        }
+      ]
+    },
+    "q11": {
+      "topics": [
+        "解三角形实际应用",
+        "平行光线与仰角",
+        "勾股定理建方程"
+      ],
+      "idea": "先用 $A$ 处水平影子算出太阳光线的仰角正切 $\\tan\\alpha=\\dfrac{1}{0.4}=2.5$；再把 $B$ 处竖杆、斜坡影子与阳光放进同一个竖直截面直角三角形中，设斜面影子端点 $E$ 比杆脚 $B$ 低 $y$ 米，列一个关于 $y$ 的勾股方程即可算出坡角 $\\theta$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由 $A$ 处水平影长求太阳光线的仰角正切"
+        },
+        {
+          "type": "p",
+          "text": "设太阳光线与水平面的夹角（仰角）为 $\\alpha$。$A$ 处杆高 $1\\text{ 米}$、水平影长 $0.4\\text{ 米}$，由直角三角形得"
+        },
+        {
+          "type": "math",
+          "tex": "\\tan\\alpha=\\dfrac{1}{0.4}=\\dfrac{5}{2}."
+        },
+        {
+          "type": "step",
+          "title": "第二步：在 $B$ 处竖直截面中建直角三角形列方程"
+        },
+        {
+          "type": "p",
+          "text": "在包含 $B$ 处竖杆 $BC$（$BC=1$）与阳光的竖直截面中，设斜面影子的终点为 $E$，则斜面影长 $BE=0.45$。过 $E$ 作水平线交直线 $BC$ 于 $D$（$D$ 在 $B$ 下方，因影子沿斜面向下延长，长于水平影长 $0.4$）。"
+        },
+        {
+          "type": "p",
+          "text": "设 $BD=y$（$y>0$），则 $CD=1+y$。在 $\\mathrm{Rt}\\triangle CDE$ 中，$\\angle CED=\\alpha$，故水平边"
+        },
+        {
+          "type": "math",
+          "tex": "DE=\\dfrac{CD}{\\tan\\alpha}=\\dfrac{2}{5}(1+y)."
+        },
+        {
+          "type": "p",
+          "text": "在 $\\mathrm{Rt}\\triangle BDE$ 中，$BD^2+DE^2=BE^2$，代入数据得"
+        },
+        {
+          "type": "math",
+          "tex": "y^2+\\dfrac{4}{25}(1+y)^2=0.45^2 \\implies 29y^2+8y+4-25\\times 0.2025=0 \\implies 29y^2+8y-1.0625=0."
+        },
+        {
+          "type": "p",
+          "text": "取正根得 $y=\\dfrac{-8+\\sqrt{64+123.25}}{58}\\approx 0.0980$。在 $\\mathrm{Rt}\\triangle BDE$ 中，$\\sin\\theta=\\dfrac{BD}{BE}=\\dfrac{y}{0.45}\\approx 0.2178$，解得坡角 $\\theta\\approx 12.58^\\circ$。"
+        }
+      ]
+    },
+    "q12": {
+      "topics": [
+        "符号函数与向量数量积",
+        "平面向量坐标化",
+        "三角辅助角求值域"
+      ],
+      "idea": "三个取值于 $\\{-1,0,1\\}$ 的符号数之和为 $0$，先排除“全为 $0$”（平面内不存在三个两两垂直的向量），故三者必为 $-1,0,1$ 各一个。将垂直的一对单位向量取为 $(1,0),(0,1)$，第三个单位向量落在第四象限圆弧上，用辅助角公式即可求范围。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由符号函数和为 $0$，锁定三个数量积的正负零组合"
+        },
+        {
+          "type": "p",
+          "text": "由 $f(x)\\in\\{-1,0,1\\}$ 且 $f(\\boldsymbol{a}\\cdot\\boldsymbol{b})+f(\\boldsymbol{b}\\cdot\\boldsymbol{c})+f(\\boldsymbol{c}\\cdot\\boldsymbol{a})=0$，只有两种可能：全为 $0$，或恰好为 $-1,0,1$ 的一个排列。"
+        },
+        {
+          "type": "p",
+          "text": "若全为 $0$，则 $\\boldsymbol{a},\\boldsymbol{b},\\boldsymbol{c}$ 在同一平面内两两垂直，这不可能。因此三者必为 $-1,0,1$ 各一个，不妨设"
+        },
+        {
+          "type": "math",
+          "tex": "\\boldsymbol{b}\\cdot\\boldsymbol{c}=0,\\qquad \\boldsymbol{a}\\cdot\\boldsymbol{b}>0,\\qquad \\boldsymbol{a}\\cdot\\boldsymbol{c}<0."
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2025-autumn/q12_tikz.svg",
+          "caption": "图 Q12：固定 $\\boldsymbol{b}=(1,0),\\boldsymbol{c}=(0,1)$，则 $\\boldsymbol{a}$ 落在第四象限开弧上，$|\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}|$ 在 $(1,\\sqrt{5})$ 内变化"
+        },
+        {
+          "type": "step",
+          "title": "第二步：建系坐标化并用辅助角公式求模长范围"
+        },
+        {
+          "type": "p",
+          "text": "以垂直的单位向量 $\\boldsymbol{b},\\boldsymbol{c}$ 为正交基建系，设 $\\boldsymbol{b}=(1,0)$，$\\boldsymbol{c}=(0,1)$，$\\boldsymbol{a}=(\\cos\\theta,\\sin\\theta)$。由 $\\boldsymbol{a}\\cdot\\boldsymbol{b}=\\cos\\theta>0$ 且 $\\boldsymbol{a}\\cdot\\boldsymbol{c}=\\sin\\theta<0$，知 $\\theta\\in\\left(\\dfrac{3\\pi}{2},2\\pi\\right)$。"
+        },
+        {
+          "type": "p",
+          "text": "计算合向量 $\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}=(1+\\cos\\theta,\\,1+\\sin\\theta)$ 的模长平方："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned}|\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}|^2 &= (1+\\cos\\theta)^2+(1+\\sin\\theta)^2 \\\\ &= 3+2(\\cos\\theta+\\sin\\theta)=3+2\\sqrt{2}\\sin\\!\\left(\\theta+\\dfrac{\\pi}{4}\\right).\\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "因为 $\\theta\\in\\left(\\dfrac{3\\pi}{2},2\\pi\\right)$，所以 $\\theta+\\dfrac{\\pi}{4}\\in\\left(\\dfrac{7\\pi}{4},\\dfrac{9\\pi}{4}\\right)$。在此区间内正弦函数严格递增，从端点值 $\\sin\\dfrac{7\\pi}{4}=-\\dfrac{\\sqrt{2}}{2}$ 增至 $\\sin\\dfrac{9\\pi}{4}=\\dfrac{\\sqrt{2}}{2}$，故 $\\sin\\!\\left(\\theta+\\dfrac{\\pi}{4}\\right)\\in\\left(-\\dfrac{\\sqrt{2}}{2},\\dfrac{\\sqrt{2}}{2}\\right)$。"
+        },
+        {
+          "type": "p",
+          "text": "代入得 $|\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}|^2\\in(3-2,3+2)=(1,5)$，开方即得 $|\\boldsymbol{a}+\\boldsymbol{b}+\\boldsymbol{c}|$ 的取值范围是 $(1,\\sqrt{5})$。"
+        }
+      ]
+    },
+    "q15": {
+      "topics": [
+        "等轴双曲线与渐近线",
+        "点到直线距离与三角形面积",
+        "函数单调性与无界趋近"
+      ],
+      "idea": "底边 $AB$ 长度固定，且直线 $AB:y=x+1$ **平行于双曲线渐近线 $y=x$**。因此动点 $C$ 沿第一象限右支趋于无穷远时，无限趋近渐近线 $y=x$ 但永不相交，高从顶点 $(1,0)$ 处的最大值严格递减、无限逼近下确界而取不到最小值。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：写出底边 $AB$ 方程并表达高 $h$"
+        },
+        {
+          "type": "p",
+          "text": "由 $A(0,1)$、$B(1,2)$ 得 $|AB|=\\sqrt{2}$，直线 $AB$ 的方程为 $y=x+1$，即 $x-y+1=0$。"
+        },
+        {
+          "type": "p",
+          "text": "设动点 $C(x,y)$ 在 $\\Gamma:x^2-y^2=1$（$x\\ge 1,y\\ge 0$）上，则 $x=\\sqrt{y^2+1}>y$，所以 $x-y+1>0$。点 $C$ 到直线 $AB$ 的距离为"
+        },
+        {
+          "type": "math",
+          "tex": "h=\\dfrac{|x-y+1|}{\\sqrt{2}}=\\dfrac{\\sqrt{y^2+1}-y+1}{\\sqrt{2}}=\\dfrac{1}{\\sqrt{2}}\\left(\\dfrac{1}{\\sqrt{y^2+1}+y}+1\\right)."
+        },
+        {
+          "type": "step",
+          "title": "第二步：用分子有理化直接判断单调性与最值存在性"
+        },
+        {
+          "type": "p",
+          "text": "当 $y\\ge 0$ 增大时，分母 $\\sqrt{y^2+1}+y$ 从 $1$ 严格递增到 $+\\infty$，因此 $\\dfrac{1}{\\sqrt{y^2+1}+y}$ 从 $1$ 严格递减并无限趋近于 $0$（但永远大于 $0$）。"
+        },
+        {
+          "type": "p",
+          "text": "由此 $h\\in\\left(\\dfrac{1}{\\sqrt{2}},\\sqrt{2}\\right]$，对应面积 $S_{\\triangle ABC}=\\dfrac{1}{2}|AB|\\cdot h\\in\\left(\\dfrac{1}{2},1\\right]$：在顶点 $C(1,0)$ 处取到**最大值 $1$**，但**没有最小值**。故选 **A**。"
+        }
+      ]
+    },
+    "q16": {
+      "topics": [
+        "线段凸组合与三角形三边关系",
+        "指数函数与一次函数增长比较",
+        "导数求零点个数"
+      ],
+      "idea": "因 $c_n$ 是 $a_n$ 与 $b_n$ 的任意加权平均（介于两者之间），要使其在区间 $[\\min(a_n,b_n),\\max(a_n,b_n)]$ 内任意取值均可构成三角形，最不利情形为 $c_n$ 取到较小边——此时只需满足“较小边的 $2$ 倍大于较大边”。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：把“对任意 $\\lambda\\in[0,1]$ 构成三角形”等价化简"
+        },
+        {
+          "type": "p",
+          "text": "对正整数 $n$，$a_n=10n-9>0$，$b_n=2^n>0$。当 $\\lambda$ 取遍 $[0,1]$ 时，$c_n=\\lambda a_n+(1-\\lambda)b_n$ 恰好取遍闭区间 $[\\min(a_n,b_n),\\,\\max(a_n,b_n)]$。"
+        },
+        {
+          "type": "p",
+          "text": "因为 $c_n\\le\\max(a_n,b_n)<a_n+b_n$ 自动成立，三边构成三角形的充要条件是“最大边严格小于另两边之和”，也就是最小边的 $2$ 倍大于最大边："
+        },
+        {
+          "type": "math",
+          "tex": "\\min(a_n,b_n)+c_n>\\max(a_n,b_n)\\ \\forall c_n\\in[\\min,\\max] \\iff 2\\min(a_n,b_n)>\\max(a_n,b_n),"
+        },
+        {
+          "type": "p",
+          "text": "等价于同时满足 $2a_n>b_n$ 且 $2b_n>a_n$（即 $\\dfrac{1}{2}<\\dfrac{b_n}{a_n}<2$）。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：逐项检验并证明 $n\\ge 7$ 后指数永久甩开线性项"
+        },
+        {
+          "type": "p",
+          "text": "列表检查前 $7$ 项是否同时满足 $2a_n>b_n$ 与 $2b_n>a_n$："
+        },
+        {
+          "type": "p",
+          "text": "• $n=1$：$a_1=1,b_1=2$，$2a_1=2\\not> b_1$（不成立）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n=2$：$a_2=11,b_2=4$，$2b_2=8\\not> a_2$（不成立）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n=3$：$a_3=21,b_3=8$，$2b_3=16\\not> a_3$（不成立）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n=4$：$a_4=31,b_4=16$，$2b_4=32>31$ 且 $2a_4=62>16$（**成立**）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n=5$：$a_5=41,b_5=32$，$2b_5=64>41$ 且 $2a_5=82>32$（**成立**）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n=6$：$a_6=51,b_6=64$，$2a_6=102>64$ 且 $2b_6=128>51$（**成立**）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n=7$：$a_7=61,b_7=128$，$2a_7=122<128=b_7$（不成立）。"
+        },
+        {
+          "type": "p",
+          "text": "再说明当 $n\\ge 7$ 时恒有 $b_n>2a_n$：令 $g(x)=2^x-2(10x-9)=2^x-20x+18$，其导数 $g'(x)=2^x\\ln 2-20$。当 $x\\ge 7$ 时 $2^x\\ln 2\\ge 128\\times 0.69>88>20$，故 $g(x)$ 在 $[7,+\\infty)$ 严格递增，从而 $g(n)\\ge g(7)=128-122=6>0$，均不满足。"
+        },
+        {
+          "type": "p",
+          "text": "综上，满足条件的正整数 $n$ 为 $4,5,6$，共 $3$ 个，故选 **B**。"
+        }
+      ]
+    },
+    "q19": {
+      "topics": [
+        "含对数函数不等式与单调性",
+        "导数因式分解",
+        "含参函数极大值存在性分类讨论"
+      ],
+      "knowledge": [
+        "第（1）问先由 $f(1)=0$ 确定参数 $m$，再化简不等式并用导数判别单调性解超越不等式；",
+        "第（2）问求导后通分因式分解 $f'(x)=\\dfrac{(2x-m)(x-1)}{x}$，在定义域 $(0,+\\infty)$ 上比较两个零点 $\\dfrac{m}{2}$ 与 $1$ 的位置关系；",
+        "存在极大值点的充要条件是导函数 $f'(x)$ 在 $(0,+\\infty)$ 内存在“先正后负”的变号零点。"
+      ],
+      "idea": "第（1）问消去 $x^2$ 后化为单调递增函数 $x+\\ln x\\ge 1$，由 $x=1$ 处取等即得解集 $[1,+\\infty)$；第（2）问求导后分子因式分解为 $(2x-m)(x-1)$，两根分别为定根 $1$ 与动根 $\\dfrac{m}{2}$，按动根相对于 $0$ 与 $1$ 的四种位置分类讨论导数符号即可。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）定参数 $m$ 并用单调性解不等式"
+        },
+        {
+          "type": "p",
+          "text": "函数定义域为 $(0,+\\infty)$。由 $f(1)=1-(m+2)+0=0$ 解得 $m=-1$，故 $f(x)=x^2-x-\\ln x$。"
+        },
+        {
+          "type": "p",
+          "text": "原不等式 $f(x)\\le x^2-1$ 化简为 $x+\\ln x\\ge 1$（$x>0$）。令 $s(x)=x+\\ln x$，则 $s'(x)=1+\\dfrac{1}{x}>0$，故 $s(x)$ 在 $(0,+\\infty)$ 上严格递增。又 $s(1)=1$，所以不等式的解集为 $[1,+\\infty)$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）求导因式分解，按两根位置分四类判极大值"
+        },
+        {
+          "type": "p",
+          "text": "对 $f(x)$ 求导并通分因式分解（$x>0$）："
+        },
+        {
+          "type": "math",
+          "tex": "f'(x)=2x-(m+2)+\\dfrac{m}{x}=\\dfrac{2x^2-(m+2)x+m}{x}=\\dfrac{(2x-m)(x-1)}{x}."
+        },
+        {
+          "type": "p",
+          "text": "因为分母 $x>0$，$f'(x)$ 的符号完全由开口向上的二次式 $(2x-m)(x-1)$ 在 $(0,+\\infty)$ 上的正负决定，两根为 $x_1=\\dfrac{m}{2}$ 与 $x_2=1$，分四类讨论："
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2025-autumn/q19_tikz.svg",
+          "caption": "图 Q19：四种参数区间下 $f'(x)$ 在 $(0,+\\infty)$ 上的符号变化示意图（仅当 $0<m<2$ 或 $m>2$ 时存在“先正后负”的极大值点）"
+        },
+        {
+          "type": "p",
+          "text": "• **当 $m\\le 0$ 时**：$\\dfrac{m}{2}\\le 0$，在 $(0,+\\infty)$ 上 $2x-m>0$ 恒成立。于是 $x\\in(0,1)$ 时 $f'(x)<0$，$x\\in(1,+\\infty)$ 时 $f'(x)>0$，$f(x)$ 只有极小值点 $x=1$，无极大值，舍去。"
+        },
+        {
+          "type": "p",
+          "text": "• **当 $0<m<2$ 时**：$0<\\dfrac{m}{2}<1$。$f'(x)$ 在 $\\left(0,\\dfrac{m}{2}\\right)$ 为正，在 $\\left(\\dfrac{m}{2},1\\right)$ 为负，在 $(1,+\\infty)$ 为正，故 $x=\\dfrac{m}{2}$ 为**极大值点**，符合题意。"
+        },
+        {
+          "type": "p",
+          "text": "• **当 $m=2$ 时**：$f'(x)=\\dfrac{2(x-1)^2}{x}\\ge 0$ 恒成立，$f(x)$ 在 $(0,+\\infty)$ 上严格递增，无极值点，舍去。"
+        },
+        {
+          "type": "p",
+          "text": "• **当 $m>2$ 时**：$\\dfrac{m}{2}>1$。$f'(x)$ 在 $(0,1)$ 为正，在 $\\left(1,\\dfrac{m}{2}\\right)$ 为负，在 $\\left(\\dfrac{m}{2},+\\infty\\right)$ 为正，故 $x=1$ 为**极大值点**，符合题意。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$m$ 的取值范围为 $(0,2)\\cup(2,+\\infty)$（即 $m>0$ 且 $m\\neq 2$）。"
+        }
+      ]
+    },
+    "q20": {
+      "topics": [
+        "椭圆基本量与向量定比分点",
+        "中垂线方程与椭圆联立",
+        "钝角条件与向量数量积"
+      ],
+      "knowledge": [
+        "第（1）（2）问分别用 $a^2=b^2+c^2$ 和向量坐标方程定出点 $P$ 再代回椭圆；",
+        "第（3）问由“$AM$ 中垂线斜率为 $2$”反推 $k_{AM}=-\\dfrac{1}{2}$ 从而锁定 $m=\\dfrac{a}{2}$，把中垂线 $l$ 完全用单参数 $a$ 表示出来；",
+        "$\\angle CMD$ 为钝角 $\\iff \\overrightarrow{MC}\\cdot\\overrightarrow{MD}<0$ 且 $M,C,D$ 不共线（同时须核验联立判别式 $\\Delta>0$ 确保有两个交点）。"
+      ],
+      "idea": "前两问直接依条件求解；第（3）问由中垂线斜率为 $2$ 确定 $m=\\dfrac{a}{2}$，使直线 $l$ 仅含单参数 $a$，联立椭圆写出韦达定理，将 $\\overrightarrow{MC}\\cdot\\overrightarrow{MD}<0$ 代入化简为 $\\dfrac{25a^2(a^2-11)}{16(4a^2+5)}<0$，解得 $a\\in(\\sqrt{5},\\sqrt{11})$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）求椭圆离心率"
+        },
+        {
+          "type": "p",
+          "text": "由题意 $b^2=5$，$c=2$，故 $a=\\sqrt{b^2+c^2}=\\sqrt{5+4}=3$，离心率 $e=\\dfrac{c}{a}=\\dfrac{2}{3}$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）用定比分点求 $P$ 坐标并代入椭圆求 $m$"
+        },
+        {
+          "type": "p",
+          "text": "当 $a=4$ 时，$A(4,0)$。设 $P(x_P,y_P)$，由 $\\overrightarrow{PA}=2\\overrightarrow{MP}$ 得 $(4-x_P,-y_P)=2(x_P,y_P-m)$，解得 $x_P=\\dfrac{4}{3}$，$y_P=\\dfrac{2m}{3}$。代入椭圆方程 $\\dfrac{x^2}{16}+\\dfrac{y^2}{5}=1$："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{1}{9}+\\dfrac{4m^2}{45}=1 \\implies \\dfrac{4m^2}{45}=\\dfrac{8}{9} \\implies m^2=10."
+        },
+        {
+          "type": "p",
+          "text": "结合 $m>0$，得 $m=\\sqrt{10}$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）写出 $AM$ 中垂线方程，联立并用 $\\overrightarrow{MC}\\cdot\\overrightarrow{MD}<0$ 求 $a$"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2025-autumn/q20_tikz.svg",
+          "caption": "图 Q20：由 $AM$ 中垂线 $l$ 斜率为 $2$ 得 $m=\\frac{a}{2}$，$l:y=2x-\\frac{3a}{4}$ 交椭圆于 $C,D$，形成钝角 $\\angle CMD$"
+        },
+        {
+          "type": "p",
+          "text": "因为 $A(a,0)$、$M(0,m)$，直线 $AM$ 的斜率 $k_{AM}=-\\dfrac{m}{a}$。由于 $AM$ 的中垂线 $l$ 斜率为 $2$，故 $-\\dfrac{m}{a}\\cdot 2=-1\\implies m=\\dfrac{a}{2}$。"
+        },
+        {
+          "type": "p",
+          "text": "此时 $M\\left(0,\\dfrac{a}{2}\\right)$，$AM$ 的中点为 $\\left(\\dfrac{a}{2},\\dfrac{a}{4}\\right)$，故中垂线 $l$ 的方程为 $y-\\dfrac{a}{4}=2\\left(x-\\dfrac{a}{2}\\right)$，即 $y=2x-\\dfrac{3a}{4}$。"
+        },
+        {
+          "type": "p",
+          "text": "联立 $l$ 与椭圆方程 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{5}=1$，消去 $y$ 并整理得"
+        },
+        {
+          "type": "math",
+          "tex": "(4a^2+5)x^2-3a^3x+\\dfrac{9a^4-80a^2}{16}=0."
+        },
+        {
+          "type": "p",
+          "text": "核验判别式：$\\Delta=9a^6-4(4a^2+5)\\cdot\\dfrac{9a^4-80a^2}{16}=\\dfrac{a^2(275a^2+400)}{4}>0$ 对一切 $a>\\sqrt{5}$ 恒成立，且 $M\\left(0,\\dfrac{a}{2}\\right)$ 不在 $l$ 上（代入 $l$ 得 $-\\dfrac{3a}{4}\\neq\\dfrac{a}{2}$），故 $C,D,M$ 必不共线。"
+        },
+        {
+          "type": "p",
+          "text": "设 $C(x_1,y_1),D(x_2,y_2)$，由韦达定理："
+        },
+        {
+          "type": "math",
+          "tex": "x_1+x_2=\\dfrac{3a^3}{4a^2+5},\\qquad x_1x_2=\\dfrac{a^2(9a^2-80)}{16(4a^2+5)}."
+        },
+        {
+          "type": "p",
+          "text": "因为 $y_i-\\dfrac{a}{2}=2x_i-\\dfrac{5a}{4}$（$i=1,2$），所以 $\\angle CMD$ 为钝角等价于 $\\overrightarrow{MC}\\cdot\\overrightarrow{MD}<0$："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned}\\overrightarrow{MC}\\cdot\\overrightarrow{MD} &= x_1x_2+\\left(2x_1-\\dfrac{5a}{4}\\right)\\left(2x_2-\\dfrac{5a}{4}\\right) \\\\ &= 5x_1x_2-\\dfrac{5a}{2}(x_1+x_2)+\\dfrac{25a^2}{16}.\\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "将韦达定理代入并通分到公分母 $16(4a^2+5)$："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned}\\overrightarrow{MC}\\cdot\\overrightarrow{MD} &= \\dfrac{5a^2(9a^2-80)-120a^4+25a^2(4a^2+5)}{16(4a^2+5)} \\\\ &= \\dfrac{25a^2(a^2-11)}{16(4a^2+5)}<0.\\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "由 $a>\\sqrt{5}$ 知 $\\dfrac{25a^2}{16(4a^2+5)}>0$，故不等式等价于 $a^2<11$，结合 $a>\\sqrt{5}$ 得 $a\\in(\\sqrt{5},\\sqrt{11})$。"
+        }
+      ]
+    },
+    "q21": {
+      "topics": [
+        "函数周期化新定义集合 $M_a$",
+        "分段函数方程与二次函数值域",
+        "偶函数与周期传递推解析式及零点计数"
+      ],
+      "knowledge": [
+        "集合 $M_a$ 的本质：只要找到一个跨度 $a\\in(0,2)$ 让 $f(x+a)=f(x)$，条件 $M_a\\subset M_2$ 就会强制“以 $2$ 为步长复制函数值”$f(x+2)=f(x)$；",
+        "第（2）问分析同一段内严格单调不可能出现相同函数值，故必跨 $x=0$ 两段，消元化为关于 $x_0\\in[-2,0)$ 的二次函数求值域；",
+        "第（3）问用偶函数自带的“跨 $0$ 等高点”触发 $M_a\\subset M_2$，像多米诺骨牌一样把 $(0,1)$ 依次复制到 $(1,2)$ 和 $(2,3)$，再排除端值 $f(\\pm 3)\\in(0,1)$ 即可精确封顶 $9$ 个零点。"
+      ],
+      "idea": "条件 $M_a\\subset M_2$ 的作用在于：只要存在间距小于 $2$ 的等高点 $f(u)=f(u+a)$，即可推出 $f(u+2)=f(u)$。第（3）问借助偶函数左右对称自带的一系列等高点，将 $(0,1)$ 上的斜线段逐段延拓为 $[-3,3]$ 上的锯齿折线，再分析水平线 $y=c$ 至多的交点个数。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）直接代入验证 $\\dfrac{\\pi}{3}\\notin M_\\pi$"
+        },
+        {
+          "type": "p",
+          "text": "计算 $f\\!\\left(\\dfrac{\\pi}{3}\\right)=\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt{3}}{2}$，而 $f\\!\\left(\\dfrac{\\pi}{3}+\\pi\\right)=-\\sin\\dfrac{\\pi}{3}=-\\dfrac{\\sqrt{3}}{2}\\neq f\\!\\left(\\dfrac{\\pi}{3}\\right)$，因此 $\\dfrac{\\pi}{3}$ **不是** $M_\\pi$ 的元素。"
+        },
+        {
+          "type": "step",
+          "title": "（2）跨分段建立等式，化为二次函数求 $a$ 的范围"
+        },
+        {
+          "type": "p",
+          "text": "$M_a\\neq\\varnothing$ 等价于存在 $x_0\\in\\mathbb{R}$ 使 $f(x_0+a)=f(x_0)$（$a>0$）。因为 $f(x)$ 在 $(-\\infty,0)$ 上严格递增（$x+2$），在 $[0,+\\infty)$ 上也严格递增（$\\sqrt{x}$），所以 $x_0$ 与 $x_0+a$ 不可能落在同一段内，必有 $x_0<0\\le x_0+a$。"
+        },
+        {
+          "type": "p",
+          "text": "代入解析式得 $x_0+2=\\sqrt{x_0+a}$。因为右端 $\\sqrt{x_0+a}\\ge 0$，必有 $x_0+2\\ge 0$，故 $-2\\le x_0<0$；两边平方解出 $a$："
+        },
+        {
+          "type": "math",
+          "tex": "a=(x_0+2)^2-x_0=x_0^2+3x_0+4=\\left(x_0+\\dfrac{3}{2}\\right)^2+\\dfrac{7}{4}."
+        },
+        {
+          "type": "p",
+          "text": "同时检查 $x_0+a=(x_0+2)^2\\ge 0$ 且 $a>0$ 自动满足。当 $x_0\\in[-2,0)$ 时，二次函数在 $x_0=-\\dfrac{3}{2}$ 处取最小值 $\\dfrac{7}{4}$，在 $x_0\\to 0^-$ 处趋近于 $4$（取不到），故 $a$ 的取值范围为 $\\left[\\dfrac{7}{4},4\\right)$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）逐段推出 $[-3,3]$ 上的锯齿波解析式，再精确封顶 9 个零点"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2025-autumn/q21_tikz.svg",
+          "caption": "图 Q21：$f(x)$ 在 $[-3,3]$ 六个开区间上呈严格单调锯齿波；当 $c\\in(0,1)$ 时水平线 $y=c$ 与六段开区间各交 1 次，且 $f(\\pm 3)\\notin(0,1)$，至多再补 $-2,0,2$ 三点，合计不超过 9 个零点"
+        },
+        {
+          "type": "p",
+          "text": "**① 推导 $(1,2)$ 与 $(2,3)$ 的解析式**：任取 $x\\in(1,2)$，则 $x-2\\in(-1,0)$，且 $2-x\\in(0,1)$。由偶函数性质 $f(x-2)=f(2-x)$，两点间距 $a=(2-x)-(x-2)=4-2x\\in(0,2)$。故 $x-2\\in M_{4-2x}\\subset M_2$，于是"
+        },
+        {
+          "type": "math",
+          "tex": "f(x)=f\\big((x-2)+2\\big)=f(x-2)=f(2-x)=1-(2-x)=x-1\\qquad (x\\in(1,2))."
+        },
+        {
+          "type": "p",
+          "text": "类似地，对任意 $s\\in(0,1)$，有 $1-s\\in(0,1)$、$1+s\\in(1,2)$，算出 $f(1-s)=s=f(1+s)$，间距 $2s\\in(0,2)$，故 $1-s\\in M_{2s}\\subset M_2$，从而 $f(3-s)=f(1-s)=s$。令 $x=3-s\\in(2,3)$，即得 $f(x)=3-x$（$x\\in(2,3)$）。"
+        },
+        {
+          "type": "p",
+          "text": "再由偶函数对称性，左半轴三段分别为：$x\\in(-1,0)$ 时 $f(x)=x+1$；$x\\in(-2,-1)$ 时 $f(x)=-x-1$；$x\\in(-3,-2)$ 时 $f(x)=x+3$。至此，六个开区间内 $f(x)$ 均严格单调且值域恰为 $(0,1)$。"
+        },
+        {
+          "type": "p",
+          "text": "**② 关键引理：证明 $f(-3)\\notin(0,1)$ 且 $f(3)\\notin(0,1)$**。反证：若 $n=f(-3)\\in(0,1)$，则 $-3+n\\in(-3,-2)$，代入解析式得 $f(-3+n)=(-3+n)+3=n=f(-3)$。这说明 $-3\\in M_n\\subset M_2$，故 $f(-1)=f(-3)=n\\in(0,1)$。但已知 $f(1)=1-1=0$，由偶性得 $f(-1)=0\\neq n$，矛盾。因此 $f(-3)\\notin(0,1)$，由偶性 $f(3)=f(-3)\\notin(0,1)$。"
+        },
+        {
+          "type": "p",
+          "text": "**③ 按 $c$ 的取值分类数 $f(x)=c$ 在 $[-3,3]$ 上的零点个数**：将 $[-3,3]$ 拆为 $6$ 个开区间与 $7$ 个整数点 $\\{-3,-2,-1,0,1,2,3\\}$："
+        },
+        {
+          "type": "p",
+          "text": "• 若 $c\\notin(0,1)$：六个开区间内值域均为 $(0,1)$，均**无零点**；零点只能来自 $7$ 个整数点（且当 $c\\neq 0$ 时 $x=\\pm 1$ 处 $f(\\pm 1)=0\\neq c$，更只有至多 $5$ 个），故零点总数 $\\le 7<9$。"
+        },
+        {
+          "type": "p",
+          "text": "• 若 $c\\in(0,1)$：六个开区间内 $f(x)$ 严格单调，各恰好贡献 $1$ 个零点（共 $6$ 个）；在 $7$ 个整数点中，已确定 $f(\\pm 1)=0\\neq c$ 且 $f(\\pm 3)\\notin(0,1)$，只剩下 $-2,0,2$ 这 $3$ 个点可能取到 $c$，故零点总数 $\\le 6+3=9$。"
+        },
+        {
+          "type": "p",
+          "text": "综上，对任意实数 $c$，$f(x)-c$ 在 $[-3,3]$ 上至多有 $9$ 个零点。"
+        }
+      ]
+    }
+  }
+}

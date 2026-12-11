@@ -1,0 +1,34 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.52, >=Stealth, font=\small]
+  % Scale y by 0.22 so y=20.5 -> 4.51, y=25 -> 5.5
+  \draw[->, muted] (-6.5,0) -- (6.8,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.8) -- (0,7.2) node[above, ink] {$y$};
+  % Parabola y = x^2 scaled
+  \draw[dotted, muted, samples=70, domain=-5.4:5.4] plot (\x, {0.22*\x*\x});
+  % Circles C_k for k = -5..5 (ellipses because y is scaled by 0.22!)
+  \fill[accent] (0,0) circle (3.5pt);
+  \foreach \k in {-4,-3,-2,-1,1,2,3,4}{
+    \pgfmathsetmacro{\rk}{2*sqrt(abs(\k))}
+    \draw[thick, accent] (\k,{0.22*\k*\k}) ellipse ({\rk} and {0.22*\rk});
+  }
+  \foreach \k in {-5,5}{
+    \pgfmathsetmacro{\rk}{2*sqrt(abs(\k))}
+    \draw[thick, cinnabar] (\k,{0.22*\k*\k}) ellipse ({\rk} and {0.22*\rk});
+  }
+  % Separating horizontal line y = 20.5 -> y_draw = 4.51
+  \draw[very thick, dashed, cinnabar] (-9.6,4.51) -- (9.6,4.51) node[right, cinnabar, font=\footnotesize] {$y=20.5$};
+  \node[right, accent, font=\footnotesize] at (5.5,1.0) {$|k|\le 4:\ y\le 20$};
+  \node[above, cinnabar, font=\footnotesize] at (5.0,6.65) {$|k|\ge 5:\ y>20.5$};
+\end{tikzpicture}
+\end{document}

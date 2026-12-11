@@ -1,0 +1,42 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.22, >=Stealth, font=\small]
+  % Rectangle ABCD: D(0,15), A(0,0), B(30,0), C(30,15)
+  \fill[softfill, opacity=0.6] (8.66,0) -- (30,0) -- (30,15) -- (17.32,15) -- cycle;
+  \draw[very thick, ink] (0,0) rectangle (30,15);
+  % Quarter circle centered at D(0,15), radius 15
+  \draw[very thick, accent] (0,0) arc[start angle=-90, end angle=0, radius=15];
+  % Optimal tangent EF at theta=30 deg: AE=5*sqrt(3)=8.66, DF=10*sqrt(3)=17.32, H=(7.5*sqrt(3), 7.5)=(12.99, 7.5)?
+  % Wait: angle ADH = 2*theta = 60 deg from -y axis => H = (15 sin 60, 15 - 15 cos 60) = (12.99, 7.5)! Check dist to D(0,15): sqrt(12.99^2 + 7.5^2)=15!
+  % Check collinearity E(8.66,0), H(12.99,7.5), F(17.32,15): slope EH = 7.5/4.33 = sqrt(3), slope HF = 7.5/4.33 = sqrt(3)! EXACT!
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (30,0);
+  \coordinate (C) at (30,15);
+  \coordinate (D) at (0,15);
+  \coordinate (E) at (8.66,0);
+  \coordinate (F) at (17.32,15);
+  \coordinate (H) at (12.99,7.5);
+  \draw[very thick, cinnabar] (E) -- (F);
+  \draw[dashed, accent] (D) -- (H);
+  \draw[dashed, muted] (D) -- (E);
+  \fill[ink] (D) circle (9pt) node[above left, ink] {$D$};
+  \fill[ink] (A) circle (9pt) node[below left, ink] {$A$};
+  \fill[ink] (B) circle (9pt) node[below right, ink] {$B$};
+  \fill[ink] (C) circle (9pt) node[above right, ink] {$C$};
+  \fill[cinnabar] (E) circle (10pt) node[below, cinnabar] {$E$};
+  \fill[cinnabar] (F) circle (10pt) node[above, cinnabar] {$F$};
+  \fill[accent] (H) circle (10pt) node[right, accent] {$H$};
+  \node[below right, accent, font=\footnotesize] at (1.5,9.5) {$\theta$};
+  \node[ink, font=\footnotesize] at (22,7.5) {梯形 $FEBC$};
+\end{tikzpicture}
+\end{document}

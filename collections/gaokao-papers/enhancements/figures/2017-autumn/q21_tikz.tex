@@ -1,0 +1,30 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  \draw[->, muted] (-3.2,0) -- (3.5,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.25) -- (0,2.0) node[left, ink] {$f(x)$};
+  % Constant line y = f(z0)
+  \draw[very thick, accent] (-3.0,1.35) -- (3.2,1.35);
+  % Vertical markers at z0 - 2S, z0 - S, z0, z0 + S, z0 + 2S
+  \foreach \X/\L in {-2.4/$z_0-2S$, -1.2/$z_0-S$, 0.0/$z_0$, 1.2/$z_0+S$, 2.4/$z_0+2S$}{
+    \draw[dashed, muted] (\X,0) -- (\X,1.35);
+    \fill[cinnabar] (\X,1.35) circle (2.4pt);
+    \node[below, ink, font=\scriptsize] at (\X,-0.04) {\L};
+  }
+  % Arbitrary x sandwiched between z0-kS and z0+kS
+  \fill[accent] (0.55,0) circle (2.2pt) node[below, accent, font=\footnotesize] {$x$};
+  \draw[dotted, accent] (0.55,0) -- (0.55,1.35);
+  \fill[accent] (0.55,1.35) circle (2.2pt);
+  \node[above, cinnabar, font=\footnotesize\bfseries] at (0.3,2.30) {所有等距标杆处 $f(z_0+kS)=f(z_0)$，单调性夹出常值};
+\end{tikzpicture}
+\end{document}

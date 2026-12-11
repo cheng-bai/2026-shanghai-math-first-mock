@@ -1,0 +1,31 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  \draw[->, muted] (-1.7,0) -- (3.0,0) node[right, ink] {$\mathrm{Re}$};
+  \draw[->, muted] (0,-1.6) -- (0,3.6) node[above, ink] {$\mathrm{Im}$};
+  % Unit circle faint
+  \draw[dotted, muted] (0,0) circle (1);
+  % Cross locus
+  \draw[line width=2.2pt, accent] (-1,0) -- (1,0);
+  \draw[line width=2.2pt, accent] (0,-1) -- (0,1);
+  \fill[accent] (1,0) circle (2.2pt) node[below right, accent, font=\footnotesize] {$(1,0)$};
+  \fill[accent] (0,1) circle (2.2pt) node[left, xshift=-4pt, accent, font=\footnotesize] {$(0,1)$};
+  % Point E(2,3)
+  \coordinate (E) at (2,3);
+  \fill[cinnabar] (E) circle (2.5pt) node[above right, cinnabar] {$E(2,3)$};
+  % Distances
+  \draw[thick, cinnabar] (0,1) -- (E) node[midway, above left, cinnabar, font=\footnotesize] {$2\sqrt{2}$};
+  \draw[dashed, muted] (1,0) -- (E) node[midway, below right, muted, font=\footnotesize] {$\sqrt{10}$};
+  \node[below left, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

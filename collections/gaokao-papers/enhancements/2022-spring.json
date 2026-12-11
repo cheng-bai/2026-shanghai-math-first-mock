@@ -1,0 +1,464 @@
+{
+  "paper": "2022-spring",
+  "title": "2022 年上海春考数学真题 · 中难题精修底稿",
+  "questions": {
+    "q10": {
+      "topics": [
+        "平面向量坐标化",
+        "等腰直角三角形建系",
+        "二次函数闭区间最值"
+      ],
+      "idea": "等腰直角三角形以直角顶点 $C$ 为原点、$CA,CB$ 为坐标轴建系可避免根号：得 $M(1,0)$、$P(t,2-t)$（$t\\in[0,2]$），数量积化为关于 $t$ 的开口向上的二次函数，配方即得最小值 $\\dfrac{7}{8}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：以直角顶点 $C$ 为原点建系，参数化动点 $P$"
+        },
+        {
+          "type": "p",
+          "text": "以 $C$ 为原点，$CA$ 为 $x$ 轴正方向，$CB$ 为 $y$ 轴正方向建系，则 $C(0,0),A(2,0),B(0,2)$，$AC$ 中点 $M(1,0)$。线段 $AB$ 的方程为 $x+y=2$（$0\\le x\\le 2$），故可设 $P(t,2-t)$（$t\\in[0,2]$）。"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2022-spring/q10_tikz.svg",
+          "caption": "图 Q10：以直角顶点 $C$ 为原点建系，$M(1,0)$、$P(t,2-t)$，当 $t=\\frac{5}{4}$ 时 $\\overrightarrow{MP}\\cdot\\overrightarrow{CP}$ 取最小值 $\\frac{7}{8}$"
+        },
+        {
+          "type": "step",
+          "title": "第二步：写出数量积并配方求最小值"
+        },
+        {
+          "type": "p",
+          "text": "于是 $\\overrightarrow{MP}=(t-1,2-t)$，$\\overrightarrow{CP}=(t,2-t)$，计算数量积："
+        },
+        {
+          "type": "math",
+          "tex": "\\overrightarrow{MP}\\cdot\\overrightarrow{CP}=t(t-1)+(2-t)^2=2t^2-5t+4=2\\left(t-\\dfrac{5}{4}\\right)^2+\\dfrac{7}{8}."
+        },
+        {
+          "type": "p",
+          "text": "因 $t=\\dfrac{5}{4}\\in[0,2]$，故当 $t=\\dfrac{5}{4}$ 时取到最小值 $\\dfrac{7}{8}$。"
+        }
+      ]
+    },
+    "q11": {
+      "topics": [
+        "双曲线渐近线夹角",
+        "向量数量积的几何意义（锐角）",
+        "对称点转化"
+      ],
+      "idea": "将 $x_1x_2-y_1y_2$ 视为把 $P_2(x_2,y_2)$ 关于 $x$ 轴对称得 $P_3(x_2,-y_2)$ 后的数量积 $\\overrightarrow{OP_1}\\cdot\\overrightarrow{OP_3}$。因 $P_1,P_3$ 可遍历双曲线右支任意两点，要使两者夹角恒为锐角或零角，双曲线右支所张开的渐近线夹角不得超过 $90^\\circ$，即渐近线斜率 $\\dfrac{1}{a}\\le 1$，解得 $a\\ge 1$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：把代数不等式翻译为“右支任意两射线夹角为锐角”"
+        },
+        {
+          "type": "p",
+          "text": "对右支上任意两点 $P_1(x_1,y_1),P_2(x_2,y_2)$，作 $P_2$ 关于 $x$ 轴的对称点 $P_3(x_2,-y_2)$，由双曲线关于 $x$ 轴的对称性，$P_3$ 仍在双曲线右支上，且"
+        },
+        {
+          "type": "math",
+          "tex": "x_1x_2-y_1y_2=\\overrightarrow{OP_1}\\cdot\\overrightarrow{OP_3}>0."
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2022-spring/q11_tikz.svg",
+          "caption": "图 Q11：双曲线右支落入两渐近线张开的开角区域内，任意两点对原点张角恒为锐角等价于渐近线张角 $2\\alpha\\le\\frac{\\pi}{2}$"
+        },
+        {
+          "type": "step",
+          "title": "第二步：用渐近线张角确定 $a$ 的范围（并附代数验证）"
+        },
+        {
+          "type": "p",
+          "text": "双曲线右支的两条渐近线为 $y=\\pm\\dfrac{1}{a}x$（$x>0$），倾角为 $\\pm\\alpha$（$\\tan\\alpha=\\dfrac{1}{a}$）。当 $P_1,P_3$ 分别沿右支趋近上下两条渐近线时，射线 $OP_1$ 与 $OP_3$ 的夹角无限逼近两渐近线的夹角 $2\\alpha$（但严格小于 $2\\alpha$）。"
+        },
+        {
+          "type": "p",
+          "text": "因此“任意两点满足 $\\angle P_1OP_3<\\dfrac{\\pi}{2}$”等价于 $2\\alpha\\le\\dfrac{\\pi}{2}\\iff\\alpha\\le\\dfrac{\\pi}{4}\\iff\\tan\\alpha=\\dfrac{1}{a}\\le 1\\iff a\\ge 1$。（代数复核：$x_1=a\\sqrt{1+y_1^2},x_2=a\\sqrt{1+y_2^2}$，当 $a\\ge 1$ 时 $x_1x_2\\ge\\sqrt{(1+y_1^2)(1+y_2^2)}>|y_1y_2|$ 恒成立；当 $0<a<1$ 时取 $y_1=y_2$ 足够大即有 $a^2(1+y_1^2)-y_1^2<0$。）故 $a\\in[1,+\\infty)$。"
+        }
+      ]
+    },
+    "q12": {
+      "topics": [
+        "函数奇偶性与轴对称推周期",
+        "对数函数图像与渐近线",
+        "交点间距极限"
+      ],
+      "idea": "由“奇函数”与“关于 $x=1$ 对称”推得周期 $T=4$。作出 $f(x)$ 在各周期内的图像：在 $x=4k$（$k\\ge 1$）左侧 $f(x)\\to +\\infty$，在 $x=4k+2$ 右侧 $f(x)\\to +\\infty$，即每隔距离 $2$ 出现一条趋向 $+\\infty$ 的竖直渐近线。随着 $x$ 增大，直线 $y=x+1$ 越升越高，交点不断趋近于各条渐近线，故相邻交点间距的极限即相邻渐近线间距 $2$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由奇函数与轴对称推出周期 $T=4$ 及各段解析式"
+        },
+        {
+          "type": "p",
+          "text": "由 $f(-x)=-f(x)$ 与 $f(1+x)=f(1-x)$，有 $f(x+2)=f(1+(x+1))=f(1-(x+1))=f(-x)=-f(x)$，进而 $f(x+4)=-f(x+2)=f(x)$，故 $f(x)$ 是以 $4$ 为周期的函数。"
+        },
+        {
+          "type": "p",
+          "text": "利用对称性写出首个周期 $[0,4]$ 内正半轴各段解析式："
+        },
+        {
+          "type": "p",
+          "text": "• $x\\in(0,1]$：$f(x)=\\ln x\\le 0$；• $x\\in[1,2)$：$f(x)=\\ln(2-x)\\le 0$；"
+        },
+        {
+          "type": "p",
+          "text": "• $x\\in(2,3]$：$f(x)=-f(x-2)=-\\ln(x-2)\\ge 0$；• $x\\in[3,4)$：$f(x)=-\\ln(4-x)\\ge 0$。"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2022-spring/q12_tikz.svg",
+          "caption": "图 Q12：在每个周期 $(4k+2,4k+4)$ 内，$y=f(x)$ 呈开口向上的深 U 形（两条渐近线为 $x=4k+2$ 与 $x=4k+4$），与 $y=x+1$ 交出两点并无限逼近渐近线"
+        },
+        {
+          "type": "step",
+          "title": "第二步：定位每个周期的两个正根，算相邻根距的极限"
+        },
+        {
+          "type": "p",
+          "text": "对 $x>0$，直线 $y=x+1>1>0$，故它只能在 $f(x)>0$ 的区间 $(4k+2,4k+4)$（$k=0,1,2,\\dots$）内与 $y=f(x)$ 相交，且在每个区间的左半支 $(4k+2,4k+3)$ 与右半支 $(4k+3,4k+4)$ 各有唯一交点："
+        },
+        {
+          "type": "p",
+          "text": "• 奇数号根 $x_{2k+1}\\in(4k+2,4k+3)$ 满足 $-\\ln(x_{2k+1}-4k-2)=x_{2k+1}+1\\implies x_{2k+1}-(4k+2)=\\mathrm{e}^{-(x_{2k+1}+1)}\\to 0$；"
+        },
+        {
+          "type": "p",
+          "text": "• 偶数号根 $x_{2k+2}\\in(4k+3,4k+4)$ 满足 $-\\ln(4k+4-x_{2k+2})=x_{2k+2}+1\\implies (4k+4)-x_{2k+2}=\\mathrm{e}^{-(x_{2k+2}+1)}\\to 0$。"
+        },
+        {
+          "type": "p",
+          "text": "无论 $n$ 是奇数还是偶数，相邻两根分别贴近相邻两根渐近线（$4k+2$ 与 $4k+4$，或 $4k+4$ 与 $4k+6$），间距均趋近于 $2$，故 $\\lim\\limits_{n\\to\\infty}(x_{n+1}-x_n)=2$。"
+        }
+      ]
+    },
+    "q15": {
+      "topics": [
+        "空间向量数量积",
+        "正四棱柱相邻侧面异面直线垂直",
+        "三角方程求解"
+      ],
+      "idea": "将相邻两个时钟所在的垂直侧面放入空间直角坐标系：设从 $0$ 时起时针顺时针转过角度 $\\theta\\in[0,2\\pi)$，写出两根时针的方向向量 $\\boldsymbol{u}_1=(\\sin\\theta,0,\\cos\\theta)$ 与 $\\boldsymbol{u}_2=(0,-\\sin\\theta,\\cos\\theta)$，其数量积为 $\\cos^2\\theta$。垂直当且仅当 $\\cos\\theta=0$，即 $3$ 时与 $9$ 时，共 $2$ 次。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：建系写出相邻侧面两根时针的方向向量"
+        },
+        {
+          "type": "p",
+          "text": "以正四棱柱某竖直棱所在直线为 $z$ 轴（向上指向 $12$ 点钟方向），相邻两侧面的水平边分别为 $x$ 轴与 $y$ 轴。设从 $0$ 时到 $12$ 时，时针顺时针转过角 $\\theta\\in[0,2\\pi)$（从正面看顺时针旋转）："
+        },
+        {
+          "type": "p",
+          "text": "• $xOz$ 侧面上的时针方向向量为 $\\boldsymbol{u}_1=(\\sin\\theta,\\,0,\\,\\cos\\theta)$；"
+        },
+        {
+          "type": "p",
+          "text": "• $yOz$ 侧面上的时针方向向量为 $\\boldsymbol{u}_2=(0,\\,\\pm\\sin\\theta,\\,\\cos\\theta)$（正负号视朝向而定，不影响垂直分量）。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：令数量积为 $0$ 解垂直次数"
+        },
+        {
+          "type": "p",
+          "text": "两根时针所在直线相互垂直等价于 $\\boldsymbol{u}_1\\cdot\\boldsymbol{u}_2=0$："
+        },
+        {
+          "type": "math",
+          "tex": "\\boldsymbol{u}_1\\cdot\\boldsymbol{u}_2=0+0+\\cos^2\\theta=0 \\iff \\cos\\theta=0."
+        },
+        {
+          "type": "p",
+          "text": "在 $\\theta\\in[0,2\\pi)$ 内，仅 $\\theta=\\dfrac{\\pi}{2}$（$3$ 时）与 $\\theta=\\dfrac{3\\pi}{2}$（$9$ 时）两处满足，故共垂直 **$2$ 次**，选 **B**。"
+        }
+      ]
+    },
+    "q16": {
+      "topics": [
+        "等比数列前 $n$ 项和与前 $n$ 项积",
+        "数列单调性与反例排除"
+      ],
+      "idea": "先用三个具体等比数列反例排除 A、B、C，再证明 D：若前 $n$ 项积 $\\{T_n\\}$ 严格递增，则各项非零且不可能出现负项导致乘积符号交替或回落，从而推出 $T_n>0$ 且对所有 $n\\ge 2$ 有 $a_n>1$，进而得 $q\\ge 1$ 与 $a_{2022}\\ge a_{2021}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：举具体反例排除 A、B、C"
+        },
+        {
+          "type": "p",
+          "text": "• **排 A**：取 $a_1=-1,q=-2$，则 $a_{2022}=(-1)(-2)^{2021}=2^{2021}>0$，故 $S_{2022}-S_{2021}=a_{2022}>0$，但 $\\{a_n\\}$ 正负交替不递增；"
+        },
+        {
+          "type": "p",
+          "text": "• **排 B**：取 $a_1=-1,q=2$，则 $T_{2021}=(-1)^{2021}\\cdot 2^{0+1+\\cdots+2020}<0$ 而 $T_{2022}=(-1)^{2022}\\cdot 2^{0+1+\\cdots+2021}>0$，故 $T_{2022}>T_{2021}$，但 $\\{a_n\\}$ 递减；"
+        },
+        {
+          "type": "p",
+          "text": "• **排 C**：取 $a_1=1,q=\\dfrac{1}{2}$，因各项恒正故 $\\{S_n\\}$ 严格递增，但 $a_{2022}<a_{2021}$。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：严谨证明 D 成立"
+        },
+        {
+          "type": "p",
+          "text": "若等比数列前 $n$ 项积 $\\{T_n\\}$ 严格递增，则对一切 $n\\ge 2$ 有 $T_n>T_{n-1}$："
+        },
+        {
+          "type": "p",
+          "text": "• 首先 $q>0$（若 $q<0$，则 $a_n$ 正负交替，必导致 $T_n$ 无法一直单调增：具体看 $T_1=a_1,T_2=a_1^2q<0,T_3=a_1^3q^3,T_4=a_1^4q^6>0$，若 $a_1>0$ 则 $T_2<0<T_1$ 矛盾；若 $a_1<0$ 则 $T_3=a_1^3q^3>0$ 而 $T_5=a_1^5q^{10}<0<T_4$ 矛盾）；"
+        },
+        {
+          "type": "p",
+          "text": "• 其次 $a_1>0$（若 $a_1<0$ 且 $q>0$，则 $T_n=(-1)^n|a_1|^n q^{\\frac{n(n-1)}{2}}$ 正负交替，必有 $T_3<0<T_2$ 矛盾）。"
+        },
+        {
+          "type": "p",
+          "text": "由此所有 $a_n>0,T_n>0$。由 $T_n>T_{n-1}$ 两边同除 $T_{n-1}>0$ 得 $a_n>1$ 对所有 $n\\ge 2$ 恒成立。若 $0<q<1$，则当 $n$ 足够大时 $a_n=a_1q^{n-1}\\to 0<1$，矛盾。故必有 $q\\ge 1$，从而 $a_{2022}=q\\cdot a_{2021}\\ge a_{2021}$。选 **D**。"
+        }
+      ]
+    },
+    "q19": {
+      "topics": [
+        "圆的切线长定理",
+        "解直角三角形与二倍角关系",
+        "基本不等式求梯形最值"
+      ],
+      "knowledge": [
+        "核心几何桥梁：连圆心 $D$ 到切点 $H$，则 $DH\\perp EF$ 且 $DH=DA=15$；由切线长定理知 $\\triangle DAE\\cong\\triangle DHE$、$\\triangle DCF$ 处角度满足 $\\angle HDF=90^\\circ-2\\theta$；",
+        "第（2）问“梯形 $FEBC$ 面积最大”等价于“直角梯形 $AEFD$ 面积最小”。设 $\\angle ADE=\\theta$，将 $AE$ 与 $DF$ 均用 $t=\\tan\\theta$ 表示，整理出 $3t+\\dfrac{1}{t}$ 后用基本不等式求最小值。"
+      ],
+      "idea": "作 $DH\\perp EF$ 后，图形分成两对全等直角三角形。设 $\\angle ADE=\\theta$，由全等得 $\\angle HDE=\\theta$，余角 $\\angle HDF=90^\\circ-2\\theta$，从而 $EF$ 长度与梯形 $AEFD$ 的面积均可表示为关于 $\\tan\\theta$ 的分式，再用基本不等式求得最大值。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）连切点半径 $DH$，用直角三角形求 $EF$"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2022-spring/q19_tikz.svg",
+          "caption": "图 Q19：连切点 $H$ 得 $DH\\perp EF$ 且 $DH=15$；$\\angle ADE=\\angle HDE=\\theta$，$\\angle HDF=90^\\circ-2\\theta$"
+        },
+        {
+          "type": "p",
+          "text": "设 $EF$ 与圆 $D$ 相切于点 $H$，连接 $DH$，则 $DH\\perp EF$ 且 $DH=DA=15$。又 $EA\\perp DA$，故 $\\mathrm{Rt}\\triangle DAE\\cong\\mathrm{Rt}\\triangle DHE$，得 $\\angle HDE=\\angle ADE=20^\\circ$，$EH=15\\tan 20^\\circ$。"
+        },
+        {
+          "type": "p",
+          "text": "因为 $\\angle ADC=90^\\circ$，所以 $\\angle HDF=90^\\circ-2\\times 20^\\circ=50^\\circ$。在 $\\mathrm{Rt}\\triangle DHF$ 中，$HF=15\\tan 50^\\circ$。故"
+        },
+        {
+          "type": "math",
+          "tex": "EF=EH+HF=15(\\tan 20^\\circ+\\tan 50^\\circ)\\approx 15\\times(0.3640+1.1918)\\approx 23.3\\text{ m}."
+        },
+        {
+          "type": "step",
+          "title": "（2）把梯形 $FEBC$ 最大化转化为梯形 $AEFD$ 最小化，用基本不等式求解"
+        },
+        {
+          "type": "p",
+          "text": "设 $\\angle ADE=\\theta$。为使 $E$ 在边 $AB$（长 $30$）、$F$ 在边 $CD$（长 $30$）上，需 $0<\\theta<45^\\circ$ 且 $AE=15\\tan\\theta\\le 30$、$DF=\\dfrac{15}{\\cos(90^\\circ-2\\theta)}=\\dfrac{15}{\\sin 2\\theta}\\le 30$（即 $\\sin 2\\theta\\ge\\dfrac{1}{2}\\iff 15^\\circ\\le\\theta\\le 75^\\circ$，综合得 $15^\\circ\\le\\theta<45^\\circ$）。"
+        },
+        {
+          "type": "p",
+          "text": "令 $t=\\tan\\theta\\in[2-\\sqrt{3},1)$。利用 $\\sin 2\\theta=\\dfrac{2t}{1+t^2}$，写出直角梯形 $AEFD$ 的两底 $AE=15t$ 与 $DF=\\dfrac{15(1+t^2)}{2t}$："
+        },
+        {
+          "type": "math",
+          "tex": "S_{AEFD}=\\dfrac{1}{2}(AE+DF)\\cdot AD=\\dfrac{15}{2}\\left(15t+\\dfrac{15(1+t^2)}{2t}\\right)=\\dfrac{225}{4}\\left(3t+\\dfrac{1}{t}\\right)."
+        },
+        {
+          "type": "p",
+          "text": "由基本不等式，$3t+\\dfrac{1}{t}\\ge 2\\sqrt{3}$，当且仅当 $3t=\\dfrac{1}{t}\\iff t=\\dfrac{\\sqrt{3}}{3}$（即 $\\theta=30^\\circ\\in[15^\\circ,45^\\circ)$）时取等号。"
+        },
+        {
+          "type": "p",
+          "text": "此时 $AE=15t=5\\sqrt{3}\\approx 8.7\\text{ m}$，梯形 $AEFD$ 面积最小值为 $\\dfrac{225\\sqrt{3}}{2}$，故梯形 $FEBC$ 的最大面积为"
+        },
+        {
+          "type": "math",
+          "tex": "S_{\\max}=30\\times 15-\\dfrac{225\\sqrt{3}}{2}=450-\\dfrac{225\\sqrt{3}}{2}\\approx 255.14\\text{ m}^2."
+        }
+      ]
+    },
+    "q20": {
+      "topics": [
+        "椭圆标准方程",
+        "两直线交点坐标验证",
+        "椭圆参数方程与万能公式求最值"
+      ],
+      "knowledge": [
+        "第（2）问直接写直线 $BC$ 与 $AD$ 方程求交点 $\\left(\\dfrac{3a}{5},\\dfrac{4}{5}\\right)$，代入椭圆方程发现参数 $a$ 自动约掉，恰好等于 $1$；",
+        "第（3）问参数化与半角代换：设 $P(a\\cos\\theta,\\sin\\theta)$、$Q(-a\\cos\\theta,-\\sin\\theta)$，求出 $C,D$ 纵坐标后作代换 $t=\\tan\\dfrac{\\theta}{2}$，不仅消去参数 $a$，还将 $y_C,y_D$ 化简为 $\\dfrac{2t}{1-t}$ 与 $-\\dfrac{2}{t}$，再用基本不等式得 $|CD|=2\\left(\\dfrac{1}{1-t}+\\dfrac{1}{t}-1\\right)\\ge 6$。"
+      ],
+      "idea": "前两问直接联立求坐标；第（3）问利用椭圆参数方程 $P(a\\cos\\theta,\\sin\\theta)$ 与半角代换 $t=\\tan\\dfrac{\\theta}{2}$，将两纵坐标化简为 $y_C=\\dfrac{2t}{1-t}$、$y_D=-\\dfrac{2}{t}$（参数 $a$ 自动消去），再由 $C$ 在第一象限确定 $0<t<1$，用基本不等式求得最小值 $6$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）由 $\\angle AFB=\\dfrac{\\pi}{6}$ 求椭圆标准方程"
+        },
+        {
+          "type": "p",
+          "text": "由方程知 $b=1$，下顶点 $B(0,-1)$，右焦点 $F(c,0)$。在 $\\mathrm{Rt}\\triangle BOF$ 中，$\\tan\\angle AFB=\\dfrac{OB}{OF}=\\dfrac{1}{c}=\\tan\\dfrac{\\pi}{6}=\\dfrac{\\sqrt{3}}{3}$，故 $c=\\sqrt{3}$，$a^2=c^2+1=4$，椭圆方程为 $\\dfrac{x^2}{4}+y^2=1$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）求直线 $BC$ 与 $AD$ 的交点并代入椭圆检验"
+        },
+        {
+          "type": "p",
+          "text": "由 $B(0,-1),C(a,2)$ 得直线 $BC:y=\\dfrac{3}{a}x-1$；由 $A(-a,0),D(a,1)$ 得直线 $AD:y=\\dfrac{1}{2a}(x+a)$。联立解交点："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{3}{a}x-1=\\dfrac{1}{2a}(x+a) \\implies 6x-2a=x+a \\implies x=\\dfrac{3a}{5},\\quad y=\\dfrac{4}{5}."
+        },
+        {
+          "type": "p",
+          "text": "将 $\\left(\\dfrac{3a}{5},\\dfrac{4}{5}\\right)$ 代入椭圆方程左端：$\\dfrac{\\left(\\frac{3a}{5}\\right)^2}{a^2}+\\left(\\dfrac{4}{5}\\right)^2=\\dfrac{9}{25}+\\dfrac{16}{25}=1$，故交点**在椭圆上**。"
+        },
+        {
+          "type": "step",
+          "title": "（3）椭圆参数化配万能公式 $t=\\tan\\dfrac{\\theta}{2}$，用基本不等式求 $|CD|_{\\min}$"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2022-spring/q20_tikz.svg",
+          "caption": "图 Q20：$P,Q$ 关于原点对称，射线 $BP,AQ$ 交定直线 $x=a$ 于 $C,D$；用 $t=\\tan\\frac{\\theta}{2}\\in(0,1)$ 得 $|CD|=2(\\frac{1}{1-t}+\\frac{1}{t}-1)\\ge 6$"
+        },
+        {
+          "type": "p",
+          "text": "设 $P(a\\cos\\theta,\\sin\\theta)$，则其关于原点的对称点为 $Q(-a\\cos\\theta,-\\sin\\theta)$（注意 $P\\neq B,Q\\neq A$，且直线 $BP,AQ$ 与 $x=a$ 相交，故 $\\cos\\theta\\neq 0$ 且 $\\cos\\theta\\neq 1$）："
+        },
+        {
+          "type": "p",
+          "text": "• 直线 $BP$ 方程为 $y+1=\\dfrac{\\sin\\theta+1}{a\\cos\\theta}x$，令 $x=a$ 得 $y_C=\\dfrac{\\sin\\theta+1}{\\cos\\theta}-1$；"
+        },
+        {
+          "type": "p",
+          "text": "• 直线 $AQ$ 方程为 $y=\\dfrac{-\\sin\\theta}{-a\\cos\\theta+a}(x+a)$，令 $x=a$ 得 $y_D=\\dfrac{2\\sin\\theta}{\\cos\\theta-1}$。"
+        },
+        {
+          "type": "p",
+          "text": "令 $t=\\tan\\dfrac{\\theta}{2}$，代入万能公式 $\\sin\\theta=\\dfrac{2t}{1+t^2}$、$\\cos\\theta=\\dfrac{1-t^2}{1+t^2}$ 化简："
+        },
+        {
+          "type": "math",
+          "tex": "y_C=\\dfrac{2t+1+t^2}{1-t^2}-1=\\dfrac{1+t}{1-t}-1=\\dfrac{2t}{1-t},\\qquad y_D=\\dfrac{\\frac{4t}{1+t^2}}{\\frac{-2t^2}{1+t^2}}=-\\dfrac{2}{t}."
+        },
+        {
+          "type": "p",
+          "text": "因为点 $C$ 在第一象限，须 $y_C=\\dfrac{2t}{1-t}>0\\iff 0<t<1$（此时 $y_D=-\\dfrac{2}{t}<0$）。于是线段长 $|CD|=y_C-y_D$ 为"
+        },
+        {
+          "type": "math",
+          "tex": "|CD|=\\dfrac{2t}{1-t}+\\dfrac{2}{t}=2\\left(\\dfrac{1}{1-t}-1+\\dfrac{1}{t}\\right)=2\\left(\\dfrac{1}{1-t}+\\dfrac{1}{t}-1\\right)."
+        },
+        {
+          "type": "p",
+          "text": "在 $0<t<1$ 上用基本不等式（或权方和不等式）：$\\dfrac{1}{1-t}+\\dfrac{1}{t}=\\big[(1-t)+t\\big]\\left(\\dfrac{1}{1-t}+\\dfrac{1}{t}\\right)=2+\\dfrac{t}{1-t}+\\dfrac{1-t}{t}\\ge 4$，当且仅当 $t=\\dfrac{1}{2}$ 时取等号。因此"
+        },
+        {
+          "type": "math",
+          "tex": "|CD|\\ge 2(4-1)=6,"
+        },
+        {
+          "type": "p",
+          "text": "当 $t=\\dfrac{1}{2}$（即 $P\\left(\\dfrac{3a}{5},\\dfrac{4}{5}\\right)$，$C(a,2),D(a,-4)$）时取到最小值 **$6$**。"
+        }
+      ]
+    },
+    "q21": {
+      "topics": [
+        "函数差分变换新定义",
+        "含绝对值一元二次不等式",
+        "绝对值三角不等式取等与递推证单调性"
+      ],
+      "knowledge": [
+        "记 $A=f(x+t)-f(x)$（右步增量）、$B=f(x)-f(x-t)$（左步增量），则第（3）问中的 $h_1(x)=|A-B|$，$h_2(x)=|A|-|B|$；",
+        "核心等价命题：当 $B>0$ 时，绝对值等式 $|A-B|=|A|-|B|$ 成立当且仅当 $A\\ge B>0$，即下一步增量不小于上一步增量；",
+        "第（3）问证法（按原卷“对任意 $t>0$ 及任意 $x\\in\\mathbb{R}$ 恒有 $h_1(x)=h_2(x)$”）：任取 $x_1<x_2$，以步长 $t=x_2-x_1$ 向左平移足够多步进入 $(-\\infty,0)$，由该区间上严格递增得初始增量 $B_0>0$，再逐步向右递推 $A\\ge B>0$，直至推出 $f(x_2)-f(x_1)>0$。"
+      ],
+      "idea": "将第（3）问的两个表达式改写为左右两步增量 $A=f(x+t)-f(x)$ 与 $B=f(x)-f(x-t)$，等式 $h_1(x)=h_2(x)$ 即为 $|A-B|=|A|-|B|$。只要前一步 $B>0$（在负半轴自然成立），该等式即迫使下一步增量 $A\\ge B>0$，由此逐步向右递推即可将负半轴的严格递增推广至整个 $\\mathbb{R}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）经甲变化求方程 $g(x)=2$ 的解"
+        },
+        {
+          "type": "p",
+          "text": "当 $t=1,f(x)=2^x$ 时，$g(x)=2^x-2^{x-1}=2^{x-1}$。令 $2^{x-1}=2$，解得 $x=2$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）经乙变化解含绝对值不等式 $h(x)\\le f(x)$"
+        },
+        {
+          "type": "p",
+          "text": "当 $f(x)=x^2$ 时，$h(x)=|(x+t)^2-x^2|=|2tx+t^2|=t|2x+t|$（$t>0$）。原不等式为 $t|2x+t|\\le x^2$，分两段去绝对值："
+        },
+        {
+          "type": "p",
+          "text": "• 当 $2x+t\\ge 0$（即 $x\\ge -\\dfrac{t}{2}$）时，$x^2-2tx-t^2\\ge 0$，两根为 $(1\\pm\\sqrt{2})t$。因 $(1-\\sqrt{2})t\\approx -0.414t>-\\dfrac{t}{2}$，解得 $-\\dfrac{t}{2}\\le x\\le (1-\\sqrt{2})t$ 或 $x\\ge (1+\\sqrt{2})t$；"
+        },
+        {
+          "type": "p",
+          "text": "• 当 $2x+t<0$（即 $x<-\\dfrac{t}{2}$）时，$-t(2x+t)\\le x^2\\iff (x+t)^2\\ge 0$ 恒成立，故 $x<-\\dfrac{t}{2}$ 全部满足。"
+        },
+        {
+          "type": "p",
+          "text": "合并两段，解集为 $\\big(-\\infty,(1-\\sqrt{2})t\\big]\\cup\\big[(1+\\sqrt{2})t,+\\infty\\big)$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）化为 $|A-B|=|A|-|B|$，从负半轴向右递推证明全局递增"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2022-spring/q21_tikz.svg",
+          "caption": "图 Q21：以步长 $t=x_2-x_1$ 从负半轴起跳，$|A-B|=|A|-|B|$ 迫使每步增量 $A\\ge B>0$，将严格递增传递到 $x_1\\to x_2$"
+        },
+        {
+          "type": "p",
+          "text": "（注：如题面说明，本问严谨原卷条件为“对任意 $t>0$ 与任意 $x\\in\\mathbb{R}$，恒有 $h_1(x)=h_2(x)$”，下面按此条件严格证明。）"
+        },
+        {
+          "type": "p",
+          "text": "记 $A=f(x+t)-f(x)$、$B=f(x)-f(x-t)$，计算两次复合变换："
+        },
+        {
+          "type": "math",
+          "tex": "h_1(x)=|u(x+t)-u(x)|=|A-B|,\\qquad h_2(x)=v(x)-v(x-t)=|A|-|B|."
+        },
+        {
+          "type": "p",
+          "text": "**关键引理**：若 $B>0$ 且 $|A-B|=|A|-|B|$，则必有 $A\\ge B>0$。"
+        },
+        {
+          "type": "p",
+          "text": "（证：由 $|A|-|B|=|A-B|\\ge 0$ 得 $|A|\\ge B>0$。若 $A<0$，则 $|A-B|=B-A=B+|A|>|A|-B$，矛盾。故 $A>0$，从而 $|A-B|=A-B\\implies A\\ge B>0$。）"
+        },
+        {
+          "type": "p",
+          "text": "**递推证明全局递增**：任取 $x_1<x_2\\in\\mathbb{R}$，令步长 $t=x_2-x_1>0$。取足够大的正整数 $n$，使得 $x_1-nt<x_1-(n-1)t<0$。"
+        },
+        {
+          "type": "p",
+          "text": "因为 $f(x)$ 在 $(-\\infty,0)$ 上严格递增，故起始步增量 $\\Delta_0=f\\big(x_1-(n-1)t\\big)-f(x_1-nt)>0$。依次在点 $x=x_1-(n-1)t,\\,x_1-(n-2)t,\\,\\dots,\\,x_1$ 处重复使用引理，得每步增量单调不减："
+        },
+        {
+          "type": "math",
+          "tex": "f(x_2)-f(x_1)=f(x_1+t)-f(x_1)\\ge f(x_1)-f(x_1-t)\\ge\\cdots\\ge\\Delta_0>0."
+        },
+        {
+          "type": "p",
+          "text": "因此对任意 $x_1<x_2\\in\\mathbb{R}$ 均有 $f(x_2)>f(x_1)$，即 $f(x)$ 在 $\\mathbb{R}$ 上单调递增。"
+        }
+      ]
+    }
+  }
+}

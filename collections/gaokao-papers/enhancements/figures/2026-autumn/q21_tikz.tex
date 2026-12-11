@@ -1,0 +1,51 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.08, >=Stealth, font=\small]
+  % Left panel: F'(x) strictly decreasing
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (1.95,2.78) {情形一：$F'(x)$ 严格减（抬高 $a$）};
+    \draw[->, muted] (0,0) -- (3.8,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,0) -- (0,2.45) node[above, ink] {$y$};
+    \draw[dashed, muted] (0,2.0) -- (3.6,2.0) node[right, muted, font=\footnotesize] {$y=1$};
+    \draw[dotted, muted] (0,1.2) -- (3.6,1.2);
+    \node[left, muted, font=\footnotesize] at (0,1.2) {$F'(0)$};
+    % f3(x) = 1 - e^{-x} scaled by 2
+    \draw[very thick, cinnabar, samples=70, domain=0:3.5] plot (\x, {2*(1 - exp(-\x))});
+    \node[above left, cinnabar, font=\footnotesize] at (3.45,1.92) {$f_3=1-\mathrm{e}^{-x}$};
+    % f1 = F'(x) decreasing below F'(0)=0.6 -> y=1.2
+    \draw[thick, accent, samples=60, domain=0:3.5] plot (\x, {0.4 + 0.8*exp(-0.55*\x)});
+    \node[right, accent, font=\footnotesize] at (3.5,0.52) {$f_1,f_2$（递减）};
+    % Vertical line x=a where 1-e^{-a} = (1+0.6)/2 = 0.8 => a=ln(5)=1.609
+    \draw[dashed, accent] (1.609,0) -- (1.609,2.05);
+    \node[below, accent, font=\footnotesize] at (1.609,0) {$a$};
+    \fill[cinnabar] (1.609,1.6) circle (2pt);
+  \end{scope}
+
+  % Right panel: F'(x) strictly increasing + discrete sequence u_n
+  \begin{scope}[xshift=6.35cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (1.95,2.78) {情形二：$F'(x)$ 严格增（差分超过 $y=1$）};
+    \draw[->, muted] (0,0) -- (3.8,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,0) -- (0,2.45) node[above, ink] {$y$};
+    \draw[dashed, cinnabar] (0,2.0) -- (3.6,2.0) node[right, cinnabar, font=\footnotesize] {上界 $y=1$};
+    % Rising convex polyline u_0, u_1, u_2, u_3 breaking y=1
+    \draw[very thick, accent] (0.5,0.55) -- (1.2,0.82) -- (1.9,1.25) -- (2.6,1.82) -- (3.1,2.30);
+    \foreach \X/\Y/\L in {0.5/0.55/$u_0$, 1.2/0.82/$u_1$, 1.9/1.25/$u_2$, 3.1/2.30/$u_N>1$}{
+      \fill[cinnabar] (\X,\Y) circle (2pt) node[above left, ink, font=\footnotesize] {\L};
+    }
+    \fill[cinnabar] (2.6,1.82) circle (2pt) node[below right, ink, font=\footnotesize] {$u_3$};
+    \node[below, muted, font=\footnotesize] at (0.5,0) {$a$};
+    \node[below, muted, font=\footnotesize] at (1.2,0) {$2a$};
+    \node[below, muted, font=\footnotesize] at (1.9,0) {$3a$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

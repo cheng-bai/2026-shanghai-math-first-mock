@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.82, >=Stealth, font=\small]
+  % Optimal ellipse a=5/3=1.667, b=sqrt(7)/3=0.882, foci +-sqrt(2)=+-1.414
+  % Line l: x + y = 4*sqrt(2) = 5.657 -> intersects axes at (5.657, 0) and (0, 5.657) -> scale axes down or clip!
+  \draw[->, muted] (-2.3,0) -- (5.4,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.5) -- (0,4.5) node[above, ink] {$y$};
+  \fill[softfill, opacity=0.6] (0,0) ellipse (1.667 and 0.882);
+  \draw[very thick, accent] (0,0) ellipse (1.667 and 0.882);
+  % Line l: x + y = 5.657
+  \draw[very thick, cinnabar] (1.3,4.357) -- (5.1,0.557) node[above right, cinnabar, font=\footnotesize] {$l:x+y=4\sqrt{2}$};
+  % Closest point P on ellipse to l: P = (a^2/sqrt(a^2+b^2), b^2/sqrt(a^2+b^2)) = (25/9 / (sqrt(32)/3), 7/9 / (sqrt(32)/3)) = (1.473, 0.412)
+  % Foot on l: shift along (1,1)/sqrt(2) by d=8/3=2.667 => (1.473+1.886, 0.412+1.886) = (3.359, 2.298)
+  \coordinate (P) at (1.473,0.412);
+  \coordinate (H) at (3.359,2.298);
+  \draw[thick, dashed, ink] (P) -- (H) node[midway, above left, ink, font=\footnotesize] {$d_{\min}=\frac{8}{3}$};
+  \fill[ink] (-1.414,0) circle (2.2pt) node[above right, xshift=-3pt, ink, font=\scriptsize] {$F_1$};
+  \fill[ink] (1.414,0) circle (2.2pt) node[above left, xshift=3pt, ink, font=\scriptsize] {$F_2$};
+  \fill[cinnabar] (P) circle (2.4pt) node[above, yshift=3pt, xshift=-2pt, cinnabar, font=\footnotesize] {$P$};
+  \fill[cinnabar] (H) circle (2.2pt);
+  \node[below left, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

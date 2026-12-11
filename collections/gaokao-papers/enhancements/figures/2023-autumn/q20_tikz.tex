@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.68, >=Stealth, font=\small]
+  \draw[->, muted] (-4.2,0) -- (5.5,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.8) -- (0,4.8) node[above, ink] {$y$};
+  % Line l: x = -3
+  \draw[thick, dashed, accent] (-3,-1.8) -- (-3,4.6) node[above, accent, font=\footnotesize] {$l:x=-3$};
+  % Parabola y^2 = 4x (upper branch in Q1 + short lower arc)
+  \draw[very thick, accent, samples=80, domain=-1.5:4.4] plot ({0.25*\x*\x}, {\x});
+  % Sample A(1,2) (a=2) and P(4,4) (u=4) -> line AP: y-2 = (4/6)(x-1) => at x=-3, y_Q = 2 - 8/3 = -0.667
+  \coordinate (A) at (1,2);
+  \coordinate (P) at (4,4);
+  \coordinate (Q) at (-3,-0.667);
+  \coordinate (H) at (-3,4);
+  \draw[thick, cinnabar] (Q) -- (4.6,4.4);
+  \draw[dashed, muted] (P) -- (H);
+  \draw[line width=2.4pt, cinnabar] (H) -- (Q);
+  \fill[ink] (A) circle (3pt) node[below right, ink, font=\footnotesize] {$A(\frac{a^2}{4},a)$};
+  \fill[cinnabar] (P) circle (3pt) node[above left, cinnabar, font=\footnotesize] {$P(\frac{u^2}{4},u)$};
+  \fill[cinnabar] (Q) circle (3pt) node[left, cinnabar, font=\footnotesize] {$Q$};
+  \fill[accent] (H) circle (3pt) node[left, accent, font=\footnotesize] {$H(-3,u)$};
+  \node[left, cinnabar, font=\footnotesize\bfseries] at (-3.1,1.7) {$|HQ|=\frac{u^2+12}{u+a}$};
+  \node[below right, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

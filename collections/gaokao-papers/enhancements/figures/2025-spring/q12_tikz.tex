@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.68, >=Stealth, font=\small]
+  \draw[->, muted] (-1.6,0) -- (6.8,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.6) -- (0,7.5) node[above, ink] {$y$};
+  % Circle C1: (x-4)^2 + y^2 = 4
+  \fill[softfill] (4,0) circle (2);
+  \draw[very thick, accent] (4,0) circle (2);
+  \fill[accent] (4,0) circle (3pt) node[below, accent, font=\footnotesize] {$C_1(4,0)$};
+  % Tangent cone rays +-30 deg
+  \draw[thick, cinnabar, ->] (0,0) -- (5.4,3.118) node[above right, cinnabar, font=\footnotesize] {$\theta=\frac{\pi}{6}$};
+  \draw[dashed, muted] (0,0) -- (5.0,-2.887);
+  \fill[cinnabar] (3,1.732) circle (2.8pt);
+  \draw[dashed, accent] (4,0) -- (3,1.732);
+  % Circle C2: x^2 + (y-6)^2 = 1
+  \fill[warmfill] (0,6) circle (1);
+  \draw[very thick, cinnabar] (0,6) circle (1);
+  \fill[cinnabar] (0,6) circle (3pt);
+  \node[left, cinnabar, font=\footnotesize] at (-1.12,6.0) {$C_2(0,6)$};
+  % Optimal b = (sqrt(3)/2, 6.5)
+  \coordinate (Bopt) at (0.866,6.5);
+  \draw[thick, ink, ->] (0,0) -- (Bopt);
+  \fill[ink] (Bopt) circle (2.8pt) node[right, ink, font=\footnotesize] {$\boldsymbol{b}$ 最优点};
+  % Projection foot onto ray theta=30 deg: length = 4 => (2sqrt(3), 2) = (3.464, 2)
+  \coordinate (Proj) at (3.464,2);
+  \draw[dashed, ink] (Bopt) -- (Proj);
+  \fill[ink] (Proj) circle (2.6pt);
+  \node[above, ink, font=\footnotesize] at (1.48,1.78) {投影长 $=4$};
+  \node[below left, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.52, >=Stealth, font=\small]
+  % Parabola y^2 = 8x (0<=x<=8, y>=0), F(2,0), A(8,0), B(8,8)
+  % Exact rectangle: P(0.4, 1.789), Q(8, 5.367), E(6.4, 7.155)
+  \draw[->, muted] (-0.6,0) -- (9.2,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.6) -- (0,8.8) node[above, ink] {$y$};
+  \draw[very thick, accent, samples=70, domain=0:8] plot ({0.125*\x*\x}, {\x});
+  \draw[thick, ink] (8,0) -- (8,8);
+  \coordinate (F) at (2,0);
+  \coordinate (P) at (0.4,1.789);
+  \coordinate (Q) at (8,5.367);
+  \coordinate (E) at (6.4,7.155);
+  \fill[softfill, opacity=0.75] (F) -- (P) -- (E) -- (Q) -- cycle;
+  \draw[very thick, cinnabar] (F) -- (P) -- (E) -- (Q) -- cycle;
+  \fill[ink] (F) circle (3.5pt) node[below, ink, font=\footnotesize] {$F(2,0)$};
+  \fill[ink] (8,0) circle (3.2pt) node[below, ink, font=\footnotesize] {$A(8,0)$};
+  \fill[accent] (8,8) circle (3.2pt) node[right, accent, font=\footnotesize] {$B(8,8)$};
+  \fill[cinnabar] (P) circle (3.8pt) node[left, xshift=-9pt, yshift=2pt, cinnabar, font=\footnotesize] {$P(\frac{2}{5},\frac{4\sqrt{5}}{5})$};
+  \fill[cinnabar] (Q) circle (3.8pt) node[right, cinnabar, font=\footnotesize] {$Q$};
+  \fill[cinnabar] (E) circle (3.8pt) node[above left, cinnabar, font=\footnotesize] {$E\in\Gamma$};
+\end{tikzpicture}
+\end{document}

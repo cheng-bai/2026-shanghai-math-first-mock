@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.65, >=Stealth, font=\small]
+  \draw[->, muted] (-2.4,0) -- (2.45,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.32) -- (0,1.45) node[above, ink] {$y$};
+  % Upper half ellipse x^2/4 + y^2 = 1
+  \draw[very thick, accent, samples=90, domain=0:180] plot ({2*cos(\x)}, {sin(\x)});
+  % Exact sample k=0.6 => m=sqrt(0.8*(1.44+1))=1.3971, t=-3*0.6*1.3971/2.44=-1.0307
+  % Roots of 2.44 x^2 + 6.706 x + 3.808 = 0: x1 = -1.970 (y1=0.215), x2 = -0.778 (y2=0.930)
+  \coordinate (T) at (-1.031,0);
+  \coordinate (P) at (-1.970,0.215);
+  \coordinate (Q) at (-0.778,0.930);
+  \coordinate (A) at (-1.374,0.573);
+  % Fill triangle TPQ
+  \fill[softfill, opacity=0.75] (T) -- (P) -- (Q) -- cycle;
+  \draw[thick, cinnabar] (P) -- (Q);
+  \draw[thick, ink] (T) -- (P);
+  \draw[thick, ink] (T) -- (Q);
+  \draw[dashed, accent] (T) -- (A);
+  % Boundary case k=1: P0(-2,0), Q0(-1.2,0.8), T0(-1.2,0)
+  \draw[dotted, muted] (-2,0) -- (-1.2,0.8) -- (-1.2,0);
+  \fill[cinnabar] (P) circle (1.5pt) node[above left, cinnabar, font=\footnotesize] {$P$};
+  \fill[cinnabar] (Q) circle (1.5pt) node[above, cinnabar, font=\footnotesize] {$Q$};
+  \fill[accent] (A) circle (1.3pt) node[below left, xshift=-1pt, yshift=-2pt, accent, font=\footnotesize] {$A$};
+  \fill[ink] (T) circle (1.6pt) node[below, ink, font=\footnotesize] {$T(t,0)$};
+  \node[below, muted, font=\footnotesize] at (-2,0) {$-2$};
+  \node[below, muted, font=\footnotesize] at (2,0) {$2$};
+  \node[above right, muted, font=\footnotesize] at (0,1) {$1$};
+  \node[above, accent, font=\footnotesize] at (1.42,1.15) {$TA\perp PQ$ 且 $TP\perp TQ$};
+\end{tikzpicture}
+\end{document}

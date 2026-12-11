@@ -1,0 +1,31 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
+  \draw[->, muted] (-1.35,0) -- (1.45,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.35) -- (0,1.35) node[above, ink] {$y$};
+  % Unit circle
+  \draw[thick, muted] (0,0) circle (1);
+  % Forbidden closed arc [-30 deg, 30 deg]
+  \fill[warmfill] (0,0) -- (30:1) arc[start angle=30, end angle=-30, radius=1] -- cycle;
+  \draw[line width=2.8pt, cinnabar] (-30:1) arc[start angle=-30, end angle=30, radius=1];
+  \node[right, cinnabar, font=\footnotesize] at (1.05,0.36) {禁区 $[-\frac{\pi}{6},\frac{\pi}{6}]$};
+  % 5 equally spaced points at 36, 108, 180, 252, 324 deg (step 72 deg = 2pi/5 > 60 deg)
+  \draw[thick, dashed, accent] (36:1) -- (108:1) -- (180:1) -- (252:1) -- (324:1) -- cycle;
+  \foreach \A in {36,108,180,252,324}{
+    \fill[accent] (\A:1) circle (2.2pt);
+  }
+  \node[above right, accent, font=\footnotesize] at (36:1.05) {$\frac{\pi}{5}$};
+  \node[below right, accent, font=\footnotesize] at (324:1.05) {$-\frac{\pi}{5}$};
+  \node[above left, accent, font=\footnotesize] at (-1.02,0.68) {步长 $\frac{2\pi}{5}=72^\circ$};
+\end{tikzpicture}
+\end{document}

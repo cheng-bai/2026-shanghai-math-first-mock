@@ -1,0 +1,46 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.72, >=Stealth, font=\small]
+  % Axes
+  \draw[->, muted] (-4.4,0) -- (4.5,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-3.45) -- (0,2.8) node[above, ink] {$y$};
+  % Asymptotes
+  \draw[dotted, muted] (-3.5,-3.5) -- (2.6,2.6);
+  \draw[dotted, muted] (-3.5,3.5) -- (3.5,-3.5);
+  % Hyperbola x^2 - y^2 = 2
+  \draw[very thick, accent, samples=80, domain=-3.6:2.6] plot ({sqrt(2+\x*\x)}, {\x});
+  \draw[very thick, accent, samples=80, domain=-3.6:2.6] plot ({-sqrt(2+\x*\x)}, {\x});
+  % Exact points for m=3, n=2: A(-3.582,-3.291), A'(3.582,-3.291), B(1.582,-0.709)
+  \coordinate (F1) at (-2,0);
+  \coordinate (F2) at (2,0);
+  \coordinate (M) at (3,0);
+  \coordinate (A) at (-3.582,-3.291);
+  \coordinate (Ap) at (3.582,-3.291);
+  \coordinate (B) at (1.582,-0.709);
+  % Line l through M, B, A
+  \draw[thick, cinnabar] (-4.1,-3.55) -- (3.8,0.4) node[above, cinnabar, font=\footnotesize] {直线 $l$};
+  % Symmetry segment A -- A'
+  \draw[dashed, muted] (A) -- (Ap);
+  % Perpendicular vectors F1A' and F2B
+  \draw[thick, ink, ->] (F1) -- (Ap);
+  \draw[thick, ink, ->] (F2) -- (B);
+  % Points
+  \fill[ink] (F1) circle (2.8pt) node[above left, ink, font=\footnotesize] {$F_1(-2,0)$};
+  \fill[ink] (F2) circle (2.8pt) node[above, xshift=8pt, yshift=3pt, ink, font=\scriptsize] {$F_2(2,0)$};
+  \fill[cinnabar] (M) circle (2.8pt) node[below right, cinnabar, font=\footnotesize] {$M(m,0)$};
+  \fill[cinnabar] (A) circle (2.8pt) node[above left, xshift=-2pt, yshift=2pt, cinnabar, font=\footnotesize] {$A$};
+  \fill[accent] (Ap) circle (2.8pt) node[right, accent, font=\footnotesize] {$A'$};
+  \fill[cinnabar] (B) circle (2.8pt) node[above left, xshift=-1pt, yshift=2pt, cinnabar, font=\footnotesize] {$B$};
+  \node[below, ink, font=\footnotesize] at (0,-3.55) {$\overrightarrow{F_1A'}\perp\overrightarrow{F_2B}$};
+\end{tikzpicture}
+\end{document}

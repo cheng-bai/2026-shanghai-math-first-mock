@@ -1,0 +1,503 @@
+{
+  "paper": "2021-spring",
+  "title": "2021 年上海春考数学真题 · 中难题精修底稿",
+  "questions": {
+    "q10": {
+      "topics": [
+        "集合子集计数",
+        "正难则反（补集思想）"
+      ],
+      "idea": "$5$ 项运动共有 $2^5-1=31$ 种非空组合，正面统计“$\\ge 60$ 分钟”情形较多，转为统计补集“$<60$ 分钟”更简便：选 $1$ 项均 $<60$（$5$ 种），选 $2$ 项仅有「$20$ 分钟配一个 $30$ 分钟」（$3$ 种），选 $3$ 项及以上至少为 $20+30+30=80\\ge 60$。由补集思想得 $31-5-3=23$ 种。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "用正难则反剔除总时长小于 60 分钟的组合"
+        },
+        {
+          "type": "p",
+          "text": "五项运动记为 $20,30_1,30_2,30_3,40$，共有 $2^5-1=31$ 种非空组合。统计总时长严格小于 $60$ 分钟的组合："
+        },
+        {
+          "type": "p",
+          "text": "• 选 $1$ 项：每项均小于 $60$ 分钟，共 $\\mathrm{C}_{5}^{1}=5$ 种；"
+        },
+        {
+          "type": "p",
+          "text": "• 选 $2$ 项：只有 $20+30=50<60$，因 $30$ 分钟有 $3$ 项，共 $3$ 种（其余如 $30+30=60,20+40=60$ 均达标）；"
+        },
+        {
+          "type": "p",
+          "text": "• 选 $3$ 项及以上：最小和为 $20+30+30=80\\ge 60$，全部达标。"
+        },
+        {
+          "type": "p",
+          "text": "故满足条件的运动组合共有 $31-5-3=23$ 种。"
+        }
+      ]
+    },
+    "q11": {
+      "topics": [
+        "椭圆与抛物线公共焦点",
+        "直线与抛物线相切（$45^\\circ$ 焦点弦）",
+        "方程求解半焦距"
+      ],
+      "idea": "抛物线 $y^2=4cx$ 的准线恰为过椭圆左焦点 $F_1(-c,0)$ 的竖直线 $x=-c$。将倾斜角为 $45^\\circ$ 的直线 $PF_1:y=x+c$ 与抛物线联立，得重根 $x=c$，从而确定交点 $P(c,2c)$（恰为抛物线通径端点），代入椭圆方程解得 $c=\\sqrt{2}-1$，故准线方程为 $x=-c=1-\\sqrt{2}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：联立直线 $PF_1$ 与抛物线，求得交点 $P(c,2c)$"
+        },
+        {
+          "type": "p",
+          "text": "椭圆 $x^2+\\dfrac{y^2}{b^2}=1$（$0<b<1$）中 $a=1$，半焦距 $c=\\sqrt{1-b^2}\\in(0,1)$，焦点 $F_1(-c,0),F_2(c,0)$。以 $O$ 为顶点、$F_2(c,0)$ 为焦点的抛物线方程为 $y^2=4cx$，其准线为 $x=-c$。"
+        },
+        {
+          "type": "p",
+          "text": "由对称性设 $P$ 在第一象限，由 $\\angle PF_1F_2=45^\\circ$ 得直线 $PF_1:y=x+c$。将其代入 $y^2=4cx$："
+        },
+        {
+          "type": "math",
+          "tex": "(x+c)^2=4cx \\iff (x-c)^2=0 \\implies x=c,\\quad y=2c."
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2021-spring/q11_tikz.svg",
+          "caption": "图 Q11：直线 $PF_1:y=x+c$ 与抛物线 $y^2=4cx$ 恰好相切于通径端点 $P(c,2c)$，代入椭圆得 $c=\\sqrt{2}-1$"
+        },
+        {
+          "type": "step",
+          "title": "第二步：将 $P(c,2c)$ 代入椭圆求 $c$ 与准线方程"
+        },
+        {
+          "type": "p",
+          "text": "把 $P(c,2c)$ 代入椭圆方程 $x^2+\\dfrac{y^2}{1-c^2}=1$："
+        },
+        {
+          "type": "math",
+          "tex": "c^2+\\dfrac{4c^2}{1-c^2}=1 \\implies c^2(1-c^2)+4c^2=1-c^2 \\implies c^4-6c^2+1=0."
+        },
+        {
+          "type": "p",
+          "text": "结合 $0<c<1$，解得 $c^2=3-2\\sqrt{2}=(\\sqrt{2}-1)^2\\implies c=\\sqrt{2}-1$。因此抛物线的准线方程为 $x=-c=1-\\sqrt{2}$。（勘误提示：原题库参考答案误将 $c=\\sqrt{2}-1$ 的正负号写反为 $x=-1+\\sqrt{2}$，而焦点 $F_2(c,0)$ 在正半轴，准线必在负半轴 $x=1-\\sqrt{2}$。）"
+        }
+      ]
+    },
+    "q12": {
+      "topics": [
+        "单位圆旋转跳点",
+        "有理与无理步长分布",
+        "圆弧避让临界角"
+      ],
+      "idea": "（注：原卷严谨量词为“存在 $\\varphi$，使对任意 $n\\in\\mathbb{N}^*$ 均有 $\\cos(n\\theta+\\varphi)<\\dfrac{\\sqrt{3}}{2}$”。）将角 $n\\theta+\\varphi$ 视作单位圆上每次逆时针旋转步长 $\\theta$ 的点列，条件要求所有点均避开长为 $\\dfrac{\\pi}{3}$ 的闭弧 $\\left[-\\dfrac{\\pi}{6},\\dfrac{\\pi}{6}\\right]$。若点列在圆周上产生超过 $5$ 个均匀位置（间距 $\\le\\dfrac{2\\pi}{6}=\\dfrac{\\pi}{3}$）或稠密分布，则必有点落入该闭弧内。因此至多只能出现 $5$ 个位置，最小步长为五等分圆周角 $\\dfrac{2\\pi}{5}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：把余弦不等式转化为单位圆上的禁区避让问题"
+        },
+        {
+          "type": "p",
+          "text": "不等式 $\\cos\\alpha<\\dfrac{\\sqrt{3}}{2}$ 在单位圆上等价于终边**不落入**闭弧禁区 $I=\\left[-\\dfrac{\\pi}{6},\\dfrac{\\pi}{6}\\right]$（弧长为 $\\dfrac{\\pi}{3}$）。条件要求存在起始角 $\\varphi$，使点列 $P_n$（辐角 $n\\theta+\\varphi$，$n=1,2,3,\\dots$）永远不踩入闭弧 $I$。"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2021-spring/q12_tikz.svg",
+          "caption": "图 Q12：禁区闭弧 $[-\\frac{\\pi}{6},\\frac{\\pi}{6}]$ 长为 $60^\\circ$；正五边形步长 $\\theta=\\frac{2\\pi}{5}=72^\\circ>60^\\circ$ 恰好能完全跨过禁区"
+        },
+        {
+          "type": "step",
+          "title": "第二步：用有理/无理分类证出最小步长 $\\theta=\\dfrac{2\\pi}{5}$"
+        },
+        {
+          "type": "p",
+          "text": "• 若 $\\dfrac{\\theta}{2\\pi}$ 为无理数，由抽屉原理可证对任意 $\\varepsilon>0$ 总存在正整数 $k$ 使 $k\\theta\\bmod 2\\pi\\in(0,\\varepsilon)$，点列步步加密必落入弧长 $\\dfrac{\\pi}{3}$ 的禁区 $I$，不合题意；"
+        },
+        {
+          "type": "p",
+          "text": "• 故 $\\dfrac{\\theta}{2\\pi}=\\dfrac{p}{q}$ 必为既约正有理数（$p,q\\in\\mathbb{N}^*,\\gcd(p,q)=1$）。此时点列 $\\{n\\theta+\\varphi\\pmod{2\\pi}\\}$ 恰好是圆周上的正 $q$ 边形全部 $q$ 个顶点，相邻两顶点的圆心角间距为 $\\dfrac{2\\pi}{q}$。"
+        },
+        {
+          "type": "p",
+          "text": "这 $q$ 个等距点能完全避开长度为 $\\dfrac{\\pi}{3}$ 的闭弧 $I$，当且仅当相邻两点间距**严格大于**禁区弧长："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{2\\pi}{q}>\\dfrac{\\pi}{3} \\iff q<6 \\iff q\\in\\{1,2,3,4,5\\}."
+        },
+        {
+          "type": "p",
+          "text": "为使 $\\theta=\\dfrac{2\\pi p}{q}$ 最小，取 $p=1,q=5$，得 $\\theta_{\\min}=\\dfrac{2\\pi}{5}$（此时取 $\\varphi=\\dfrac{\\pi}{5}$，五点落在 $\\pm\\dfrac{\\pi}{5},\\pm\\dfrac{3\\pi}{5},\\pi$，全部避开 $\\left[-\\dfrac{\\pi}{6},\\dfrac{\\pi}{6}\\right]$）。"
+        }
+      ]
+    },
+    "q15": {
+      "topics": [
+        "函数奇偶性与中心对称推增长周期",
+        "有界性与最大值反例构造"
+      ],
+      "idea": "由“奇函数”与“关于点 $(1,1)$ 对称”列出两式：$f(-x)=-f(x)$ 与 $f(2-x)+f(x)=2$，联立消去 $f(-x)$ 得递推关系 $f(x+2)=f(x)+2$。自变量每增加 $2$，函数值相应增加 $2$，故函数值可趋向 $+\\infty$，不存在最大值。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：证明 D 是 $f(x)$ 无最大值的充分条件"
+        },
+        {
+          "type": "p",
+          "text": "若 $f(x)$ 为奇函数且关于点 $(1,1)$ 对称，则对一切 $x\\in\\mathbb{R}$ 有 $f(-x)=-f(x)$ 及 $f(2-x)+f(x)=2$。用 $-x$ 替换第二式中的 $x$，得"
+        },
+        {
+          "type": "math",
+          "tex": "f(2+x)+f(-x)=2 \\implies f(x+2)-f(x)=2 \\implies f(x+2)=f(x)+2."
+        },
+        {
+          "type": "p",
+          "text": "因此对任意 $x\\in\\mathbb{R}$，$f(x+2)=f(x)+2>f(x)$，函数值可无限增大（$f(2n)=f(0)+2n=2n\\to+\\infty$），故 $f(x)$ 必**无最大值**，**D 正确**。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：用具体有界函数反例逐一否定 A、B、C"
+        },
+        {
+          "type": "p",
+          "text": "• **排 A**：取 $f(x)=\\cos(\\pi x)$（偶函数且关于 $x=1$ 对称），有最大值 $1$；"
+        },
+        {
+          "type": "p",
+          "text": "• **排 B**：取 $f(x)=1+\\cos\\!\\left(\\dfrac{\\pi}{2}x\\right)$（偶函数且关于 $(1,1)$ 对称），有最大值 $2$；"
+        },
+        {
+          "type": "p",
+          "text": "• **排 C**：取 $f(x)=\\sin\\!\\left(\\dfrac{\\pi}{2}x\\right)$（奇函数且关于 $x=1$ 对称），有最大值 $1$。"
+        },
+        {
+          "type": "p",
+          "text": "综上，选 **D**。"
+        }
+      ]
+    },
+    "q16": {
+      "topics": [
+        "平面向量基本定理（中线向量）",
+        "向量垂直构造与共线反证"
+      ],
+      "idea": "以 $\\overrightarrow{CA},\\overrightarrow{CB}$ 为基底表示 $\\overrightarrow{CE}$：因为 $E$ 是中线 $AD$ 的中点，得 $\\overrightarrow{CE}=\\dfrac{1}{2}\\overrightarrow{CA}+\\dfrac{1}{4}\\overrightarrow{CB}$。对比 $\\overrightarrow{CB}+\\overrightarrow{CA}$，系数比 $2:1\\neq 1:1$ 且基底不共线，故②不可能成立；对①只需构造使 $CE\\perp AB$ 的具体三角形即可验证成立。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：把 $\\overrightarrow{CE}$ 用基底 $\\overrightarrow{CA},\\overrightarrow{CB}$ 表示并否定②"
+        },
+        {
+          "type": "p",
+          "text": "因 $D$ 是 $BC$ 中点、$E$ 是 $AD$ 中点，有 $\\overrightarrow{CD}=\\dfrac{1}{2}\\overrightarrow{CB}$，从而"
+        },
+        {
+          "type": "math",
+          "tex": "\\overrightarrow{CE}=\\dfrac{1}{2}(\\overrightarrow{CA}+\\overrightarrow{CD})=\\dfrac{1}{2}\\overrightarrow{CA}+\\dfrac{1}{4}\\overrightarrow{CB}."
+        },
+        {
+          "type": "p",
+          "text": "在 $\\triangle ABC$ 中，$\\overrightarrow{CA}$ 与 $\\overrightarrow{CB}$ 不共线。若 $\\overrightarrow{CE}\\parallel(\\overrightarrow{CB}+\\overrightarrow{CA})$，则存在实数 $\\lambda$ 使 $\\dfrac{1}{2}\\overrightarrow{CA}+\\dfrac{1}{4}\\overrightarrow{CB}=\\lambda\\overrightarrow{CA}+\\lambda\\overrightarrow{CB}$，比较系数得 $\\lambda=\\dfrac{1}{2}$ 且 $\\lambda=\\dfrac{1}{4}$，矛盾。故**②不成立**。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：显式构造三角形证明①成立"
+        },
+        {
+          "type": "p",
+          "text": "在平面直角坐标系中取 $C(0,0),A(2,0),B(0,2\\sqrt{2})$（也可直接令 $\\overrightarrow{AB}=\\overrightarrow{CB}-\\overrightarrow{CA}$ 算内积）："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned} \\overrightarrow{AB}\\cdot\\overrightarrow{CE} &= (\\overrightarrow{CB}-\\overrightarrow{CA})\\cdot\\left(\\dfrac{1}{2}\\overrightarrow{CA}+\\dfrac{1}{4}\\overrightarrow{CB}\\right) \\\\ &= \\dfrac{1}{4}|\\overrightarrow{CB}|^2-\\dfrac{1}{2}|\\overrightarrow{CA}|^2+\\dfrac{1}{4}\\overrightarrow{CA}\\cdot\\overrightarrow{CB}. \\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "取直角三角形使 $\\angle C=90^\\circ$（$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=0$），且 $|\\overrightarrow{CB}|=\\sqrt{2}|\\overrightarrow{CA}|$（如 $|CA|=1,|CB|=\\sqrt{2}$），则 $\\overrightarrow{AB}\\cdot\\overrightarrow{CE}=\\dfrac{1}{4}\\times 2-\\dfrac{1}{2}\\times 1+0=0$。故**①成立**。综上，选 **B**。"
+        }
+      ]
+    },
+    "q19": {
+      "topics": [
+        "双曲线定义与实际定位建模",
+        "方位角转射线方程",
+        "双曲线交点联立求解"
+      ],
+      "knowledge": [
+        "审清方位角：“北偏东 $60^\\circ$”是从正北（$y$ 轴正半轴）向东偏 $60^\\circ$，与 $x$ 轴正半轴的夹角为 $30^\\circ$，故射线方程为 $y=\\dfrac{\\sqrt{3}}{3}x$（$x>0$）；",
+        "注意单支定向：$|PA|-|PB|=20>0$ 表示点在**右支**（$x>0$）；$|QC|-|QD|=10>0$ 表示点在**上支**（$y>0$）；",
+        "第（2）问联立两支双曲线方程，关于 $x^2,y^2$ 实为**二元一次方程组**，消元求得精确值 $x^2=\\dfrac{14400}{47},y^2=\\dfrac{2975}{47}$，再开方求距离与方位角。"
+      ],
+      "idea": "两问均以双曲线定义建立定位方程：第（1）问写出焦点在 $x$ 轴的双曲线右支并与射线 $y=\\dfrac{\\sqrt{3}}{3}x$ 联立；第（2）问将两组距离差分别化为以 $AB,CD$ 为焦点的双曲线方程，视 $x^2,y^2$ 为未知数解线性方程组即可。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）求双曲线标准方程与 $P$ 点坐标"
+        },
+        {
+          "type": "p",
+          "text": "由题意 $A(-20,0),B(20,0)$，故 $c=20$。由 $|PA|-|PB|=20<40$ 知 $2a=20\\implies a=10$，$b^2=c^2-a^2=300$，双曲线标准方程为"
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{x^2}{100}-\\dfrac{y^2}{300}=1\\qquad (P\\text{ 在右支 }x\\ge 10)."
+        },
+        {
+          "type": "p",
+          "text": "$P$ 在北偏东 $60^\\circ$ 处，即与 $x$ 轴正半轴夹角 $30^\\circ$，故 $y=\\dfrac{\\sqrt{3}}{3}x$（$x>0$）。代入双曲线方程："
+        },
+        {
+          "type": "math",
+          "tex": "\\dfrac{x^2}{100}-\\dfrac{x^2}{900}=1 \\implies \\dfrac{8x^2}{900}=1 \\implies x^2=\\dfrac{225}{2} \\implies x=\\dfrac{15\\sqrt{2}}{2},\\quad y=\\dfrac{5\\sqrt{6}}{2}."
+        },
+        {
+          "type": "p",
+          "text": "故 $P\\left(\\dfrac{15\\sqrt{2}}{2},\\,\\dfrac{5\\sqrt{6}}{2}\\right)$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）联立两双曲线方程求 $Q$ 点坐标、$|OQ|$ 与方位角"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2021-spring/q19_tikz.svg",
+          "caption": "图 Q19：由 $A,B$ 与 $C,D$ 确定的两条双曲线（右支与上支）在第一象限交于定位点 $Q$，距离 $|OQ|\\approx 19.2\\text{ km}$"
+        },
+        {
+          "type": "p",
+          "text": "• 由 $|QA|-|QB|=30$（$c_1=20,a_1=15,b_1^2=175$）得右支：$\\dfrac{x^2}{225}-\\dfrac{y^2}{175}=1$（$x>0$）；"
+        },
+        {
+          "type": "p",
+          "text": "• 由 $C(0,-15),D(0,15)$ 及 $|QC|-|QD|=10$（$c_2=15,a_2=5,b_2^2=200$）得上支：$\\dfrac{y^2}{25}-\\dfrac{x^2}{200}=1$（$y>0$）。"
+        },
+        {
+          "type": "p",
+          "text": "由第二式得 $y^2=25+\\dfrac{x^2}{8}$，代入第一式："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned} \\dfrac{x^2}{225}-\\dfrac{25+\\frac{x^2}{8}}{175}=1 &\\implies x^2\\left(\\dfrac{1}{225}-\\dfrac{1}{1400}\\right)=\\dfrac{8}{7} \\\\ &\\implies \\dfrac{47}{12600}x^2=\\dfrac{8}{7} \\implies x^2=\\dfrac{14400}{47}. \\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "代回得 $y^2=25+\\dfrac{1800}{47}=\\dfrac{2975}{47}$。因此 $Q$ 在第一象限，到原点距离为"
+        },
+        {
+          "type": "math",
+          "tex": "|OQ|=\\sqrt{x^2+y^2}=\\sqrt{\\dfrac{17375}{47}}\\approx 19.2\\text{（千米）}."
+        },
+        {
+          "type": "p",
+          "text": "方位角：设 $Q$ 在北偏东 $\\theta$ 方向，则 $\\tan\\theta=\\dfrac{x}{y}=\\sqrt{\\dfrac{14400}{2975}}=\\dfrac{24}{\\sqrt{119}}\\approx 2.200$，得 $\\theta\\approx 65.6^\\circ$（约北偏东 $66^\\circ$）。"
+        }
+      ]
+    },
+    "q20": {
+      "topics": [
+        "含绝对值与根式函数定义域",
+        "无理方程同解转化与根的个数",
+        "分段函数单调性拼接"
+      ],
+      "knowledge": [
+        "【题面勘误说明】原卷函数应为 $f(x)=\\sqrt{|x+a|-a}-x$（本页转录漏印了根号），下面按原卷完整表达式严格推导；",
+        "第（2）问把 $f(ax)=a$ 化为 $\\sqrt{|a(x+1)|-a}=a(x+1)$，令 $u=x+1$ 整体换元后按 $a>0$ 与 $a<0$ 讨论方程 $au^2-u+1=0$ 与 $av^2+v+1=0$ 的非负根个数；",
+        "第（3）问将“在定义域内单调”分类讨论：当 $a\\ge 0$ 时，区间 $[0,+\\infty)$ 上 $\\sqrt{x}-x$ 先增后减，不单调；当 $a<0$ 时，定义域为 $\\mathbb{R}$，在 $x\\le -a$ 上严格递减，故须使右侧 $x\\ge -a$ 上 $\\sqrt{x}-x$ 同样单调递减，即起点 $-a\\ge\\dfrac{1}{4}$。"
+      ],
+      "idea": "补回原题漏印的根号 $f(x)=\\sqrt{|x+a|-a}-x$ 后，第（2）问令 $u=x+1$ 整体代换，可知仅当 $a>0$ 时一元二次方程 $au^2-u+1=0$ 才可能有两个正根（由 $\\Delta=1-4a>0$ 得 $0<a<\\dfrac{1}{4}$）；第（3）问右支为 $\\sqrt{x}-x$（在 $x=\\dfrac{1}{4}$ 处由增转减），要使定义域内单调，须令分界点 $-a\\ge\\dfrac{1}{4}$，即 $a\\le -\\dfrac{1}{4}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）按原卷 $f(x)=\\sqrt{|x+a|-a}-x$ 求 $a=1$ 时的定义域"
+        },
+        {
+          "type": "p",
+          "text": "（注：本题转录题干漏印了根号，原卷函数为 $f(x)=\\sqrt{|x+a|-a}-x$。）当 $a=1$ 时，$f(x)=\\sqrt{|x+1|-1}-x$，要求根号内非负："
+        },
+        {
+          "type": "math",
+          "tex": "|x+1|-1\\ge 0 \\iff |x+1|\\ge 1 \\iff x\\le -2\\text{ 或 } x\\ge 0."
+        },
+        {
+          "type": "p",
+          "text": "故定义域为 $(-\\infty,-2]\\cup[0,+\\infty)$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）整体换元 $u=x+1$，按 $a$ 的正负求 $f(ax)=a$ 恰有两根的 $a$ 范围"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2021-spring/q20_tikz.svg",
+          "caption": "图 Q20：左图为 $a\\in(0,\\frac{1}{4})$ 时二次方程 $au^2-u+1=0$ 有两正根；右图为 $a\\le -\\frac{1}{4}$ 时 $f(x)$ 在分界点 $x=-a\\ge\\frac{1}{4}$ 两侧均严格递减"
+        },
+        {
+          "type": "p",
+          "text": "方程 $f(ax)=a$ 即 $\\sqrt{|a(x+1)|-a}=a(x+1)$。令 $u=x+1$，方程等价于 $au\\ge 0$ 且 $|au|-a=a^2u^2$（注意此时 $|au|-a=a^2u^2\\ge 0$ 自动保证根号内非负）："
+        },
+        {
+          "type": "p",
+          "text": "• **当 $a>0$ 时**：由 $au\\ge 0$ 得 $u\\ge 0$，于是 $|au|=au$，方程化为 $a^2u^2-au+a=0\\iff au^2-u+1=0$。因 $u=0$ 不是根，且两根之积 $\\dfrac{1}{a}>0$、两根之和 $\\dfrac{1}{a}>0$，故有两个不同非负根当且仅当判别式"
+        },
+        {
+          "type": "math",
+          "tex": "\\Delta=1-4a>0 \\iff 0<a<\\dfrac{1}{4}."
+        },
+        {
+          "type": "p",
+          "text": "• **当 $a<0$ 时**：由 $au\\ge 0$ 得 $u\\le 0$，则 $|au|=au$，方程化为 $a^2u^2-au+a=0\\iff au^2-u+1=0$。因两根之积 $\\dfrac{1}{a}<0$，恰有一正一负两根，故满足 $u\\le 0$ 的实根仅有 $1$ 个，不合题意。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$a$ 的取值范围为 $\\left(0,\\dfrac{1}{4}\\right)$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）按 $a$ 的符号分段分析 $f(x)$ 的单调性"
+        },
+        {
+          "type": "p",
+          "text": "• **当 $a\\ge 0$ 时**：定义域包含 $[0,+\\infty)$。在 $x\\in[0,+\\infty)$ 上，$x+a\\ge 0$，故 $f(x)=\\sqrt{x}-x=-\\left(\\sqrt{x}-\\dfrac{1}{2}\\right)^2+\\dfrac{1}{4}$，它在 $\\left[0,\\dfrac{1}{4}\\right]$ 递增、在 $\\left[\\dfrac{1}{4},+\\infty\\right)$ 递减，不具有单调性，舍去。"
+        },
+        {
+          "type": "p",
+          "text": "• **当 $a<0$ 时**：对任意 $x\\in\\mathbb{R}$ 有 $|x+a|-a\\ge -a>0$，定义域为 $\\mathbb{R}$，分段写出解析式："
+        },
+        {
+          "type": "math",
+          "tex": "f(x)=\\begin{cases} \\sqrt{-x-2a}-x,&x\\le -a,\\\\ \\sqrt{x}-x,&x>-a. \\end{cases}"
+        },
+        {
+          "type": "p",
+          "text": "在 $(-\\infty,-a]$ 上，$\\sqrt{-x-2a}$ 与 $-x$ 均严格递减，故 $f(x)$ 严格递减；在 $[-a,+\\infty)$ 上，$f(x)=-\\left(\\sqrt{x}-\\dfrac{1}{2}\\right)^2+\\dfrac{1}{4}$ 单调递减的充要条件是左端点满足 $\\sqrt{-a}\\ge\\dfrac{1}{2}\\iff -a\\ge\\dfrac{1}{4}\\iff a\\le -\\dfrac{1}{4}$（且两段在 $x=-a$ 处连续衔接）。"
+        },
+        {
+          "type": "p",
+          "text": "综上，存在实数 $a$ 使 $f(x)$ 在定义域内单调，取值范围为 $\\left(-\\infty,-\\dfrac{1}{4}\\right]$。"
+        }
+      ]
+    },
+    "q21": {
+      "topics": [
+        "双分支递推数列新定义",
+        "差分绝对值折半不变量",
+        "零项后继和的最大值构造"
+      ],
+      "knowledge": [
+        "先将文字条件转化为两条递推分支（$n\\ge 2$）：记相邻差 $d_n=a_{n+1}-a_n$，则要么 $a_{n+1}=2a_n-a_{n-1}$（即 $d_n=d_{n-1}$，**步长不变**），要么 $a_{n+1}=\\dfrac{a_{n-1}+a_n}{2}$（即 $d_n=-\\dfrac{1}{2}d_{n-1}$，**步长减半且反向**）；",
+        "第（2）（3）问的统一不变量——**步长折半反向性质**：每当数列到达零点 $a_k=0$（前项 $a_{k-1}>0$），此前必处于下降段（$d_{k-1}<0$），且到达零点后不能继续减为负数，只能取平均分支反弹上升 $a_{k+1}=\\dfrac{a_{k-1}}{2}=\\dfrac{1}{2}|d_{k-1}|$（$d_k=-\\dfrac{1}{2}d_{k-1}>0$）；",
+        "每经历一次“上升 $\\to$ 掉头下降至零 $\\to$ 反弹上升”，步长至少经历**两次折半**（一次掉头、一次反弹），因此相邻两个零点后的首项至多为前者的 $\\dfrac{1}{4}$。"
+      ],
+      "idea": "本题关键是追踪相邻两项之差 $d_n=a_{n+1}-a_n$：每步要么保持原差（$d_n=d_{n-1}$），要么反向减半（$d_n=-\\dfrac{1}{2}d_{n-1}$）。每次从正步长折返归零再反弹为正步长，须反向两次、步长缩为原来的 $\\dfrac{1}{4}$；从 $d_1=1$ 出发，三个零点后各项至多为 $\\dfrac{1}{4},\\dfrac{1}{16},\\dfrac{1}{64}$，相加得上界 $\\dfrac{21}{64}$ 并给出达到该上界的构造。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "先译递推规则：相邻差 $d_n=a_{n+1}-a_n$ 的两条变换法则"
+        },
+        {
+          "type": "p",
+          "text": "对任意 $n\\ge 2$，题设“$a_n$ 与 $a_{n+1}$ 中有一项是另一项与 $a_{n-1}$ 的等差中项”等价于以下两条分支之一（且保持 $a_{n+1}\\ge 0$）："
+        },
+        {
+          "type": "math",
+          "tex": "\\text{法则 1：}a_{n+1}=2a_n-a_{n-1}\\ (d_n=d_{n-1});\\qquad \\text{法则 2：}a_{n+1}=\\dfrac{a_{n-1}+a_n}{2}\\ \\left(d_n=-\\dfrac{1}{2}d_{n-1}\\right)."
+        },
+        {
+          "type": "step",
+          "title": "（1）分类检验求 $a_3$"
+        },
+        {
+          "type": "p",
+          "text": "由 $a_1=5,a_2=3$，在 $n=2$ 时由两条法则得 $a_3=2\\times 3-5=1$ 或 $a_3=\\dfrac{5+3}{2}=4$："
+        },
+        {
+          "type": "p",
+          "text": "• 若 $a_3=1$：在 $n=3$ 时由法则①得 $a_4=-1$（负值舍去），由法则②得 $a_4=\\dfrac{3+1}{2}=2$，与 $a_4=2$ 吻合；"
+        },
+        {
+          "type": "p",
+          "text": "• 若 $a_3=4$：在 $n=3$ 时由两条法则得 $a_4=5$ 或 $a_4=\\dfrac{7}{2}$，均不等于 $2$，舍去。"
+        },
+        {
+          "type": "p",
+          "text": "故 $a_3$ 的唯一可能取值为 $1$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）利用零项处的被迫分支，证明 $a_2,a_5,a_8$ 成公比为 $\\dfrac{1}{4}$ 的等比数列"
+        },
+        {
+          "type": "p",
+          "text": "已知 $a_1=a_4=a_7=0$ 且 $a_2,a_5,a_8>0$。先看前四项 $a_1=0,a_2>0,a_3,a_4=0$："
+        },
+        {
+          "type": "p",
+          "text": "• $n=2$ 时，$a_3=2a_2$ 或 $a_3=\\dfrac{a_2}{2}$（均正）；"
+        },
+        {
+          "type": "p",
+          "text": "• $n=3$ 时，因 $a_2,a_3>0$，均值 $\\dfrac{a_2+a_3}{2}>0\\neq a_4$，故必用法则① $2a_3-a_2=a_4=0\\implies a_3=\\dfrac{a_2}{2}$。"
+        },
+        {
+          "type": "p",
+          "text": "• $n=4$ 时，因 $2a_4-a_3=-\\dfrac{a_2}{2}<0$ 不合题意，必用法则② $a_5=\\dfrac{a_3+a_4}{2}=\\dfrac{a_3}{2}=\\dfrac{a_2}{4}$。"
+        },
+        {
+          "type": "p",
+          "text": "完全同理，从 $a_4=0,a_5>0,a_7=0$ 推得 $a_6=\\dfrac{a_5}{2}$、$a_8=\\dfrac{a_5}{4}$。因此 $a_2,a_5,a_8$ 成等比数列，公比 $q=\\dfrac{1}{4}$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）用差分折半不变量证上界 $\\dfrac{21}{64}$ 并显式构造取等数列"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2021-spring/q21_tikz.svg",
+          "caption": "图 Q21：取等数列折线图——每次从上升调头撞零再反弹，步长至少折半两次，使 $a_{r+1}\\le\\frac{1}{4},a_{s+1}\\le\\frac{1}{16},a_{t+1}\\le\\frac{1}{64}$"
+        },
+        {
+          "type": "p",
+          "text": "**① 证明上界 $\\dfrac{21}{64}$**：已知 $a_1=1,a_2=2$，初始差分 $d_1=a_2-a_1=1>0$，且数列中恰有 $3$ 项为 $0$（$a_r=a_s=a_t=0$，$2<r<s<t$）。观察任意一个零项 $a_k=0$（$k\\in\\{r,s,t\\}$）："
+        },
+        {
+          "type": "p",
+          "text": "• 因为不可能连续两项为 $0$（否则后续恒为 $0$，与“恰有 $3$ 项为 $0$”矛盾），故 $a_{k-1}>0$ 且 $a_{k-2}>0$。同（2）理，$a_k=0$ 必由法则①产生，故 $d_{k-1}=a_k-a_{k-1}=-a_{k-1}<0$；"
+        },
+        {
+          "type": "p",
+          "text": "• 紧接着的 $a_{k+1}$ 必由法则②产生，故 $a_{k+1}=\\dfrac{a_{k-1}}{2}=\\dfrac{1}{2}|d_{k-1}|$，且新差分 $d_k=a_{k+1}-0=+a_{k+1}=-\\dfrac{1}{2}d_{k-1}>0$。"
+        },
+        {
+          "type": "p",
+          "text": "现在追踪三次撞零之间差分符号的反转："
+        },
+        {
+          "type": "p",
+          "text": "• 从 $d_1=+1>0$ 到 $d_{r-1}<0$，至少须使用 $1$ 次法则②使符号变负，故 $|d_{r-1}|\\le\\dfrac{1}{2}|d_1|=\\dfrac{1}{2}$，于是 $a_{r+1}=d_r=\\dfrac{1}{2}|d_{r-1}|\\le\\dfrac{1}{4}$；"
+        },
+        {
+          "type": "p",
+          "text": "• 从 $d_r=a_{r+1}>0$ 到 $d_{s-1}<0$，至少再须 $1$ 次法则②，故 $|d_{s-1}|\\le\\dfrac{1}{2}d_r$，于是 $a_{s+1}=d_s=\\dfrac{1}{2}|d_{s-1}|\\le\\dfrac{1}{4}a_{r+1}\\le\\dfrac{1}{16}$；"
+        },
+        {
+          "type": "p",
+          "text": "• 同理 $a_{t+1}\\le\\dfrac{1}{4}a_{s+1}\\le\\dfrac{1}{64}$。三式相加得"
+        },
+        {
+          "type": "math",
+          "tex": "a_{r+1}+a_{s+1}+a_{t+1}\\le\\dfrac{1}{4}+\\dfrac{1}{16}+\\dfrac{1}{64}=\\dfrac{21}{64}."
+        },
+        {
+          "type": "p",
+          "text": "**② 显式构造取等数列**（并确保之后不再出现第 $4$ 个 $0$）："
+        },
+        {
+          "type": "math",
+          "tex": "\\begin{aligned} &1,\\ 2,\\ \\dfrac{3}{2},\\ 1,\\ \\dfrac{1}{2},\\ \\mathbf{0},\\ \\dfrac{1}{4},\\ \\dfrac{1}{8},\\ \\mathbf{0}, \\\\ &\\dfrac{1}{16},\\ \\dfrac{1}{32},\\ \\mathbf{0},\\ \\dfrac{1}{64},\\ \\dfrac{2}{64},\\ \\dfrac{3}{64},\\ \\dots \\end{aligned}"
+        },
+        {
+          "type": "p",
+          "text": "逐项核验：第 $6,9,12$ 项为 $0$（后续一直沿法则①以公差 $+\\dfrac{1}{64}$ 递增，永不再为 $0$），且 $a_7+a_{10}+a_{13}=\\dfrac{1}{4}+\\dfrac{1}{16}+\\dfrac{1}{64}=\\dfrac{21}{64}$。故最大值为 $\\dfrac{21}{64}$。"
+        }
+      ]
+    }
+  }
+}

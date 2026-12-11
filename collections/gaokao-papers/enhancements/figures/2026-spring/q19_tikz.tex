@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.08, >=Stealth, font=\small]
+  % x-axis from 0 to 2pi+pi/2 (1 unit = pi/2 => 2pi = 4, pi/4 = 0.5, 3pi/4 = 1.5, 9pi/4 = 4.5, 2pi/3 = 1.333)
+  \draw[->, muted] (-0.3,0) -- (5.4,0) node[right, ink] {$t$};
+  \draw[->, muted] (0,-1.35) -- (0,1.55) node[above, ink] {$y$};
+  % Sine curve
+  \draw[very thick, accent, samples=120, domain=0:5.0] plot (\x, {sin(90*\x)});
+  % Line y = sqrt(2)/2 = 0.707
+  \draw[dashed, cinnabar] (0,0.707) -- (5.0,0.707) node[right, cinnabar, font=\footnotesize] {$y=\dfrac{\sqrt{2}}{2}$};
+  % Root points at pi/4 (0.5), 3pi/4 (1.5), 9pi/4 (4.5)
+  \foreach \X/\L in {0.5/$\frac{\pi}{4}$, 1.5/$\frac{3\pi}{4}$, 4.5/$\frac{9\pi}{4}$}{
+    \draw[dotted, muted] (\X,0) -- (\X,0.707);
+    \fill[cinnabar] (\X,0.707) circle (2.2pt);
+    \node[below, ink, font=\footnotesize] at (\X,0) {\L};
+  }
+  \node[above right, xshift=1pt, muted, font=\footnotesize] at (2,0) {$\pi$};
+  \node[above left, xshift=-1pt, muted, font=\footnotesize] at (4,0) {$2\pi$};
+  % Two valid sliding windows of length 2pi/3 = 1.333
+  \draw[very thick, accent] (0.12,-1.18) -- (1.453,-1.18);
+  \fill[accent] (0.12,-1.18) circle (2.2pt);
+  \draw[fill=white, accent, thick] (1.453,-1.18) circle (2.2pt);
+  \node[below, accent, font=\footnotesize] at (0.78,-1.24) {情形一：$0<\varphi\le\frac{\pi}{12}$};
+  \draw[very thick, cinnabar] (1.05,-2.08) -- (2.383,-2.08);
+  \fill[cinnabar] (1.05,-2.08) circle (2.2pt);
+  \draw[fill=white, cinnabar, thick] (2.383,-2.08) circle (2.2pt);
+  \node[below, cinnabar, font=\footnotesize] at (1.55,-2.16) {情形二：$\frac{\pi}{4}<\varphi\le\frac{3\pi}{4}$};
+  \node[right, muted, font=\footnotesize] at (3.15,-2.02) {窗长 $\frac{2\pi}{3}$};
+\end{tikzpicture}
+\end{document}

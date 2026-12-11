@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
+  % Axes
+  \draw[->, muted] (-3.7,0) -- (4.1,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.7) -- (0,2.85) node[above, ink] {$y$};
+  % Ellipse: a=3, b=sqrt(5)≈2.236, c=2
+  \draw[thick, accent] (0,0) ellipse (3 and 2.236);
+  % Triangle ABC: A=(3,0), B=(0,2.236), C=(-2,0)
+  \fill[softfill, opacity=0.75] (3,0) -- (0,2.236) -- (-2,0) -- cycle;
+  \draw[very thick, cinnabar] (3,0) -- (0,2.236) -- (-2,0) -- cycle;
+  % 6 candidate points
+  \foreach \P in {(-3,0),(0,-2.236),(2,0)}{
+    \fill[muted] \P circle (2pt);
+  }
+  \fill[cinnabar] (3,0) circle (2.8pt) node[above right, yshift=2pt, ink] {$C(a,0)$};
+  \fill[cinnabar] (0,2.236) circle (2.8pt) node[above right, ink] {$B(0,b)$};
+  \fill[cinnabar] (-2,0) circle (2.8pt) node[below, ink, yshift=-2pt] {$A(-c,0)$};
+  \node[below, muted, font=\footnotesize, yshift=-2pt] at (2,0) {$F_2(c,0)$};
+  \node[above left, muted, font=\footnotesize] at (-3,0) {$(-a,0)$};
+  % Side labels
+  \node[above right, cinnabar, font=\footnotesize] at (2.15,1.72) {$\sqrt{a^2+b^2}=\sqrt{14}$};
+  \node[above left, accent, font=\footnotesize] at (-1.05,1.18) {$a=3$};
+  \node[below, cinnabar, font=\footnotesize] at (0.98,-0.55) {$a+c=5$};
+  \node[below left, muted, font=\footnotesize] at (-0.04,-0.02) {$O$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,466 @@
+{
+  "paper": "2019-spring",
+  "title": "2019 年上海春考数学真题 · 中难题精修底稿",
+  "questions": {
+    "q10": {
+      "topics": [
+        "幂函数交点坐标",
+        "基本不等式求最值"
+      ],
+      "idea": "将正方形边长 $a$ 分别代入 $y=3x^2$（令 $y=a$ 得 $|CP|=\\sqrt{\\dfrac{a}{3}}$）与 $y=x^{-\\frac{1}{2}}$（令 $x=a$ 得 $|AQ|=\\dfrac{1}{\\sqrt{a}}$），两式相乘消去 $\\sqrt{a}$ 得定值，再由基本不等式求得取等条件 $a=\\sqrt{3}$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由正方形边长 $a$ 求出 $|CP|$ 与 $|AQ|$"
+        },
+        {
+          "type": "p",
+          "text": "由图知 $O(0,0),A(a,0),B(a,a),C(0,a)$（$a>1$）。"
+        },
+        {
+          "type": "p",
+          "text": "• 点 $P$ 在 $BC$（$y=a$）与 $y=3x^2$ 上，故 $3x_P^2=a\\implies |CP|=x_P=\\sqrt{\\dfrac{a}{3}}$（因 $a>1$，有 $\\sqrt{\\dfrac{a}{3}}<a$，$P$ 确在线段 $BC$ 上）；"
+        },
+        {
+          "type": "p",
+          "text": "• 点 $Q$ 在 $AB$（$x=a$）与 $y=x^{-\\frac{1}{2}}$ 上，故 $|AQ|=y_Q=\\dfrac{1}{\\sqrt{a}}$（因 $a>1$，有 $\\dfrac{1}{\\sqrt{a}}<1<a$，$Q$ 确在线段 $AB$ 上）。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：用基本不等式求最小值点 $a$"
+        },
+        {
+          "type": "p",
+          "text": "由基本不等式："
+        },
+        {
+          "type": "math",
+          "tex": "|AQ|+|CP|=\\dfrac{1}{\\sqrt{a}}+\\dfrac{\\sqrt{a}}{\\sqrt{3}}\\ge 2\\sqrt{\\dfrac{1}{\\sqrt{a}}\\cdot\\dfrac{\\sqrt{a}}{\\sqrt{3}}}=\\dfrac{2}{\\sqrt[4]{3}},"
+        },
+        {
+          "type": "p",
+          "text": "当且仅当 $\\dfrac{1}{\\sqrt{a}}=\\dfrac{\\sqrt{a}}{\\sqrt{3}}\\iff a=\\sqrt{3}>1$ 时取等号，故 $a=\\sqrt{3}$。"
+        }
+      ]
+    },
+    "q11": {
+      "topics": [
+        "椭圆焦点与向量数量积",
+        "对称点向量夹角化简",
+        "分式函数单调性求值域"
+      ],
+      "idea": "利用椭圆方程 $x^2=4-2y^2$ 将所有表达式统一用 $y^2$ 表示：先由 $\\overrightarrow{F_1P}\\cdot\\overrightarrow{F_2P}\\le 1$ 解得 $y^2\\in[1,2]$，再化简 $\\overrightarrow{F_1P}$ 与 $\\overrightarrow{F_2Q}$ 的夹角余弦，消去 $x$ 得单调分式 $\\cos\\theta=\\dfrac{2-3y^2}{2+y^2}$，代入 $y^2\\in[1,2]$ 即得角的范围。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：由 $\\overrightarrow{F_1P}\\cdot\\overrightarrow{F_2P}\\le 1$ 求出 $y^2$ 的范围"
+        },
+        {
+          "type": "p",
+          "text": "由 $\\dfrac{x^2}{4}+\\dfrac{y^2}{2}=1$ 知 $a=2,b=\\sqrt{2},c=\\sqrt{2}$，焦点 $F_1(-\\sqrt{2},0),F_2(\\sqrt{2},0)$，且 $x^2=4-2y^2$（$y^2\\in[0,2]$）。设 $P(x,y)$，则 $Q(x,-y)$，由题意："
+        },
+        {
+          "type": "math",
+          "tex": "\\overrightarrow{F_1P}\\cdot\\overrightarrow{F_2P}=(x+\\sqrt{2})(x-\\sqrt{2})+y^2=x^2+y^2-2=2-y^2\\le 1 \\implies y^2\\in[1,2]."
+        },
+        {
+          "type": "step",
+          "title": "第二步：用 $y^2$ 统一化简 $\\cos\\theta$ 并求夹角范围"
+        },
+        {
+          "type": "p",
+          "text": "计算向量 $\\overrightarrow{F_1P}=(x+\\sqrt{2},y)$ 与 $\\overrightarrow{F_2Q}=(x-\\sqrt{2},-y)$ 的数量积及模长乘积（注意 $|\\overrightarrow{F_2Q}|=|\\overrightarrow{F_2P}|$，利用椭圆焦半径公式 $|\\overrightarrow{F_1P}|=2+\\dfrac{\\sqrt{2}}{2}x,\\ |\\overrightarrow{F_2P}|=2-\\dfrac{\\sqrt{2}}{2}x$ 化简更为简洁）："
+        },
+        {
+          "type": "math",
+          "tex": "\\overrightarrow{F_1P}\\cdot\\overrightarrow{F_2Q}=(x^2-2)-y^2=2-3y^2,\\qquad |\\overrightarrow{F_1P}|\\cdot|\\overrightarrow{F_2Q}|=4-\\dfrac{x^2}{2}=2+y^2."
+        },
+        {
+          "type": "p",
+          "text": "于是夹角 $\\theta\\in[0,\\pi]$ 的余弦值为"
+        },
+        {
+          "type": "math",
+          "tex": "\\cos\\theta=\\dfrac{2-3y^2}{2+y^2}=-3+\\dfrac{8}{2+y^2}."
+        },
+        {
+          "type": "p",
+          "text": "因为该函数随 $y^2\\in[1,2]$ 严格递减，代入端点 $y^2=1$（得 $-\\dfrac{1}{3}$）和 $y^2=2$（得 $-1$），有 $\\cos\\theta\\in\\left[-1,-\\dfrac{1}{3}\\right]$，故 $\\theta\\in\\left[\\pi-\\arccos\\dfrac{1}{3},\\,\\pi\\right]$。"
+        }
+      ]
+    },
+    "q12": {
+      "topics": [
+        "反比例对合变换 $a\\mapsto\\frac{\\lambda}{a}$",
+        "双闭区间自映射分类讨论"
+      ],
+      "idea": "变换 $T(a)=\\dfrac{\\lambda}{a}$（$\\lambda>0$）具有两个关键性质：在 $(-\\infty,0)$ 与 $(0,+\\infty)$ 上分别严格递减，且满足 $T(T(a))=a$，故必为集合 $A$ 到自身的双射。按 $0\\notin A$ 分三种区间分布：若两段同正或同负，$T$ 必将两段互换；若一负一正，$T$ 必将每段各自映到自身。分别令对应端点乘积相等，解得 $t=1$ 或 $t=-3$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：认清 $T(a)=\\dfrac{\\lambda}{a}$ 是双射，按 $0$ 的位置分三类"
+        },
+        {
+          "type": "p",
+          "text": "因 $\\lambda>0$，若对一切 $a\\in A$ 都有 $T(a)=\\dfrac{\\lambda}{a}\\in A$，则 $T(T(a))=a$ 说明 $T$ 将 $A$ **双射**到 $A$ 自身。又 $T$ 保号且在 $(0,+\\infty)$ 与 $(-\\infty,0)$ 上均严格递减。由 $0\\notin A=[t,t+1]\\cup[t+4,t+9]$，分三种情形："
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-spring/q12_tikz.svg",
+          "caption": "图 Q12：左图 $t>0$ 时 $T(a)=\\frac{\\lambda}{a}$ 互换两正区间（得 $t=1,\\lambda=10$）；右图 $-4<t<-1$ 时两区间分居 $0$ 两侧各自自映射（得 $t=-3,\\lambda=6$）"
+        },
+        {
+          "type": "step",
+          "title": "第二步：分别列端点乘积方程求解并检验"
+        },
+        {
+          "type": "p",
+          "text": "• **情形一：$t>0$（两段均为正）**：由于 $T$ 严格递减，较小段 $[t,t+1]$ 映到较大段 $[t+4,t+9]$，反之亦然（若各映自身则 $t(t+1)=(t+4)(t+9)$ 无正根），故左右端点配对乘积均等于 $\\lambda$："
+        },
+        {
+          "type": "math",
+          "tex": "\\lambda=t(t+9)=(t+1)(t+4) \\implies t^2+9t=t^2+5t+4 \\implies t=1\\quad (\\lambda=10>0\\text{ 合法})."
+        },
+        {
+          "type": "p",
+          "text": "• **情形二：$t<-9$（两段均为负）**：同理两段互换仍导出 $t(t+9)=(t+1)(t+4)\\implies t=1$，与 $t<-9$ 矛盾，舍去。"
+        },
+        {
+          "type": "p",
+          "text": "• **情形三：$-4<t<-1$（左段全负、右段全正）**：因 $T$ 保持正负号，左段 $[t,t+1]$ 必映射到自身，右段 $[t+4,t+9]$ 也必映射到自身。从而两段各自两端点之积均等于 $\\lambda$："
+        },
+        {
+          "type": "math",
+          "tex": "\\lambda=t(t+1)=(t+4)(t+9) \\implies t^2+t=t^2+13t+36 \\implies t=-3."
+        },
+        {
+          "type": "p",
+          "text": "检验：$t=-3$ 时 $A=[-3,-2]\\cup[1,6]$，$\\lambda=(-3)(-2)=1\\times 6=6>0$，满足全部条件。综上，$t=1$ 或 $t=-3$。"
+        }
+      ]
+    },
+    "q15": {
+      "topics": [
+        "空间两两垂直平面的位置关系",
+        "线面平行与面面垂直反证法",
+        "正方体模型构造"
+      ],
+      "idea": "将三个两两垂直的平面视为空间直角坐标系的三个坐标平面 $xOz,yOz,xOy$。借助单位正方体模型可分别构造出两两垂直（A）、两两异面（B）、两两相交（C）的三条直线；而三平面中不可能各取一条互相平行的直线——若 $a\\parallel b$，则它们必平行于交线 $l=\\alpha\\cap\\beta$（$z$ 轴），但 $l\\perp\\gamma$，平面 $\\gamma$ 内不存在平行于 $l$ 的直线。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：用反证法证明 D（两两平行）不可能成立"
+        },
+        {
+          "type": "p",
+          "text": "记 $\\alpha,\\beta,\\gamma$ 分别为空间直角坐标系的三个坐标平面 $xOz,yOz,xOy$，则交线 $l=\\alpha\\cap\\beta$ 为 $z$ 轴，且 $l\\perp\\gamma$。"
+        },
+        {
+          "type": "p",
+          "text": "假设 $a\\parallel b\\parallel c$（$a\\subset\\alpha,b\\subset\\beta,c\\subset\\gamma$）。因 $a\\parallel b$ 且 $b\\subset\\beta$，若 $a\\not\\subset\\beta$ 则 $a\\parallel\\beta$，由线面平行性质定理得 $a\\parallel l$（若 $a\\subset\\beta$ 则 $a$ 即为 $l$）。于是必有 $c\\parallel a\\parallel l$。但 $l\\perp\\gamma$，故 $c\\perp\\gamma$，与 $c\\subset\\gamma$ 矛盾。故 **D 不可能**。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：在正方体墙角模型中给出 A、B、C 的具体例子"
+        },
+        {
+          "type": "p",
+          "text": "在单位正方体中取 $\\alpha=$ 平面 $ADD_1A_1$，$\\beta=$ 平面 $ABB_1A_1$，$\\gamma=$ 平面 $ABCD$："
+        },
+        {
+          "type": "p",
+          "text": "• **A（两两垂直）**：取 $AA_1,AB,AD$（交于 $A$ 的三条棱）；"
+        },
+        {
+          "type": "p",
+          "text": "• **B（两两异面）**：取 $a=DD_1\\subset\\alpha$、$b=A_1B_1\\subset\\beta$、$c=BC\\subset\\gamma$，三条棱方向两两垂直且分别位于互不相交的平面 $x=1$ 与 $x=0$、$y=0$ 与 $y=1$、$z=1$ 与 $z=0$ 上，故两两异面；"
+        },
+        {
+          "type": "p",
+          "text": "• **C（两两相交）**：取 $a=AD_1\\subset\\alpha$、$b=AB_1\\subset\\beta$、$c=AC\\subset\\gamma$，三线交于点 $A$。"
+        },
+        {
+          "type": "p",
+          "text": "综上，选 **D**。"
+        }
+      ]
+    },
+    "q16": {
+      "topics": [
+        "圆的方程与坐标轴交点",
+        "对数运算性质",
+        "轨迹方程与范围辨析"
+      ],
+      "idea": "圆心为 $(a_1,0)$ 且过 $(1,0)$ 的圆半径平方为 $(1-a_1)^2$，由勾股定理得其与 $y$ 轴正半轴交点满足 $y_1^2=(1-a_1)^2-a_1^2=1-2a_1$。将 $\\ln y_1+\\ln y_2=0$ 化为 $y_1y_2=1$，平方代入化简得 $\\dfrac{1}{a_1}+\\dfrac{1}{a_2}=2$，对应直线 $x+y=2$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "第一步：写出两圆方程与 $y_1^2,y_2^2$ 的表达式"
+        },
+        {
+          "type": "p",
+          "text": "圆心为 $(a_1,0)$ 且过 $(1,0)$ 的圆方程为 $(x-a_1)^2+y^2=(1-a_1)^2$。令 $x=0$ 得 $y_1^2=(1-a_1)^2-a_1^2=1-2a_1$（$y_1>0\\implies a_1<\\dfrac{1}{2}$）。同理 $y_2^2=1-2a_2$（$a_2<\\dfrac{1}{2}$）。"
+        },
+        {
+          "type": "step",
+          "title": "第二步：由 $\\ln y_1+\\ln y_2=0$ 导出轨迹方程"
+        },
+        {
+          "type": "p",
+          "text": "由 $\\ln(y_1y_2)=0$ 得 $y_1y_2=1$，平方得 $y_1^2y_2^2=1$，即"
+        },
+        {
+          "type": "math",
+          "tex": "(1-2a_1)(1-2a_2)=1 \\iff 1-2(a_1+a_2)+4a_1a_2=1 \\iff 2a_1a_2=a_1+a_2."
+        },
+        {
+          "type": "p",
+          "text": "由点 $\\left(\\dfrac{1}{a_1},\\dfrac{1}{a_2}\\right)$ 有意义知 $a_1a_2\\neq 0$，两边同除以 $a_1a_2$ 得 $\\dfrac{1}{a_1}+\\dfrac{1}{a_2}=2$。设 $x=\\dfrac{1}{a_1},y=\\dfrac{1}{a_2}$，方程为 $x+y=2$（注意 $a_1,a_2<\\dfrac{1}{2}$ 且非零对应的轨迹是直线 $x+y=2$ 上除去两点/相应段，按四个选项类型属**直线**），故选 **A**。"
+        }
+      ]
+    },
+    "q19": {
+      "topics": [
+        "统计表趋势分析",
+        "Logistic 指数函数单调性",
+        "对数求解预测年份"
+      ],
+      "knowledge": [
+        "第（1）问直接纵向读取 2012—2015 年两列占比数字的变化方向（表内金额抄录不影响占比趋势）；",
+        "第（2）问判断分式指数函数 $f(t)=\\dfrac{A}{1+\\mathrm{e}^{b-kt}}$（$A,k>0$）的单调性，无需复杂求导，直接按“内层一次减 $\\to$ 指数减 $\\to$ 正分母减 $\\to$ 分式增”四步复合单调性说明；",
+        "解不等式须注意单位统一：$12$ 万亿元 $=120000$ 亿元，且 $t=1$ 对应 $1978$ 年，故年份为 $1977+t$。"
+      ],
+      "idea": "第（1）问直接由统计表读出两列占比的变化趋势；第（2）问用复合函数单调性证明 $f(t)$ 严格递增，再把 $12$ 万亿元换算为 $120000$ 亿元解指数不等式得 $t>50.68$，最后按 $t=1$ 对应 $1978$ 年换算出 $t=51$ 对应 $2028$ 年。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）读表指出两类占比的变化趋势"
+        },
+        {
+          "type": "p",
+          "text": "由表可见，2012 年至 2015 年间："
+        },
+        {
+          "type": "p",
+          "text": "• 个人现金支出占比依次为 $34.34\\%,\\ 33.88\\%,\\ 31.99\\%,\\ 29.27\\%$，呈**逐年下降**趋势；"
+        },
+        {
+          "type": "p",
+          "text": "• 社会支出占比依次为 $35.67\\%,\\ 35.98\\%,\\ 38.05\\%,\\ 40.29\\%$，呈**逐年上升**趋势。"
+        },
+        {
+          "type": "step",
+          "title": "（2）证 $f(t)$ 严格递增并解指数不等式预测年份"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-spring/q19_tikz.svg",
+          "caption": "图 Q19：Logistic 拟合曲线 $f(t)$ 严格递增，在 $t\\approx 50.68$ 处跨过 $120000$ 亿元，最早整数年为 $t=51$（2028 年）"
+        },
+        {
+          "type": "p",
+          "text": "**① 单调性**：随着 $t$ 增大，指数 $6.4420-0.1136t$ 严格减小，从而 $\\mathrm{e}^{6.4420-0.1136t}$ 严格减小，正分母 $1+\\mathrm{e}^{6.4420-0.1136t}$ 严格减小；分子 $357876.6053>0$ 恒定，因此 $f(t)$ 在定义域上**严格单调递增**。"
+        },
+        {
+          "type": "p",
+          "text": "**② 预测首次超过 12 万亿元（$120000$ 亿元）的年份**：解 $f(t)>120000$："
+        },
+        {
+          "type": "math",
+          "tex": "1+\\mathrm{e}^{6.4420-0.1136t}<\\dfrac{357876.6053}{120000}\\approx 2.9823 \\implies \\mathrm{e}^{6.4420-0.1136t}<1.9823."
+        },
+        {
+          "type": "p",
+          "text": "两边取自然对数："
+        },
+        {
+          "type": "math",
+          "tex": "6.4420-0.1136t<\\ln(1.9823)\\approx 0.6843 \\implies t>\\dfrac{6.4420-0.6843}{0.1136}\\approx 50.68."
+        },
+        {
+          "type": "p",
+          "text": "取最小正整数 $t=51$。因为 $t=1$ 表示 $1978$ 年，故 $t=51$ 对应 $1978+(51-1)=2028$ 年。预测我国卫生总费用将于 **$2028$ 年**首次超过 $12$ 万亿元。"
+        }
+      ]
+    },
+    "q20": {
+      "topics": [
+        "抛物线准线与焦点弦参数化",
+        "定值恒等式证明",
+        "向量三角不等式比大小"
+      ],
+      "knowledge": [
+        "第（2）问参数化方法：将线段 $FP$ 参数化为 $(1-2u,\\,su)$（$u\\in(0,1)$，恰有 $\\dfrac{|FQ|}{|FP|}=u$，故 $d(P)=\\dfrac{1}{u}$），代入抛物线方程 $s^2u^2=4(1-2u)$ 解出 $\\dfrac{1}{u}$，直接推得 $2d(P)=|PF|+2$；",
+        "第（3）问高中向量证法：将 $\\sqrt{y_1^2+4}+\\sqrt{y_3^2+4}>2\\sqrt{y_2^2+4}$ 改写为平面向量 $\\boldsymbol{u}=(2,y_1),\\boldsymbol{v}=(2,y_3)$ 的三角不等式 $|\\boldsymbol{u}|+|\\boldsymbol{v}|>|\\boldsymbol{u}+\\boldsymbol{v}|$（因 $P_1\\neq P_3$，两向量不共线，严格不等号成立），严格在高中课程范围内完成证明。"
+      ],
+      "idea": "第（2）问以比例参数 $u=\\dfrac{|FQ|}{|PF|}$ 将 $Q$ 表示为 $F$ 与 $P$ 的定比分点，代入 $y^2=4x$ 后解得 $d(P)=\\dfrac{1}{u}=\\dfrac{|PF|+2}{2}$；第（3）问在 $\\triangle FP_1P_3$ 中利用中点 $P_2$ 的向量三角不等式 $|\\overrightarrow{FP_1}|+|\\overrightarrow{FP_3}|>|\\overrightarrow{FP_1}+\\overrightarrow{FP_3}|=2|\\overrightarrow{FP_2}|$ 完成证明。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）联立直线 $PF$ 与抛物线求 $Q$ 及 $d(P)$"
+        },
+        {
+          "type": "p",
+          "text": "抛物线 $y^2=4x$ 焦点为 $F(1,0)$，准线为 $x=-1$。当 $P\\left(-1,-\\dfrac{8}{3}\\right)$ 时，直线 $PF$ 斜率为 $\\dfrac{4}{3}$，方程为 $y=\\dfrac{4}{3}(x-1)$。代入 $y^2=4x$ 得 $4x^2-17x+4=0\\implies (4x-1)(x-4)=0$。"
+        },
+        {
+          "type": "p",
+          "text": "因为 $Q$ 在线段 $PF$ 上（$x_Q\\in(-1,1)$），取 $x_Q=\\dfrac{1}{4}$，$y_Q=-1$，即 $Q\\left(\\dfrac{1}{4},-1\\right)$。由抛物线定义 $|FQ|=x_Q+1=\\dfrac{5}{4}$，且 $|PF|=\\sqrt{2^2+\\left(\\dfrac{8}{3}\\right)^2}=\\dfrac{10}{3}$，故"
+        },
+        {
+          "type": "math",
+          "tex": "d(P)=\\dfrac{|PF|}{|FQ|}=\\dfrac{\\frac{10}{3}}{\\frac{5}{4}}=\\dfrac{8}{3}."
+        },
+        {
+          "type": "step",
+          "title": "（2）用线段比例参数 $u=\\dfrac{|FQ|}{|FP|}$ 导出 $2d(P)=|PF|+2$"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-spring/q20_tikz.svg",
+          "caption": "图 Q20：准线上三点 $P_1,P_2,P_3$ 满足 $P_2$ 为中点；由（2）$2d(P)=|PF|+2$ 及向量三角不等式 $|\\overrightarrow{FP_1}|+|\\overrightarrow{FP_3}|>2|\\overrightarrow{FP_2}|$ 得 $d(P_1)+d(P_3)>2d(P_2)$"
+        },
+        {
+          "type": "p",
+          "text": "设 $P(-1,s)$（$s\\in\\mathbb{R}$），则 $|PF|=\\sqrt{4+s^2}$。因 $Q$ 在线段 $FP$ 上，设 $\\overrightarrow{FQ}=u\\overrightarrow{FP}$（$u\\in(0,1)$），于是 $Q(1-2u,\\,su)$ 且 $d(P)=\\dfrac{|PF|}{|FQ|}=\\dfrac{1}{u}$。"
+        },
+        {
+          "type": "p",
+          "text": "将 $Q$ 代入抛物线方程 $y^2=4x$ 得 $s^2u^2=4(1-2u)$，两边同除以 $u^2$ 整理为关于 $\\dfrac{1}{u}$ 的二次方程："
+        },
+        {
+          "type": "math",
+          "tex": "4\\left(\\dfrac{1}{u}\\right)^2-8\\left(\\dfrac{1}{u}\\right)-s^2=0."
+        },
+        {
+          "type": "p",
+          "text": "由 $\\dfrac{1}{u}>1>0$ 取正根："
+        },
+        {
+          "type": "math",
+          "tex": "d(P)=\\dfrac{1}{u}=\\dfrac{8+\\sqrt{64+16s^2}}{8}=\\dfrac{2+\\sqrt{4+s^2}}{2}=\\dfrac{|PF|+2}{2} \\implies 2d(P)=|PF|+2."
+        },
+        {
+          "type": "p",
+          "text": "故存在常数 **$a=2$** 满足等式。"
+        },
+        {
+          "type": "step",
+          "title": "（3）用中线向量三角不等式直接判断 $d(P_1)+d(P_3)>2d(P_2)$"
+        },
+        {
+          "type": "p",
+          "text": "因为 $P_1,P_2,P_3$ 是准线（同一直线）上互异的三点且 $|P_1P_2|=|P_2P_3|$，故 $P_2$ 必为线段 $P_1P_3$ 的中点，从而 $\\overrightarrow{FP_1}+\\overrightarrow{FP_3}=2\\overrightarrow{FP_2}$。"
+        },
+        {
+          "type": "p",
+          "text": "又焦点 $F(1,0)$ 不在准线 $x=-1$ 上，故 $\\overrightarrow{FP_1}$ 与 $\\overrightarrow{FP_3}$ 不共线。由向量三角不等式（三角形两边之和大于第三边）："
+        },
+        {
+          "type": "math",
+          "tex": "|P_1F|+|P_3F|=|\\overrightarrow{FP_1}|+|\\overrightarrow{FP_3}|>|\\overrightarrow{FP_1}+\\overrightarrow{FP_3}|=2|P_2F|."
+        },
+        {
+          "type": "p",
+          "text": "代入（2）中结论 $d(P_i)=\\dfrac{|P_iF|+2}{2}$，得"
+        },
+        {
+          "type": "math",
+          "tex": "d(P_1)+d(P_3)=\\dfrac{|P_1F|+|P_3F|+4}{2}>\\dfrac{2|P_2F|+4}{2}=2d(P_2)."
+        }
+      ]
+    },
+    "q21": {
+      "topics": [
+        "等差角正弦数列值域集合",
+        "周期数列与单位圆对称点",
+        "抽屉原理排除 $T=7$"
+      ],
+      "knowledge": [
+        "几何视角：将 $a_n=a_1+(n-1)d$ 对应到单位圆上，即从 $a_1$ 出发每次逆时针旋转角 $d\\in(0,\\pi]$，$b_n=\\sin a_n$ 即为这些点的**纵坐标**；",
+        "第（2）问因为只有 $2$ 个元素，前三项 $b_1,b_2,b_3$ 必有重复，利用 $b_1=\\sin\\dfrac{\\pi}{2}=1$ 算出 $b_2=\\cos d,b_3=\\cos 2d$，分 $b_1=b_3$ 与 $b_2=b_3$ 两种情况解出 $d=\\pi$ 或 $\\dfrac{2\\pi}{3}$；",
+        "第（3）问利用**抽屉原理**排除 $T=7$：同一条水平线 $y=c$ 至多与单位圆交于 **$2$ 个点**，故 $3$ 个不同的纵坐标在单位圆上至多对应 $3\\times 2=6$ 个不同位置。若 $T=7$（$7$ 为质数），前 $7$ 项对应单位圆上 $7$ 个互异点，至少产生 $4$ 个不同纵坐标，与 $|S|=3$ 矛盾。"
+      ],
+      "idea": "将 $b_n=\\sin(a_n)$ 视为单位圆上旋转点列的纵坐标：每条水平线与单位圆至多交于 $2$ 个点，故 $|S|=3$ 意味着所有点至多分布在 $3\\times 2=6$ 个位置。由此可直接构造 $T=3,4,5,6$ 的例子，而质数 $T=7$ 必产生 $7$ 个不同点（至少占 $4$ 条水平线），由抽屉原理排除 $T=7$。",
+      "blocks": [
+        {
+          "type": "step",
+          "title": "（1）直接列出周期值求集合 $S$"
+        },
+        {
+          "type": "p",
+          "text": "当 $a_1=0,d=\\dfrac{2\\pi}{3}$ 时，$a_n=\\dfrac{2(n-1)\\pi}{3}$，正弦值以 $3$ 为周期循环：$b_1=0,\\ b_2=\\dfrac{\\sqrt{3}}{2},\\ b_3=-\\dfrac{\\sqrt{3}}{2},\\ b_4=0,\\dots$，故 $S=\\left\\{-\\dfrac{\\sqrt{3}}{2},0,\\dfrac{\\sqrt{3}}{2}\\right\\}$。"
+        },
+        {
+          "type": "step",
+          "title": "（2）利用前三项必重复解出 $d=\\dfrac{2\\pi}{3}$ 或 $\\pi$"
+        },
+        {
+          "type": "p",
+          "text": "当 $a_1=\\dfrac{\\pi}{2}$ 时，$b_n=\\sin\\!\\left(\\dfrac{\\pi}{2}+(n-1)d\\right)=\\cos\\big((n-1)d\\big)$。特别地，$b_1=1$，$b_2=\\cos d$，$b_3=\\cos 2d$。"
+        },
+        {
+          "type": "p",
+          "text": "因为 $S$ 恰有 $2$ 个元素，前三项 $b_1,b_2,b_3$ 中必有两项相等。由 $d\\in(0,\\pi]$ 知 $\\cos d<1$，故 $b_1\\neq b_2$，只剩两种可能："
+        },
+        {
+          "type": "p",
+          "text": "• **若 $b_1=b_3$**：$\\cos 2d=1$，结合 $2d\\in(0,2\\pi]$ 得 $2d=2\\pi\\implies d=\\pi$。检验：$b_n=\\cos((n-1)\\pi)=(-1)^{n-1}$，$S=\\{-1,1\\}$，恰有 $2$ 个元素，符合；"
+        },
+        {
+          "type": "p",
+          "text": "• **若 $b_2=b_3$**：$\\cos 2d=\\cos d\\implies 2\\cos^2 d-\\cos d-1=0\\implies (2\\cos d+1)(\\cos d-1)=0$。因 $\\cos d<1$，故 $\\cos d=-\\dfrac{1}{2}\\implies d=\\dfrac{2\\pi}{3}$。检验：$\\{b_n\\}$ 周期为 $3$，循环 $1,-\\dfrac{1}{2},-\\dfrac{1}{2}$，$S=\\left\\{1,-\\dfrac{1}{2}\\right\\}$，恰有 $2$ 个元素，符合。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$d=\\dfrac{2\\pi}{3}$ 或 $d=\\pi$。"
+        },
+        {
+          "type": "step",
+          "title": "（3）逐一构造 $T=3,4,5,6$，并用抽屉原理排除 $T=1,2,7$"
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/2019-spring/q21_tikz.svg",
+          "caption": "图 Q21：左图 $T=5$ 时正五边形对称摆放恰占 3 条水平线（$|S|=3$）；右图 $T=7$ 时正七边形有 7 个不同圆周点，每条水平线至多含 2 点，故至少有 4 个不同纵坐标"
+        },
+        {
+          "type": "p",
+          "text": "**① 排除 $T=1,2$**：若 $b_{n+T}=b_n$，则数列至多有 $T$ 个不同取值，即 $|S|\\le T$。因 $|S|=3$，故 $T\\ge 3$。"
+        },
+        {
+          "type": "p",
+          "text": "**② 显式构造证明 $T=3,4,5,6$ 均可取**："
+        },
+        {
+          "type": "p",
+          "text": "• **$T=3$**：取 $a_1=0,d=\\dfrac{2\\pi}{3}$，由（1）知 $S=\\left\\{-\\dfrac{\\sqrt{3}}{2},0,\\dfrac{\\sqrt{3}}{2}\\right\\}$，周期 $3$；"
+        },
+        {
+          "type": "p",
+          "text": "• **$T=4$**：取 $a_1=0,d=\\dfrac{\\pi}{2}$，循环 $0,1,0,-1$，$S=\\{-1,0,1\\}$，周期 $4$；"
+        },
+        {
+          "type": "p",
+          "text": "• **$T=5$**：取 $a_1=\\dfrac{\\pi}{10},d=\\dfrac{2\\pi}{5}$，前 $5$ 项角为 $\\dfrac{\\pi}{10},\\dfrac{\\pi}{2},\\dfrac{9\\pi}{10},\\dfrac{13\\pi}{10},\\dfrac{17\\pi}{10}$，由关于 $y$ 轴对称得 $S=\\left\\{\\sin\\dfrac{\\pi}{10},1,-\\sin\\dfrac{3\\pi}{10}\\right\\}$，恰 $3$ 个元素，周期 $5$；"
+        },
+        {
+          "type": "p",
+          "text": "• **$T=6$**：取 $a_1=0,d=\\dfrac{\\pi}{3}$，循环 $0,\\dfrac{\\sqrt{3}}{2},\\dfrac{\\sqrt{3}}{2},0,-\\dfrac{\\sqrt{3}}{2},-\\dfrac{\\sqrt{3}}{2}$，$S=\\left\\{-\\dfrac{\\sqrt{3}}{2},0,\\dfrac{\\sqrt{3}}{2}\\right\\}$，周期 $6$。"
+        },
+        {
+          "type": "p",
+          "text": "**③ 排除 $T=7$（抽屉原理）**：若对一切 $n$ 有 $\\sin(a_n+7d)=\\sin a_n$，展开得 $2\\cos\\!\\left(a_n+\\dfrac{7d}{2}\\right)\\sin\\dfrac{7d}{2}=0$。若 $\\sin\\dfrac{7d}{2}\\neq 0$，则 $\\cos\\!\\left(a_n+\\dfrac{7d}{2}\\right)=0$ 对一切 $n$ 成立，导致 $d=\\pi$ 且 $|S|\\le 2$，矛盾。故必有 $\\sin\\dfrac{7d}{2}=0\\implies 7d=2k\\pi$（$k\\in\\mathbb{Z}$）。"
+        },
+        {
+          "type": "p",
+          "text": "结合 $d\\in(0,\\pi]$，得 $d=\\dfrac{2k\\pi}{7}$（$k\\in\\{1,2,3\\}$）。由于 $7$ 与 $k$ 互质，前 $7$ 项的角 $a_1,a_2,\\dots,a_7$ 在单位圆上对应 **$7$ 个两两不同的点**。而在单位圆上，每个正弦值至多对应 $2$ 个点，因此这 $7$ 个点至少产生 $\\left\\lceil\\dfrac{7}{2}\\right\\rceil=4$ 个不同的正弦值，即 $|S|\\ge 4>3$，矛盾。"
+        },
+        {
+          "type": "p",
+          "text": "综上，$T$ 的所有可能值为 **$3,4,5,6$**。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.98, >=Stealth, font=\small]
+  % Left panel: y=e^x, M(1,0), P(0,1)
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (0.1,2.9) {第(2)问：$MP\perp$ 切线锁定唯一最近点};
+    \draw[->, muted] (-1.7,0) -- (2.2,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-0.3) -- (0,2.4) node[above, ink] {$y$};
+    \draw[very thick, accent, samples=70, domain=-1.5:0.86] plot (\x, {exp(\x)});
+    \draw[thick, cinnabar] (-0.9,0.1) -- (1.1,2.1) node[right, cinnabar, font=\scriptsize] {切线 $y=x+1$};
+    \draw[thick, ink] (1,0) -- (0,1);
+    % Right angle mark at P(0,1)
+    \draw[muted] (0.14,1.14) -- (0.28,1.0) -- (0.14,0.86);
+    \fill[cinnabar] (0,1) circle (2.2pt) node[left, cinnabar, font=\footnotesize] {$P(0,1)$};
+    \fill[ink] (1,0) circle (2.2pt) node[below, ink, font=\footnotesize] {$M(1,0)$};
+  \end{scope}
+
+  % Right panel: M1, M2 symmetric about Q(t,f(t)), tangent perp M1M2
+  \begin{scope}[xshift=6.8cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (0.3,2.9) {第(3)问：$M_1,M_2$ 对称迫使 $P=Q$ 且 $f'(t)<0$};
+    \draw[->, muted] (-1.8,0) -- (2.2,0) node[right, ink] {$x$};
+    \draw[->, muted] (0,-0.3) -- (0,2.4) node[above, ink] {$y$};
+    % Decreasing curve through Q(0.4, 1.2)
+    \draw[very thick, accent, samples=60, domain=-1.2:1.8] plot (\x, {1.2 - 0.8*(\x-0.4) - 0.12*(\x-0.4)^2});
+    \coordinate (Q) at (0.4,1.2);
+    \coordinate (M1) at (-0.4,0.2);
+    \coordinate (M2) at (1.2,2.2);
+    % Tangent at Q (slope -0.8)
+    \draw[thick, cinnabar] (-0.8,2.16) -- (1.6,0.24) node[right, cinnabar, font=\scriptsize] {切线};
+    % Segment M1 -- M2 (slope 1.25 = -1/(-0.8))
+    \draw[thick, dashed, ink] (M1) -- (M2);
+    \fill[ink] (M1) circle (2.2pt) node[left, ink, font=\footnotesize] {$M_1$};
+    \fill[ink] (M2) circle (2.2pt) node[right, ink, font=\footnotesize] {$M_2$};
+    \fill[cinnabar] (Q) circle (2.4pt) node[right, xshift=4pt, yshift=2pt, cinnabar, font=\footnotesize] {$P=Q(t,f(t))$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

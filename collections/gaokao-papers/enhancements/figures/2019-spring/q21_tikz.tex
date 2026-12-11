@@ -1,0 +1,44 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.18, >=Stealth, font=\small]
+  % Left: T=5 regular pentagon symmetric about y-axis -> 3 horizontal levels!
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (0,1.35) {$T=5$（恰占 3 条水平线）};
+    \draw[thick, muted] (0,0) circle (1);
+    \draw[->, muted] (-1.25,0) -- (1.25,0);
+    \draw[->, muted] (0,-1.25) -- (0,1.25);
+    \foreach \A in {18,90,162,234,306}{
+      \fill[accent] (\A:1) circle (2pt);
+    }
+    \draw[dashed, cinnabar] (-1.15,1) -- (1.15,1);
+    \draw[dashed, cinnabar] (-1.15,0.309) -- (1.15,0.309);
+    \draw[dashed, cinnabar] (-1.15,-0.809) -- (1.15,-0.809);
+  \end{scope}
+
+  % Right: T=7 regular heptagon -> 7 distinct points require >=4 horizontal lines!
+  \begin{scope}[xshift=3.8cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (0,1.35) {$T=7$（7 点至少占 4 条水平线）};
+    \draw[thick, muted] (0,0) circle (1);
+    \draw[->, muted] (-1.25,0) -- (1.25,0);
+    \draw[->, muted] (0,-1.25) -- (0,1.25);
+    \foreach \k in {0,1,2,3,4,5,6}{
+      \pgfmathsetmacro{\ang}{90 + \k*360/7}
+      \fill[cinnabar] (\ang:1) circle (2pt);
+    }
+    \draw[dashed, accent] (-1.15,1.0) -- (1.15,1.0);
+    \draw[dashed, accent] (-1.15,0.623) -- (1.15,0.623);
+    \draw[dashed, accent] (-1.15,-0.223) -- (1.15,-0.223);
+    \draw[dashed, accent] (-1.15,-0.901) -- (1.15,-0.901);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

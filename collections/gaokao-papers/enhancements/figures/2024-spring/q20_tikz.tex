@@ -1,0 +1,38 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.18, >=Stealth, font=\small]
+  \draw[->, muted] (-3.0,0) -- (3.1,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.0) -- (0,1.95) node[above, ink] {$y$};
+  % Ellipse x^2/6 + y^2/2 = 1 => a=2.4495, b=1.4142
+  \draw[very thick, accent] (0,0) ellipse (2.4495 and 1.4142);
+  % Exact points: F1(-2,0), F2(2,0), A(2.25, 0.559), B(1.5, -1.118), C(-2.25, 0.559)
+  % K is at (0, -4.472) -> draw clipped rays toward K!
+  \coordinate (F1) at (-2,0);
+  \coordinate (F2) at (2,0);
+  \coordinate (A) at (2.25,0.559);
+  \coordinate (B) at (1.5,-1.118);
+  \coordinate (C) at (-2.25,0.559);
+  % Line AF2 from B extended slightly down toward K and up past A
+  \draw[thick, cinnabar] (1.2,-1.789) -- (2.5,1.118) node[right, cinnabar, font=\footnotesize] {直线 $AF_2$};
+  % Symmetric ray KF1 through F1 to C
+  \draw[thick, ink] (-1.2,-1.789) -- (-2.5,1.118) node[left, ink, font=\footnotesize] {直线 $KF_1$};
+  % Horizontal mirror line A -- C
+  \draw[dashed, muted] (C) -- (A);
+  \fill[ink] (F1) circle (1.9pt) node[above right, xshift=1pt, yshift=1pt, ink, font=\scriptsize] {$F_1(-2,0)$};
+  \fill[ink] (F2) circle (1.9pt) node[above left, xshift=-1pt, yshift=1pt, ink, font=\scriptsize] {$F_2(2,0)$};
+  \fill[cinnabar] (A) circle (2.1pt) node[right, xshift=4pt, cinnabar, font=\footnotesize] {$A(\frac{9}{4},\frac{\sqrt{5}}{4})$};
+  \fill[cinnabar] (B) circle (2.1pt) node[below right, cinnabar, font=\footnotesize] {$B(\frac{3}{2},-\frac{\sqrt{5}}{2})$};
+  \fill[accent] (C) circle (2.2pt) node[left, xshift=-4pt, accent, font=\footnotesize] {$C(-\frac{9}{4},\frac{\sqrt{5}}{4})$};
+  \node[below, muted, font=\footnotesize] at (0,-1.85) {（交 $y$ 轴负半轴于 $K$）};
+\end{tikzpicture}
+\end{document}

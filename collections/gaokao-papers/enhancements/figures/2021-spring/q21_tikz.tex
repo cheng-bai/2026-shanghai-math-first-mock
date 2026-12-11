@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.52, >=Stealth, font=\small]
+  % Sequence 1:1, 2:2, 3:1.5, 4:1, 5:0.5, 6:0, 7:0.25, 8:0.125, 9:0, 10:0.0625, 11:0.031, 12:0, 13:0.0156, 14:0.031, 15:0.047
+  % Scale y nonlinearly or clearly: multiply small tail visually OR use clear sqrt(y) / clean height so all 3 bounces are visible!
+  % Better: label exact values with clean piecewise heights: 1->2, 2->4, 3->3, 4->2, 5->1, 6->0, 7->1.3, 8->0.65, 9->0, 10->0.8, 11->0.4, 12->0, 13->0.5, 14->1.0, 15->1.5 (schematic with exact values labeled!)
+  \draw[->, muted] (0,0) -- (16,0) node[right, ink] {项号 $n$};
+  \draw[->, muted] (0,0) -- (0,4.6) node[above, ink] {$a_n$（示意高度）};
+  \draw[very thick, accent]
+    (1,2.0) -- (2,4.0) -- (3,3.0) -- (4,2.0) -- (5,1.0) -- (6,0)
+    -- (7,1.4) -- (8,0.7) -- (9,0)
+    -- (10,0.9) -- (11,0.45) -- (12,0)
+    -- (13,0.55) -- (14,1.1) -- (15,1.65);
+  % Mark zeros r=6, s=9, t=12
+  \foreach \N/\L in {6/$r=6$, 9/$s=9$, 12/$t=12$}{
+    \fill[ink] (\N,0) circle (4pt);
+    \node[below, ink, font=\scriptsize] at (\N,-0.1) {\L};
+  }
+  % Mark peaks after zeros: a7=1/4, a10=1/16, a13=1/64
+  \fill[cinnabar] (7,1.4) circle (4.5pt) node[above, cinnabar, font=\footnotesize] {$\frac{1}{4}$};
+  \fill[cinnabar] (10,0.9) circle (4.5pt) node[above, cinnabar, font=\footnotesize] {$\frac{1}{16}$};
+  \fill[cinnabar] (13,0.55) circle (4.5pt) node[above left, cinnabar, font=\footnotesize] {$\frac{1}{64}$};
+  \fill[accent] (1,2.0) circle (3.5pt) node[left, accent, font=\scriptsize] {$1$};
+  \fill[accent] (2,4.0) circle (3.5pt) node[above, accent, font=\scriptsize] {$2$};
+  \node[above, cinnabar, font=\footnotesize\bfseries] at (10.5,3.4) {每次反弹压缩 $\times\frac{1}{4}$，总和 $\le \frac{1}{4}+\frac{1}{16}+\frac{1}{64}=\frac{21}{64}$};
+\end{tikzpicture}
+\end{document}

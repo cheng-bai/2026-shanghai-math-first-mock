@@ -1,0 +1,34 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  % Axes
+  \draw[->, muted] (-0.4,0) -- (3.2,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.4) -- (0,4.8) node[above, ink] {$y$};
+  % g(x) = 4x + 1/x^2 scaled on y by 0.45 so y_draw = 0.45*y
+  \draw[very thick, accent, samples=120, domain=0.33:2.35, smooth]
+    plot (\x, {0.45*(4*\x + 1/(\x*\x))});
+  \node[right=4pt, accent] at (2.25, 4.25) {$y=g(x)=4x+\dfrac{1}{x^2}$};
+  % Critical tangent line y = 2x + 3 -> y_draw = 0.45*(2x+3)
+  \draw[thick, dashed, cinnabar, domain=0:2.7] plot (\x, {0.45*(2*\x + 3)});
+  \node[right, cinnabar, font=\footnotesize] at (2.72, 3.78) {临界切线 $y=2x+3$};
+  % Sample valid l1 (a=1): y = x + 3 and perpendicular l2 (slope -1): y = -x + 3
+  \draw[thick, ink, domain=0:2.7] plot (\x, {0.45*(0.55*\x + 3)});
+  \node[right, ink, font=\footnotesize] at (2.68, 2.02) {$l_1:y=ax+3$};
+  \draw[thick, ink, domain=0:2.2] plot (\x, {0.45*(-\x + 3)});
+  \node[above right, ink, font=\footnotesize] at (2.15, 0.42) {$l_2:y=-\dfrac{1}{a}x+3$};
+  % Point (0,3) and tangent point (1,5)
+  \fill[cinnabar] (0,1.35) circle (2.2pt) node[left, ink] {$(0,3)$};
+  \fill[cinnabar] (1,2.25) circle (2.2pt) node[right, xshift=4pt, yshift=-1pt, cinnabar, font=\footnotesize] {切点 $(1,5)$};
+  \node[below left, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

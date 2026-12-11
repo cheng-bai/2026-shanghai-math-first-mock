@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=0.92, >=Stealth, font=\small]
+  % Ellipse with a=3, b=sqrt(5)=2.236 (in valid range sqrt(5) < 3 < sqrt(11))
+  % M(0, 1.5), A(3, 0), midpoint (1.5, 0.75), line l: y = 2x - 2.25
+  % Intersections of x^2/9 + (2x-2.25)^2/5 = 1:
+  % 41 x^2 - 81 x + 0.5625 = 0 => x1 = 0.0070 (y1 = -2.236), x2 = 1.9686 (y2 = 1.687)
+  \draw[->, muted] (-3.5,0) -- (3.8,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-2.8) -- (0,2.8) node[above, ink] {$y$};
+  \draw[very thick, accent] (0,0) ellipse (3 and 2.236);
+  \coordinate (A) at (3,0);
+  \coordinate (M) at (0,1.5);
+  \coordinate (Mid) at (1.5,0.75);
+  \coordinate (C) at (1.969,1.687);
+  \coordinate (D) at (0.007,-2.236);
+  % Segment AM and perpendicular bisector l
+  \draw[dashed, muted] (M) -- (A);
+  \draw[thick, cinnabar] (-0.25,-2.75) -- (2.35,2.45) node[right, cinnabar, font=\footnotesize] {$l:y=2x-\frac{3a}{4}$};
+  % Obtuse angle CMD
+  \draw[thick, ink] (M) -- (C);
+  \draw[thick, ink] (M) -- (D);
+  \pic[draw=cinnabar, fill=warmfill, angle radius=0.48cm] {angle=D--M--C};
+  \fill[accent] (A) circle (2.3pt) node[below right, accent, font=\footnotesize] {$A(a,0)$};
+  \fill[ink] (M) circle (2.3pt) node[left, ink, font=\footnotesize] {$M(0,\frac{a}{2})$};
+  \fill[cinnabar] (C) circle (2.3pt) node[right=6pt, yshift=2pt, cinnabar, font=\footnotesize] {$C$};
+  \fill[cinnabar] (D) circle (2.3pt) node[below right, cinnabar, font=\footnotesize] {$D$};
+  \node[right, cinnabar, font=\footnotesize] at (0.14,0.62) {钝角};
+  \node[below left, muted, font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

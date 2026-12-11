@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.45, >=Stealth, font=\small]
+  \draw[->, muted] (-1.85,0) -- (1.95,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-1.35) -- (0,1.45) node[above, ink] {$y$};
+  % Ellipse x^2/2 + y^2 = 1 (a=1.414, b=1)
+  \draw[very thick, accent] (0,0) ellipse (1.414 and 1.0);
+  % Hyperbola trajectory 2y^2 - x^2/2 = 1 => y = +-sqrt(0.5 + x^2/4) for |x|<1.414
+  \draw[very thick, cinnabar, samples=60, domain=-1.35:1.35] plot (\x, {sqrt(0.5 + 0.25*\x*\x)});
+  \draw[very thick, cinnabar, samples=60, domain=-1.35:1.35] plot (\x, {-sqrt(0.5 + 0.25*\x*\x)});
+  % Sample P(0.4, 0.735): t = sqrt(1 - 0.08) = 0.9592, cleanly separated from A, B, C, D
+  \coordinate (P) at (0.4,0.735);
+  \draw[thick, ink] (0.4,-0.959) -- (0.4,0.959);
+  \draw[thick, ink] (-0.959,0.735) -- (0.959,0.735);
+  \fill[cinnabar] (P) circle (1.7pt) node[below right, yshift=-6pt, cinnabar, font=\scriptsize] {$P(m,n)$};
+  \fill[ink] (0.4,0.959) circle (1.3pt) node[above, ink, font=\scriptsize] {$A$};
+  \fill[ink] (0.4,-0.959) circle (1.3pt) node[below, ink, font=\scriptsize] {$B$};
+  \fill[ink] (-0.959,0.735) circle (1.3pt) node[left=6pt, yshift=-1pt, ink, font=\scriptsize] {$C$};
+  \fill[ink] (0.959,0.735) circle (1.3pt) node[right=6pt, yshift=-1pt, ink, font=\scriptsize] {$D$};
+  \node[above, cinnabar, font=\footnotesize] at (-0.95,1.15) {双曲线轨迹};
+\end{tikzpicture}
+\end{document}

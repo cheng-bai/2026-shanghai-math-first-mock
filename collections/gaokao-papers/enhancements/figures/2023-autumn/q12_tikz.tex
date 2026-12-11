@@ -1,0 +1,54 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  % Left: triangle ABC as lateral face (6 ways)
+  \begin{scope}
+    \node[above, accent, font=\footnotesize\bfseries] at (0.8,2.2) {情形一：$\triangle ABC$ 为侧面（6 种）};
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (1.6,0);
+    \coordinate (D) at (2.25,0.65);
+    \coordinate (E) at (0.65,0.65);
+    \coordinate (A) at (1.12,1.85);
+    \fill[softfill] (A) -- (B) -- (C) -- cycle;
+    \draw[dashed, muted] (B) -- (E) -- (D);
+    \draw[dashed, muted] (A) -- (E);
+    \draw[thick, ink] (B) -- (C) -- (D) -- (A) -- (C);
+    \draw[very thick, cinnabar] (A) -- (B) -- (C) -- cycle;
+    \fill[cinnabar] (A) circle (2pt) node[above, cinnabar] {$A$};
+    \fill[cinnabar] (B) circle (2pt) node[below left, cinnabar] {$B$};
+    \fill[cinnabar] (C) circle (2pt) node[below right, cinnabar] {$C$};
+    \fill[muted] (D) circle (1.8pt) node[right, muted] {$D$};
+    \fill[muted] (E) circle (1.8pt) node[below right, xshift=1pt, muted] {$E$};
+  \end{scope}
+
+  % Right: triangle ABC as diagonal cross-section (3 ways)
+  \begin{scope}[xshift=4.6cm]
+    \node[above, cinnabar, font=\footnotesize\bfseries] at (0.9,2.2) {情形二：$\triangle ABC$ 为对角面（3 种）};
+    \coordinate (B) at (0,0.35);
+    \coordinate (C) at (2.0,0.35);
+    \coordinate (D) at (1.0,-0.25);
+    \coordinate (E) at (1.0,0.95);
+    \coordinate (A) at (1.0,1.95);
+    \fill[warmfill] (A) -- (B) -- (C) -- cycle;
+    \draw[dashed, muted] (B) -- (E) -- (C);
+    \draw[dashed, muted] (A) -- (E);
+    \draw[thick, ink] (B) -- (D) -- (C) -- (A) -- (D);
+    \draw[very thick, cinnabar] (A) -- (B) -- (C) -- cycle;
+    \fill[cinnabar] (A) circle (2pt) node[above, cinnabar] {$A$};
+    \fill[cinnabar] (B) circle (2pt) node[left, cinnabar] {$B$};
+    \fill[cinnabar] (C) circle (2pt) node[right, cinnabar] {$C$};
+    \fill[muted] (D) circle (1.8pt) node[below, muted] {$D$};
+    \fill[muted] (E) circle (1.8pt) node[above right, muted] {$E$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

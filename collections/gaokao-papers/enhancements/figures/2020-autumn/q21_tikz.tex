@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  % Number line showing p-2, p-1, p, p+1, p+2 and jump sequence
+  \draw[->, muted] (-2.8,0) -- (3.0,0);
+  \foreach \X/\L in {-2/$p-2$, -1/$p-1$, 0/$p$, 1/$p+1$, 2/$p+2$}{
+    \fill[ink] (\X,0) circle (2pt);
+    \node[below, ink, font=\footnotesize] at (\X,-0.06) {\L};
+  }
+  % Path a1=p -> a2=p-1 -> a3=p+1 -> a4=p-2 (or a5=p-2)
+  \draw[->, thick, accent, bend right=22] (0,0.08) to node[above, xshift=2pt, accent, font=\tiny] {$a_1\to a_2$} (-1,0.08);
+  \draw[->, thick, cinnabar] (-1,0.12) to[out=78, in=102] node[above, cinnabar, font=\scriptsize] {$|b_2-b_1|=2$} (1,0.12);
+  \draw[->, thick, cinnabar, dashed, bend left=32] (1,-0.38) to node[below, cinnabar, font=\scriptsize] {回头落到 $p-2$：$|b_k-b_1|=1<2$（矛盾）} (-2,-0.38);
+  \node[above, ink, font=\footnotesize\bfseries] at (0,1.92) {当 $3\le p\le m-2$ 时，从 $b_1=p-1$ 出发必先跳远 2 再回头近 1};
+\end{tikzpicture}
+\end{document}

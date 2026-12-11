@@ -1,0 +1,38 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, >=Stealth, font=\small]
+  \coordinate (A1) at (-0.5,0);
+  \coordinate (A2) at (0.5,0);
+  % Circles around A1 (r=1, r=2) and A2 (r=1, r=2)
+  \draw[thick, accent] (A1) circle (1);
+  \draw[thick, accent, dashed] (A1) circle (2);
+  \draw[thick, ink] (A2) circle (1);
+  \draw[thick, ink, dashed] (A2) circle (2);
+  \fill[accent] (A1) circle (2.2pt) node[left=3pt, accent, font=\footnotesize] {$A_1$};
+  \fill[ink] (A2) circle (2.2pt) node[right=3pt, ink, font=\footnotesize] {$A_2$};
+  % 6 exact intersection points:
+  % (1,1): (0, +-sqrt(3)/2) = (0, +-0.866)
+  % (2,2): (0, +-sqrt(15)/2) = (0, +-1.936)
+  % (1,2): (-1.5, 0)
+  % (2,1): (1.5, 0)
+  \foreach \X/\Y in {0/0.866, 0/-0.866, 0/1.936, 0/-1.936, -1.5/0, 1.5/0}{
+    \fill[cinnabar] (\X,\Y) circle (3pt);
+  }
+  \node[above right, cinnabar, font=\footnotesize] at (0.08,1.936) {$(2,2)$ 两点};
+  \node[above, cinnabar, font=\footnotesize, fill=white, inner sep=1pt] at (0,1.02) {$(1,1)$ 两点};
+  \node[right, cinnabar, font=\footnotesize] (t21) at (2.6,0.35) {$(2,1)$ 切点};
+  \draw[->, thin, cinnabar] (t21.west) -- (1.58,0.06);
+  \node[left, cinnabar, font=\footnotesize] (t12) at (-2.6,0.35) {$(1,2)$ 切点};
+  \draw[->, thin, cinnabar] (t12.east) -- (-1.58,0.06);
+\end{tikzpicture}
+\end{document}

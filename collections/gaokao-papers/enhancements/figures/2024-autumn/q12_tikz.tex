@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.05, >=Stealth, font=\small]
+  % Top axis: gap when q<2
+  \node[left, cinnabar, font=\footnotesize\bfseries] at (-0.1,1.35) {断缝（不成立）};
+  \draw[->, muted] (0,1.35) -- (6.8,1.35);
+  \draw[line width=2.8pt, accent] (0.2,1.35) -- (2.0,1.35);
+  \draw[line width=2.8pt, cinnabar] (3.4,1.35) -- (6.2,1.35);
+  \fill[accent] (0.2,1.35) circle (2pt) node[below, ink, font=\footnotesize] {$0$};
+  \fill[accent] (2.0,1.35) circle (2pt) node[below, accent, font=\footnotesize] {$a_{n+1}-a_n$};
+  \fill[cinnabar] (3.4,1.35) circle (2pt) node[below, cinnabar, font=\footnotesize] {$a_n-a_2$};
+  \fill[cinnabar] (6.2,1.35) circle (2pt) node[below, ink, font=\footnotesize] {$a_{n+1}-a_1$};
+  \node[above, cinnabar, font=\scriptsize] at (2.7,1.42) {裂缝};
+
+  % Bottom axis: seamless when q>=2
+  \node[left, accent, font=\footnotesize\bfseries] at (-0.1,0.0) {衔接（$q\ge 2$）};
+  \draw[->, muted] (0,0) -- (6.8,0);
+  \draw[line width=2.8pt, accent] (0.2,0.08) -- (3.3,0.08);
+  \draw[line width=2.8pt, cinnabar] (2.6,-0.08) -- (6.2,-0.08);
+  \fill[accent] (0.2,0.08) circle (2pt) node[below, ink, font=\footnotesize] {$0$};
+  \fill[cinnabar] (2.6,-0.08) circle (2pt) node[below=4pt, cinnabar, font=\footnotesize] {$a_n-a_2$};
+  \fill[accent] (3.3,0.08) circle (2pt) node[above=3pt, accent, font=\footnotesize] {$a_{n+1}-a_n$};
+  \fill[cinnabar] (6.2,-0.08) circle (2pt) node[below, ink, font=\footnotesize] {$a_{n+1}-a_1$};
+\end{tikzpicture}
+\end{document}

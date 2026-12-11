@@ -1,0 +1,51 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[x={(0.88cm,-0.32cm)}, y={(0.52cm,0.48cm)}, z={(0cm,0.95cm)}, scale=2.25, >=Stealth, font=\small]
+  % Coordinate axes
+  \draw[->, muted] (0,0,0) -- (1.42,0,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,0,0) -- (0,1.82,0) node[above right, ink] {$y$};
+  \draw[->, muted] (0,0,0) -- (0,0,1.38) node[above, ink] {$z$};
+  % Cube hidden edges
+  \draw[dashed, muted] (0,0,0) -- (1,0,0);
+  \draw[dashed, muted] (0,0,0) -- (0,1,0);
+  \draw[dashed, muted] (0,0,0) -- (0,0,1);
+  % Cube visible edges
+  \draw[ink] (1,0,0) -- (1,1,0) -- (0,1,0);
+  \draw[ink] (1,0,0) -- (1,0,1) -- (1,1,1) -- (1,1,0);
+  \draw[ink] (0,1,0) -- (0,1,1) -- (1,1,1);
+  \draw[ink] (0,0,1) -- (1,0,1);
+  \draw[ink] (0,0,1) -- (0,1,1);
+  % Plane x+y+z=2 triangle connecting (1,1,0), (0,1,1), (1,0,1)
+  \fill[softfill, opacity=0.55] (1,1,0) -- (0,1,1) -- (1,0,1) -- cycle;
+  \draw[dashed, accent] (1,1,0) -- (0,1,1) -- (1,0,1) -- cycle;
+  % Rotation axis AC1
+  \draw[very thick, accent] (0,0,0) -- (1.15,1.15,1.15);
+  % Trajectory circle centered at H(2/3,2/3,2/3), radius sqrt(2/3)
+  % Basis u = (1,1,-2)/sqrt(6), v = (1,-1,0)/sqrt(2)
+  \draw[very thick, cinnabar, samples=80, domain=0:360, smooth]
+    plot ({2/3 + sqrt(2/3)*(cos(\x)/sqrt(6) + sin(\x)/sqrt(2))},
+          {2/3 + sqrt(2/3)*(cos(\x)/sqrt(6) - sin(\x)/sqrt(2))},
+          {2/3 + sqrt(2/3)*(-2*cos(\x)/sqrt(6))});
+  % Key points
+  \fill[ink] (0,0,0) circle (1.1pt) node[below left] {$A$};
+  \fill[accent] (1,1,1) circle (1.1pt) node[above left, xshift=-1pt, yshift=2pt] {$C_1$};
+  \fill[accent] (0.667,0.667,0.667) circle (1.2pt);
+  \node[right, accent, font=\footnotesize] (Hlbl) at (1.18,1.32,0.45) {$H(\tfrac{2}{3},\tfrac{2}{3},\tfrac{2}{3})$};
+  \draw[thin, muted] (Hlbl.west) -- (0.667,0.667,0.667);
+  \fill[cinnabar] (1,1,0) circle (1.3pt) node[below right] {$C(1,1,0)$};
+  \fill[cinnabar] (0,1,1) circle (1.2pt) node[above left, font=\footnotesize] {$(0,1,1)$};
+  \fill[cinnabar] (1,0,1) circle (1.2pt);
+  \node[left, cinnabar, font=\footnotesize] (Plbl) at (0.35,-0.25,0.92) {$(1,0,1)$};
+  \draw[thin, muted] (Plbl.east) -- (1,0,1);
+\end{tikzpicture}
+\end{document}

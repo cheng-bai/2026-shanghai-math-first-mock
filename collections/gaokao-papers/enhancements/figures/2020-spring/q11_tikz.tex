@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt,dvisvgm]{standalone}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns}
+\definecolor{ink}{HTML}{1C1B18}
+\definecolor{accent}{HTML}{18473C}
+\definecolor{cinnabar}{HTML}{9E3B2E}
+\definecolor{muted}{HTML}{645E54}
+\definecolor{softfill}{HTML}{EAF2EE}
+\definecolor{warmfill}{HTML}{FAF1E4}
+\begin{document}
+\begin{tikzpicture}[scale=1.65, >=Stealth, font=\small]
+  % Exact optimal x = 2*sqrt(3)/3 = 1.1547
+  % A1(0,0), A2(1.155, 0), A3(1.155, 1.732), A4(-0.577, 1.732), A5(-0.577, -0.577)
+  \draw[->, muted] (-1.1,0) -- (1.65,0) node[right, ink] {$x$};
+  \draw[->, muted] (0,-0.95) -- (0,2.1) node[above, ink] {$y$};
+  \coordinate (A1) at (0,0);
+  \coordinate (A2) at (1.155,0);
+  \coordinate (A3) at (1.155,1.732);
+  \coordinate (A4) at (-0.577,1.732);
+  \coordinate (A5) at (-0.577,-0.577);
+  \draw[very thick, accent, ->] (A1) -- (A2) node[midway, above, accent, font=\footnotesize] {$x$};
+  \draw[very thick, accent, ->] (A2) -- (A3) node[midway, right, accent, font=\footnotesize] {$\frac{2}{x}$};
+  \draw[very thick, accent, ->] (A3) -- (A4) node[midway, above, accent, font=\footnotesize] {$\frac{3x}{2}$};
+  \draw[very thick, accent, ->] (A4) -- (A5) node[midway, left, accent, font=\footnotesize] {$\frac{8}{3x}$};
+  \draw[very thick, cinnabar, dashed] (A1) -- (A5);
+  \fill[ink] (A1) circle (1.5pt) node[below right, ink, font=\footnotesize] {$A_1(0,0)$};
+  \fill[accent] (A2) circle (1.4pt) node[below right, accent, font=\footnotesize] {$A_2$};
+  \fill[accent] (A3) circle (1.4pt) node[above right, accent, font=\footnotesize] {$A_3$};
+  \fill[accent] (A4) circle (1.4pt) node[above left, accent, font=\footnotesize] {$A_4$};
+  \fill[cinnabar] (A5) circle (1.6pt) node[below left, cinnabar, font=\footnotesize] {$A_5(-\frac{x}{2},-\frac{2}{3x})$};
+  \node[below right, cinnabar, font=\footnotesize] at (0.08,-0.42) {$|A_1A_5|_{\min}=\frac{\sqrt{6}}{3}$};
+\end{tikzpicture}
+\end{document}
